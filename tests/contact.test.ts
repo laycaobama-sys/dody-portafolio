@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTACT, leadText, mailLink, normalizeWeb, validate, vcard, waLink } from '../src/scripts/contact';
 
-const lead = { reason: 'Quiero mejorar mi web', name: 'Ana', web: 'tunegocio.es', message: 'Quiero más reservas & menos llamadas' };
+const lead = { reason: 'Quiero mejorar mi web', name: 'Ana', web: 'tunegocio.es', message: 'Quiero más reservas & menos llamadas', accept: true };
 
 describe('contacto', () => {
   it('el WhatsApp, el teléfono y el tel: son el mismo número', () => {
@@ -18,7 +18,7 @@ describe('contacto', () => {
   });
   it('valida nombre, web y mensaje', () => {
     expect(validate(lead)).toEqual({});
-    expect(Object.keys(validate({ ...lead, name: ' ', web: 'nada', message: 'hola' }))).toEqual(['name', 'web', 'message']);
+    expect(Object.keys(validate({ ...lead, name: ' ', web: 'nada', message: 'hola', accept: false }))).toEqual(['name', 'web', 'message', 'accept']);
   });
   it('el texto llega entero a WhatsApp, con símbolos y saltos de línea', () => {
     const u = new URL(waLink(leadText(lead)));

@@ -1,4 +1,5 @@
 /** Secuencia de fotogramas 3D ya renderizados. Se ve igual de bien en un móvil que en un ordenador potente. */
+const light = innerWidth < 820 || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 export class Sequence {
   private frames: HTMLImageElement[] = [];
   private ctx: CanvasRenderingContext2D;
@@ -11,7 +12,7 @@ export class Sequence {
   load(): Promise<void> {
     if (this.frames.length) return Promise.resolve();
     const order = [Math.round((this.n - 1) / 2)];
-    for (const step of [4, 2, 1]) for (let i = 0; i < this.n; i += step) if (!order.includes(i)) order.push(i);
+    for (const step of light ? [4, 2] : [4, 2, 1]) for (let i = 0; i < this.n; i += step) if (!order.includes(i)) order.push(i);
     this.frames.length = this.n;
     const one = (i: number) => new Promise<void>((ok) => {
       const im = new Image();

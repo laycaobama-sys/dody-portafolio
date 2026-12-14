@@ -2,14 +2,14 @@
 import { PROJECTS, REASONS, SERVICES, STEPS, type Project, type Service } from './content.ts';
 import { CONTACT, mailLink, waLink } from './scripts/contact.ts';
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 export const icon = (n: string) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ext = 'target="_blank" rel="noopener"';
 
 const HELLO = 'Hola Dody, he visto tu web y quiero contarte mi proyecto.';
 
 function project(p: Project, n: number): string {
-  const img = (src: string, alt: string, cls: string, w: number, h: number) => `<img class="${cls}" src="/media/${src}.webp" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false">`;
+  const img = (src: string, alt: string, cls: string, w: number, h: number) => `<img class="${cls}" src="/media/${src}-${w > h ? 720 : 240}.webp"${w > h ? ` srcset="/media/${src}-720.webp 720w, /media/${src}.webp 1440w" sizes="(max-width: 700px) 78vw, (max-width: 1080px) 70vw, 45vw"` : ''} alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false">`;
   const phones = [...new Set([p.phone, ...p.fns.map((f) => f.phone)].filter(Boolean))] as string[];
   return `
 <article class="pro${n % 2 ? ' pro--flip' : ''}" id="${p.id}" style="--ac:${p.accent};--tint:${p.tint}" data-project aria-labelledby="t-${p.id}">
@@ -23,7 +23,7 @@ function project(p: Project, n: number): string {
       </div>
       <div class="pro__go" data-r>
         <a class="btn btn--ac" href="${p.url}" ${ext}>Abrir ${p.host}${icon('arrow-up-right')}</a>
-        <a class="link" href="${esc(waLink(p.ask))}" ${ext}>${icon('whatsapp')}Quiero algo así</a>
+        <a class="link" href="/portfolio/${p.id === 'corredera' ? 'corredera-gourmet' : `dni-${p.id}`}" aria-label="Ver el proyecto ${p.name} en detalle">Ver en detalle${icon('arrow-right')}</a>
       </div>
     </div>
     <div class="pro__view">
@@ -49,8 +49,9 @@ function project(p: Project, n: number): string {
 </article>`;
 }
 
+const SLUGS = ['diseno-web', 'aplicaciones-a-medida', 'inteligencia-artificial', 'posicionamiento-seo', 'video-y-redes', 'directos-24-horas', 'hosteleria-y-comercio'];
 const serviceCard = (s: Service, i: number) => `<li class="ring__c" style="--i:${i}"><button type="button" class="ring__f" data-go="${i}" tabindex="-1" aria-hidden="true"><canvas width="520" height="520" data-obj="${s.id}"></canvas><span>${s.name}</span></button><i class="ring__b"></i></li>`;
-const serviceText = (s: Service, i: number) => `<li class="srv__i${i ? '' : ' on'}" data-srv><h3>${s.name}</h3><p>${s.text}</p><ul>${s.list.map((l) => `<li>${icon('check')}${l}</li>`).join('')}</ul>${s.note ? `<p class="srv__note">${s.note}</p>` : ''}<a class="btn btn--dark" href="${esc(waLink(`Hola Dody, me interesa este servicio: ${s.name}.`))}" ${ext}>${icon('whatsapp')}Preguntar por esto</a></li>`;
+const serviceText = (s: Service, i: number) => `<li class="srv__i${i ? '' : ' on'}" data-srv><h3>${s.name}</h3><p>${s.text}</p><ul>${s.list.map((l) => `<li>${icon('check')}${l}</li>`).join('')}</ul>${s.note ? `<p class="srv__note">${s.note}</p>` : ''}<div class="srv__go"><a class="btn btn--dark" href="${esc(waLink(`Hola Dody, me interesa este servicio: ${s.name}.`))}" ${ext}>${icon('whatsapp')}Preguntar por esto</a><a class="link" href="/servicios/${SLUGS[i]}" aria-label="Más sobre ${s.name}">Saber más${icon('arrow-right')}</a></div></li>`;
 
 const letters = (w: string) => [...w].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('');
 
@@ -68,20 +69,5 @@ export const PARTS: Record<string, () => string> = {
   phone: () => CONTACT.phone.replace(/ /g, '&nbsp;'),
   email: () => CONTACT.email,
   year: () => String(new Date().getFullYear()),
-  footlinks: () => PROJECTS.map((p) => `<a href="${p.url}" ${ext}>${p.name}${icon('arrow-up-right')}</a>`).join(''),
+  footcontact: () => `<p class="foot__c"><a href="tel:${CONTACT.tel}">${icon('phone')}${CONTACT.phone}</a><a href="mailto:${CONTACT.email}">${icon('mail')}${CONTACT.email}</a><a href="${esc(waLink(HELLO))}" ${ext}>${icon('whatsapp')}WhatsApp</a></p>`,
 };
-
-export function jsonld(site: string): string {
-  const id = site || undefined;
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      { '@type': 'Person', '@id': '#dody', name: CONTACT.name, jobTitle: 'Fundador', image: id && `${id}/media/dody/retrato.webp`, telephone: CONTACT.tel, email: CONTACT.email, worksFor: { '@id': '#studio' } },
-      {
-        '@type': 'ProfessionalService', '@id': '#studio', name: CONTACT.org, url: id, image: id && `${id}/og.jpg`, founder: { '@id': '#dody' }, telephone: CONTACT.tel, email: CONTACT.email,
-        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Servicios', itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.text } })) },
-      },
-      ...PROJECTS.filter((p) => p.id !== 'corredera').map((p) => ({ '@type': 'WebApplication', name: p.name, url: p.url, description: p.text, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', creator: { '@id': '#dody' } })),
-    ],
-  }).replace(/</g, '\\u003c');
-}

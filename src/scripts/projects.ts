@@ -1,5 +1,4 @@
 import { $, $$, clamp, ease, fine, near, pointer, reduced, whileVisible } from './motion';
-import { PROJECTS } from '../content';
 
 /** Segundos que dura cada función en la grabación de DNI Directos. */
 const SEG = 3.6;
@@ -34,7 +33,7 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
     tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === active)); t.tabIndex = j === active ? 0 : -1; });
     screen.setAttribute('aria-labelledby', tab.id);
     shots.forEach((s, j) => s.classList.toggle('on', j === active));
-    if (tab.dataset.phone) phones.forEach((p) => p.classList.toggle('on', p.src.endsWith(`/${tab.dataset.phone}.webp`)));
+    if (tab.dataset.phone) phones.forEach((p) => p.classList.toggle('on', p.src.endsWith(`/${tab.dataset.phone}-240.webp`)));
     if (video) {
       const at = tab.dataset.at;
       const ready = at !== undefined && !!video.src && video.readyState >= 2;
@@ -67,12 +66,18 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
   if (reduced) setAuto(false);
   new IntersectionObserver(([e]) => { visible = e!.isIntersecting; run(); }, { threshold: 0.35 }).observe(lap);
 
-  if (video) {
-    near(lap, () => {
-      video.src = video.dataset.src!;
+  // Con movimiento reducido o ahorro de datos se quedan las capturas fijas
+  const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (video && !reduced && !saving) {
+    // Se descarga entero (0,7 MB) porque el servidor no envía vídeos por trozos, y sin eso
+    // el iPhone no los reproduce y ningún navegador puede saltar a cada función.
+    near(lap, () => void (async () => {
+      const r = await fetch(video.dataset.src!);
+      if (!r.ok) return;
+      video.src = URL.createObjectURL(await r.blob());
       video.addEventListener('loadeddata', () => select(active), { once: true });
       video.load();
-    }, '60%');
+    })().catch(() => {}), '60%');
     // Con el recorrido parado, el vídeo repite solo la función elegida
     video.addEventListener('timeupdate', () => {
       const at = tabs[active]!.dataset.at;
@@ -80,9 +85,9 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
     });
   }
 
-  const p = PROJECTS.find((x) => x.id === root.id)!;
-  const slides = p.fns.map((f) => ({ src: `/media/${f.img}.webp`, name: f.name, text: f.text }));
-  $('[data-zoom]', root)!.addEventListener('click', () => big(p.name, slides, active, (i) => select(i, true)));
+  const app = $('.pro__name', root)!.textContent!;
+  const slides = tabs.map((t) => ({ src: `/media/${t.dataset.img}.webp`, name: $('.tabs__n', t)!.textContent!, text: $('.tabs__d', t)!.textContent! }));
+  $('[data-zoom]', root)!.addEventListener('click', () => big(app, slides, active, (i) => select(i, true)));
 
   if (reduced) return;
   // La tapa se abre al llegar y el conjunto gira siguiendo el cursor

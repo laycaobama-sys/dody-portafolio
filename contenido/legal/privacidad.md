@@ -1,0 +1,82 @@
+---
+tipo: legal
+nombre: Privacidad
+titulo: Política de privacidad · Ibraguimov Studio
+descripcion: Qué datos trata Ibraguimov Studio cuando le escribes, para qué, durante cuánto tiempo y cómo ejercer tus derechos.
+h1: Política de privacidad
+entrada: Qué pasa con tus datos cuando visitas la web o me escribes, explicado con claridad.
+fecha: 2026-12-14
+---
+## Resumen rápido
+
+| Pregunta | Respuesta |
+| --- | --- |
+| ¿Quién es el responsable? | Dody Ibraguimov (Ibraguimov Studio) |
+| ¿Para qué se usan tus datos? | Para responderte, prepararte un presupuesto y, si lo aceptas, hacer el trabajo |
+| ¿Con qué base legal? | Tu petición de presupuesto, tu consentimiento y, si contratas, el contrato y la ley |
+| ¿Se ceden a alguien? | No, salvo obligación legal. Intervienen Cloudflare, Google y WhatsApp como proveedores |
+| ¿Qué derechos tienes? | Acceso, rectificación, supresión, oposición, limitación y portabilidad |
+
+## Responsable del tratamiento
+
+Dody Ibraguimov (Ibraguimov Studio) · NIF {{nif}} · {{domicilio}} · [{{email}}](mailto:{{email}}) · {{telefono}}
+
+## Qué datos se tratan
+
+Solo los que tú envías al contactar: tu nombre, tu teléfono o tu correo, la web de tu negocio si la indicas y lo que cuentes en el mensaje. Este sitio no tiene registro de usuarios y no recoge datos sensibles.
+
+## Cómo funciona el formulario
+
+El formulario no envía nada a ningún servidor de esta web. Al pulsar el botón se abre tu WhatsApp o tu programa de correo con el mensaje ya escrito, y eres tú quien decide enviarlo. La casilla de privacidad sirve para que sepas qué pasará con tu mensaje antes de mandarlo.
+
+## Recuento de visitas sin identificarte
+
+Para saber qué páginas interesan, esta web lleva un recuento propio y anónimo. Cada visita suma uno a un contador diario con cinco datos: el día, la página, el tipo de acción (por ejemplo, abrir la página o pulsar en WhatsApp), de qué sitio llega la visita (por ejemplo, Google o ChatGPT) y si la página ha cargado rápido, regular o lento.
+
+- No usa cookies ni guarda nada en tu dispositivo.
+- No guarda tu dirección IP, tu navegador ni ningún identificador.
+- No permite saber quién eres, ni si has venido antes, ni seguirte por otras webs.
+- Los datos no se comparten con ninguna empresa de publicidad ni de analítica.
+
+Si tu navegador tiene activada la señal «No rastrear» o «Control global de privacidad», tu visita no se cuenta.
+
+## Para qué se usan tus datos
+
+1. Responder a tu consulta.
+2. Preparar un presupuesto y, si lo aceptas, gestionar el proyecto: avances, entregas y facturas.
+
+No se toman decisiones automatizadas, no se elaboran perfiles y no se envía publicidad sin tu permiso.
+
+## Base jurídica
+
+- **Consultas y presupuestos:** aplicación de medidas precontractuales a petición tuya (art. 6.1.b del RGPD) y tu consentimiento al escribir (art. 6.1.a).
+- **Proyecto contratado:** ejecución del contrato (art. 6.1.b).
+- **Facturación:** cumplimiento de obligaciones legales (art. 6.1.c).
+- **Seguridad de la web y recuento anónimo:** interés legítimo en que la web funcione y sea útil (art. 6.1.f).
+
+## Cuánto tiempo se conservan
+
+- **Consultas que no acaban en proyecto:** hasta 12 meses desde el último contacto, salvo que pidas antes que se borren.
+- **Clientes:** durante la relación y, después, los plazos que marca la ley (en general, hasta 6 años por obligaciones mercantiles y fiscales).
+
+## Quién más interviene
+
+No se ceden datos a terceros salvo obligación legal. Estos proveedores intervienen para que la web y la comunicación funcionen:
+
+- **Cloudflare, Inc.:** aloja y protege la web y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
+- **Google Ireland Ltd. (Gmail):** si escribes por correo.
+- **WhatsApp Ireland Ltd. (Meta):** si escribes por WhatsApp. Al abrir el chat se aplican también [sus condiciones de privacidad](https://www.whatsapp.com/legal/privacy-policy-eea).
+
+Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.
+
+## Tus derechos
+
+Puedes pedir el acceso a tus datos, su rectificación o supresión, oponerte a su uso, limitarlo, llevártelos a otro proveedor y retirar tu consentimiento cuando quieras. Escribe a [{{email}}](mailto:{{email}}) con el asunto «Protección de datos».
+
+Si crees que no se ha atendido bien tu petición, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es).
+
+## Seguridad y menores
+
+La web usa conexión cifrada, no almacena los formularios y limita el acceso a la información de clientes. Los servicios se dirigen a empresas y profesionales; no se recogen a sabiendas datos de menores de 14 años.
+
+*Última actualización: 14 de diciembre de 2026.*

@@ -8,10 +8,11 @@ import { details } from './scripts/details';
 import { contactForm } from './scripts/contact-form';
 import { businessCard } from './scripts/business-card';
 import { cursor } from './scripts/cursor';
+import { metrics } from './scripts/metrics';
 
 document.documentElement.classList.add('js');
 // Cada pieza arranca por separado: si una falla, el resto de la página sigue funcionando.
-for (const start of [nav, reveals, hero, statement, projects, services, details, contactForm, businessCard, cursor]) {
+for (const start of [nav, reveals, hero, statement, projects, services, details, contactForm, businessCard, cursor, metrics]) {
   try {
     start();
   } catch (err) {

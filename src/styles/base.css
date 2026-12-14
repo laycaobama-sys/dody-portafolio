@@ -77,6 +77,9 @@ p{text-wrap:pretty}
 
 @media (max-width:389px){.brand{font-size:1.1rem;gap:7px}.brand img{width:36px}.nav__in{gap:4px}}
 
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.28s}
+
 /* Aparición al bajar: solo si el programa de la página ha arrancado */
 .js [data-r]{opacity:0;transform:perspective(900px) translateY(34px) rotateX(-12deg);transform-origin:50% 0}
 .js [data-r].in{opacity:1;transform:none;transition:opacity .8s var(--out),transform 1s var(--out);transition-delay:calc(var(--i,0)*90ms)}
@@ -103,4 +106,11 @@ p{text-wrap:pretty}
 .doc p{color:var(--tx2);max-width:62ch;margin-top:10px}
 .doc p a:not(.btn){color:var(--cobre);display:inline-block;padding:6px 0}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Lo que queda fuera de la pantalla se calcula al acercarse: la carga baja a menos de la mitad.
+   «todo» lo desactiva antes de un salto dentro de la página, para caer en el sitio exacto. */
+html:not(.todo) :is(.pro,.srv,.how,.me,.preg,.con,.mas,.fin,.foot){content-visibility:auto;contain-intrinsic-size:auto var(--alto,900px)}
+.preg,.mas,.fin{--alto:560px}
+.how{--alto:1100px}
+.foot{--alto:660px}
+@media (max-width:900px){.pro{--alto:1080px}.con{--alto:1980px}.how{--alto:1400px}.me{--alto:1140px}.preg{--alto:840px}.foot{--alto:1330px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}}

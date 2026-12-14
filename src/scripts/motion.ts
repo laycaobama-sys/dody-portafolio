@@ -78,12 +78,10 @@ export function splitWords(el: HTMLElement): HTMLSpanElement[] {
     for (const c of Array.from(n.childNodes)) {
       if (c.nodeType === 3) {
         const f = document.createDocumentFragment();
-        for (const w of (c.textContent ?? '').split(/(\s+)/)) {
-          if (!w) continue;
-          if (/^\s+$/.test(w)) { f.append(' '); continue; }
+        for (const w of (c.textContent ?? '').match(/\s*\S+\s*/g) ?? []) {
           const s = document.createElement('span');
           s.className = 'w';
-          s.textContent = w;
+          s.textContent = w.replace(/\s+/g, ' ');
           out.push(s);
           f.append(s);
         }
@@ -98,8 +96,8 @@ export function splitWords(el: HTMLElement): HTMLSpanElement[] {
 /** Ejecuta `fn` una vez, cuando el elemento está a punto de verse. Sirve para cargar lo pesado solo si hace falta. */
 export function near(el: Element, fn: () => void, margin = '120%') {
   const io = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: margin });
-  // Nunca compite con la portada: espera a que esté cargada y en calma
-  const start = () => setTimeout(() => io.observe(el), 1500);
-  if (scrollY > 80 || document.readyState === 'complete') io.observe(el);
-  else { addEventListener('load', start, { once: true }); addEventListener('scroll', () => io.observe(el), { once: true, passive: true }); }
+  // Nunca compite con la portada: lo pesado se descarga cuando la persona empieza a moverse por la página
+  if (scrollY > 80) { io.observe(el); return; }
+  const go = () => { for (const t of ['scroll', 'keydown', 'pointerdown']) removeEventListener(t, go); io.observe(el); };
+  for (const t of ['scroll', 'keydown', 'pointerdown']) addEventListener(t, go, { passive: true });
 }

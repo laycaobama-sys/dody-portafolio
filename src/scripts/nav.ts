@@ -1,6 +1,16 @@
 import { $, $$ } from './motion';
 
+/** Antes de saltar a un apartado se calcula la página entera: si no, las alturas estimadas desvían el salto. */
+function jumps() {
+  const all = () => document.documentElement.classList.add('todo');
+  const near = (e: Event) => { if ((e.target as Element).closest?.('a[href^="#"]')) all(); };
+  for (const type of ['pointerover', 'pointerdown', 'focusin', 'click']) addEventListener(type, near, { capture: true, passive: true });
+  const go = () => { all(); document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' }); };
+  if (location.hash.length > 1) go();
+}
+
 export function nav() {
+  jumps();
   const bar = $('[data-nav]')!, btn = $('.nav__btn')!, menu = $('#menu')!, fab = $('[data-fab]')!;
   let y = scrollY;
   const onScroll = () => {
@@ -26,7 +36,7 @@ export function nav() {
   matchMedia('(min-width:901px)').addEventListener('change', (e) => { if (e.matches) toggle(false); });
 
   // Enlace activo del menú
-  const links = new Map($$<HTMLAnchorElement>('a', menu).map((a) => [a.hash.slice(1), a]));
+  const links = new Map($$<HTMLAnchorElement>('a[href^="#"]', menu).map((a) => [a.hash.slice(1), a]));
   const mark = (now: string) => links.forEach((a, id) => {
     a.classList.toggle('on', id === now);
     if (id === now) a.setAttribute('aria-current', 'true');
@@ -41,6 +51,5 @@ export function nav() {
     for (const e of es) seen[e.target.id] = e.isIntersecting;
     fab.classList.toggle('on', !seen.inicio && !seen.contacto);
   }, { threshold: 0.02 });
-  fio.observe($('#inicio')!);
-  fio.observe($('#contacto')!);
+  for (const s of ['#inicio', '#contacto']) { const e = $(s); if (e) fio.observe(e); }
 }

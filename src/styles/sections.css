@@ -48,6 +48,8 @@ html:not(.ring-on) .srv__list{grid-template-columns:repeat(auto-fit,minmax(290px
 html:not(.ring-on) .srv__i{grid-area:auto;opacity:1;visibility:visible;transform:none}
 html:not(.ring-on) :is(.ring,.srv__nav){display:none}
 
+.srv__go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+
 /* Proceso */
 .how{background:var(--crema);color:var(--tinta);padding-block:clamp(70px,13vh,150px)}
 .how__row{position:relative;margin-top:clamp(30px,7vh,70px)}
@@ -67,34 +69,15 @@ html:not(.ring-on) :is(.ring,.srv__nav){display:none}
   .step p{max-width:none}
 }
 
-/* Sobre mí */
-.me{background:linear-gradient(180deg,#0E1838,#0A1027 60%,var(--noche));padding-block:clamp(80px,15vh,170px);overflow:clip}
-.me__in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,8vw,130px);align-items:center}
-.me__pic{perspective:1200px;max-width:min(430px,60svh);width:100%;justify-self:center}
-.me__card{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-16deg));will-change:transform}
-.me__card img{width:100%;border-radius:20px}
-.me__plate{position:absolute;inset:0;border-radius:20px;transform:translateZ(-70px) translate(26px,26px);border:1.5px solid var(--cobre)}
-.me__card p{position:absolute;left:-22px;bottom:30px;transform:translateZ(60px);background:var(--crema);color:var(--tinta);padding:13px 20px;border-radius:12px;font-size:.95rem;line-height:1.35}
-.me__card b{display:block;font:500 1.35rem/1.15 var(--dis)}
-.me__txt{display:grid;gap:18px;justify-items:start}
-.me__txt h2{font-size:clamp(2.8rem,6.4vw,6rem)}
-.me__txt p{color:#D3D5E2;max-width:54ch;font-size:1.1rem}
-.me__txt p:last-child{margin-top:8px}
-@media (max-width:820px){.me__in{grid-template-columns:1fr}.me__pic{width:80%}}
-
-/* Pie */
-.foot{background:var(--noche);border-top:1px solid var(--linea);padding-block:54px 26px;overflow:clip}
-.foot__top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px 40px}
-.foot__top p{color:var(--tx2);max-width:34ch}
-.foot__top nav{display:grid;justify-items:start}
-.foot__top a{display:inline-flex;align-items:center;gap:6px;min-height:40px;translate:var(--mx,0) var(--my,0);transition:translate .35s var(--out),color .2s}
-.foot__top a:hover,.foot__end a:hover{color:var(--cobre)}
-.foot__top .i{width:16px;height:16px;color:var(--cobre)}
-.foot__big{font:400 min(11.9vw,178px)/1 var(--dis);letter-spacing:-.03em;white-space:nowrap;margin:34px 0 18px;color:var(--cobre);text-align:center}
-.foot__big em{color:var(--crema)}
-.foot__end{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;color:var(--tx2);font-size:.95rem}
-.foot__end a{display:inline-flex;align-items:center;min-height:44px}
-.foot__end a:last-child{margin-left:auto}
-@media (max-width:700px){.foot__big{font-size:11.2vw}.foot__top{grid-template-columns:1fr 1fr}.foot__top p{grid-column:1/-1}.foot{padding-bottom:88px}.foot__end a:last-child{margin-left:0}.foot__top nav:last-child{font-size:.92rem}}
-@media (max-width:420px){.foot__top{grid-template-columns:1fr}}
 @media (max-width:900px) and (max-height:790px){.ring{--cw:min(44vw,19.5svh)}.srv__i .srv__note{display:none}}
+
+/* La promesa, por escrito */
+.pact{margin-top:clamp(48px,9vh,96px);padding:clamp(26px,4vw,52px);border-radius:28px;background:linear-gradient(120deg,#16224F,#0C1426 58%,#070A15);color:var(--crema);display:grid;grid-template-columns:.9fr 1.4fr;gap:22px clamp(28px,5vw,80px);align-items:center}
+.pact__t{font:400 clamp(1.7rem,2.7vw,2.6rem)/1.12 var(--dis);letter-spacing:-.015em;max-width:15ch}
+.pact ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;grid-row:1/3;grid-column:2}
+.pact li{display:flex;gap:14px;line-height:1.42;color:#CDD0DE}
+.pact li .i{width:26px;height:26px;color:var(--cobre)}
+.pact b{display:block;color:var(--crema);font-weight:600;font-size:1.08rem}
+.pact .link{color:var(--cobre)}
+@media (max-width:900px){.pact{grid-template-columns:1fr}.pact ul{grid-row:auto;grid-column:1}}
+@media (max-width:540px){.pact ul{grid-template-columns:1fr;gap:16px}}

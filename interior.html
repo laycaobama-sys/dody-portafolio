@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{meta}}
+<meta name="theme-color" content="#05060D">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bodoni.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/hanken.woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/interior.css">
+<!--ld-->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.md"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="{{clase}}">
+<!--sprite-->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+{{header}}
+<main id="contenido">
+{{main}}
+</main>
+{{footer}}
+<a class="fab" href="{{wa}}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-fab>{{i:whatsapp}}</a>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script type="module" src="/src/interior.ts"></script>
+</body>
+</html>

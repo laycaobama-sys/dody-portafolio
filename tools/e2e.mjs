@@ -2,15 +2,21 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
+import jsQR from 'jsqr';
+import sharp from 'sharp';
 import { preview } from 'vite';
 
 const CHROME = process.env.CHROME_PATH ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => fs.existsSync(p));
 const srv = process.env.E2E_URL ? null : await preview({ logLevel: 'error' });
 const URL_ = new URL('/', process.env.E2E_URL ?? 'http://localhost:4180/').href;
 const b = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+// Todas las páginas, tal como las anuncia el sitemap, más la tarjeta digital
+const PATHS = [...(await (await fetch(`${URL_}sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]), ALL = [...PATHS, '/hola'];
+// El NIF y la calle, que solo pueden salir en los textos legales
+const PRIV = new RegExp(Object.values(JSON.parse(fs.readFileSync('datos-legales.json', 'utf8'))).map((v) => String(v).split(',')[0].replace(/[^\p{L}\d ]/gu, '.')).join('|'));
 let ok = 0;
 const bad = [];
-const test = async (name, opt, fn) => {
+const test = async (name, { path = '', ...opt }, fn) => {
   const c = await b.newContext({ viewport: { width: 1366, height: 640 }, locale: 'es-ES', permissions: ['clipboard-read', 'clipboard-write'], ...opt });
   const p = await c.newPage(), logs = [];
   p.setDefaultTimeout(9000);
@@ -19,8 +25,8 @@ const test = async (name, opt, fn) => {
   p.on('response', (r) => r.status() >= 400 && logs.push(`${r.status()} ${r.url()}`));
   await c.addInitScript(() => { window.__open = []; window.open = (u) => { window.__open.push(String(u)); return null; }; });
   try {
-    await p.goto(URL_, { waitUntil: 'load' });
-    await fn(p, c);
+    await p.goto(URL_ + path, { waitUntil: 'load' });
+    await fn(p, c, logs);
     assert.deepEqual(logs, [], 'la consola debe estar limpia');
     ok++;
     console.log('✔', name);
@@ -31,40 +37,45 @@ const test = async (name, opt, fn) => {
   await c.close();
 };
 const jump = async (p, sel, off = 0) => {
-  await p.evaluate(([s, o]) => { const e = document.querySelector(s); scrollTo({ top: e.getBoundingClientRect().top + scrollY + innerHeight * o, behavior: 'instant' }); }, [sel, off]);
+  // «todo» es lo que activa la web antes de cualquier salto, para caer en el sitio exacto
+  await p.evaluate(([s, o]) => { document.documentElement.classList.add('todo'); const e = document.querySelector(s); scrollTo({ top: e.getBoundingClientRect().top + scrollY + innerHeight * o, behavior: 'instant' }); }, [sel, off]);
   await p.waitForTimeout(700);
 };
 
 for (const [w, h] of [[320, 640], [360, 740], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 589], [1440, 900], [1920, 1080]]) {
   const touch = w < 900;
-  await test(`${w}×${h}: nada se sale de la pantalla y los botones tienen buen tamaño`, { viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch }, async (p) => {
-    for (const url of [URL_, `${URL_}privacidad.html`]) {
+  await test(`${w}×${h}: nada se sale de la pantalla y los botones tienen buen tamaño`, { viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch }, async (p, _, logs) => {
+    for (const url of ['', 'servicios', 'servicios/diseno-web', 'portfolio', 'portfolio/dni-gym', 'precios', 'sobre-mi', 'contacto', 'blog', 'blog/directo-24-horas-youtube', 'herramientas/enlace-whatsapp', 'legal/privacidad', 'hola', 'no-existe'].map((x) => URL_ + x)) {
+      if (url.endsWith('no-existe')) { await p.goto(url); logs.length = 0; }
       await p.goto(url, { waitUntil: 'load' });
       await p.addStyleTag({ content: '[data-r],.fab{transform:none!important;transition:none!important}' });
       const r = await p.evaluate(() => {
         const vw = document.documentElement.clientWidth;
         const out = [...document.querySelectorAll('h2,h3,p,li,a,button,input,textarea,label')].filter((e) => {
-          if (e.closest('.ring,.tabs,.lap,dialog,.sr,.skip,.nav__links,.toast,.hero__last')) return false;
+          if (e.closest('.ring,.tabs,.lap,dialog,.sr,.skip,.nav__links,.toast,.hero__last,.tabla,[aria-hidden=true],.faq__a')) return false;
           const q = e.getBoundingClientRect();
           return q.width > 0 && (q.right > vw + 1 || q.left < -1);
         }).map((e) => `${e.tagName}.${e.className} ${e.textContent.trim().slice(0, 30)}`);
-        const small = [...document.querySelectorAll('a,button,input:not([type=radio]),textarea,.chip')].filter((e) => {
-          if (e.closest('.ring,dialog,.skip,.form__legal,.doc p') || !e.checkVisibility({ visibilityProperty: true })) return false;
+        const small = [...document.querySelectorAll('a,button,input:not([type=radio],[type=checkbox]),textarea,.chip')].filter((e) => {
+          if (e.closest('.ring,dialog,.skip,.form__legal,.acepto,.prosa,.faq__a,.firma,[aria-hidden=true]') || !e.checkVisibility({ visibilityProperty: true })) return false;
           const q = e.getBoundingClientRect();
           return q.width > 0 && q.height < 39;
         }).map((e) => `${e.className || e.tagName} ${Math.round(e.getBoundingClientRect().height)}px ${e.textContent.trim().slice(0, 24)}`);
         return { over: document.documentElement.scrollWidth - innerWidth, out, small };
       });
-      assert.ok(r.over <= 0, `desborda ${r.over}px`);
-      assert.deepEqual(r.out, []);
-      assert.deepEqual(r.small, []);
+      assert.ok(r.over <= 0, `${url} desborda ${r.over}px`);
+      assert.deepEqual(r.out, [], url);
+      assert.deepEqual(r.small, [], url);
+      if (url.endsWith('no-existe')) logs.length = 0;
     }
   });
 }
 
 await test('portada: nombre, foto, teléfono, correo y WhatsApp a la vista', {}, async (p) => {
-  await p.waitForTimeout(2600);
-  for (const s of ['.hero__last', '.hero__dody', '.hero__data a[href="tel:+34677467134"]', '.hero__data a[href^="mailto:ibraguimova19@gmail.com"]', '.hero__data a[href^="https://wa.me/34677467134"]', '.hero__cta .btn--cop']) {
+  await p.mouse.move(700, 300);
+  await p.mouse.move(760, 280, { steps: 4 });
+  await p.waitForTimeout(3200);
+  for (const s of ['.hero__last', '.hero__dody', '.hero__data a[href="tel:+34677467134"]', '.hero__data a[href^="mailto:hola@ibraguimovstudio.com"]', '.hero__data a[href^="https://wa.me/34677467134"]', '.hero__cta .btn--cop', '.hero__h1']) {
     const q = await p.locator(s).first().boundingBox();
     assert.ok(q && q.y >= 0 && q.y + Math.min(q.height, 40) <= 640, `${s} no se ve`);
   }
@@ -129,20 +140,23 @@ await test('servicios: el anillo recorre los 7 y cada uno tiene su botón de Wha
     await p.waitForTimeout(450);
   }
   assert.ok(await p.locator('[data-dir="1"]').isDisabled());
-  const href = await p.locator('.srv__i.on a').getAttribute('href');
+  const href = await p.locator('.srv__i.on a.btn').getAttribute('href');
   assert.match(decodeURIComponent(href), /wa\.me\/34677467134\?text=.*Hostelería y comercio/);
 });
 
 await test('formulario: avisa de lo que falta y prepara el WhatsApp y el correo', {}, async (p) => {
   await jump(p, '#contacto');
   await p.locator('.form button[value=wa]').click();
-  assert.equal(await p.locator('.form [aria-invalid=true]').count(), 2);
+  assert.equal(await p.locator('.form [aria-invalid=true]').count(), 3);
   assert.equal(await p.evaluate(() => document.activeElement.id), 'f-name');
   assert.deepEqual(await p.evaluate(() => window.__open), []);
   await p.locator('.chip', { hasText: 'Quiero una aplicación' }).click();
   await p.fill('#f-name', 'Ana');
   await p.fill('#f-web', 'tunegocio.es');
   await p.fill('#f-msg', 'Quiero más reservas & menos llamadas');
+  await p.locator('.form button[value=wa]').click();
+  assert.deepEqual(await p.evaluate(() => window.__open), [], 'sin aceptar la privacidad no se envía');
+  await p.locator('.form [name=accept]').check();
   await p.locator('.form button[value=wa]').click();
   const [u] = await p.evaluate(() => window.__open), url = new URL(u);
   assert.equal(url.host + url.pathname, 'wa.me/34677467134');
@@ -152,7 +166,7 @@ await test('formulario: avisa de lo que falta y prepara el WhatsApp y el correo'
 
 await test('copiar el teléfono y el correo, y guardar el contacto', {}, async (p) => {
   await jump(p, '.data', -0.3);
-  for (const t of ['+34 677 467 134', 'ibraguimova19@gmail.com']) {
+  for (const t of ['+34 677 467 134', 'hola@ibraguimovstudio.com']) {
     await p.locator('[data-copy]').nth(t.includes('@') ? 1 : 0).click();
     assert.equal(await p.evaluate(() => navigator.clipboard.readText()), t);
   }
@@ -216,6 +230,105 @@ await test('enlaces, textos alternativos y nombres accesibles', {}, async (p) =>
   }));
   assert.deepEqual({ ...r, apps: 0 }, { alt: 0, name: [], ids: [], hash: [], blank: 0, wa: 0, apps: 0 });
   assert.deepEqual(r.apps, ['https://dnigrowth.com/', 'https://dnigym.com/', 'https://dnidirectos.com/', 'https://correderamadrid.com/']);
+});
+
+await test('todas las páginas: un título, descripción, dirección y datos para buscadores propios', {}, async () => {
+  const seen = { t: new Map(), d: new Map() }, bad = [];
+  assert.ok(PATHS.length >= 33, `solo hay ${PATHS.length} páginas en el sitemap`);
+  for (const path of ALL) {
+    const r = await fetch(URL_ + path.slice(1)), h = await r.text(), no = (m) => bad.push(`${path}: ${m}`);
+    const one = (re) => re.exec(h)?.[1]?.replace(/&amp;/g, '&') ?? '';
+    const t = one(/<title>(.*?)<\/title>/), d = one(/name="description" content="(.*?)"/), text = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+    if (r.status !== 200) no(r.status);
+    if (!h.includes('<html lang="es">')) no('sin idioma');
+    if ((h.match(/<h1[ >]/g) ?? []).length !== 1) no('debe tener un solo h1');
+    if (!t || t.length > 60) no(`título de ${t.length}`);
+    if (d.length < 70 || d.length > 155) no(`descripción de ${d.length}`);
+    for (const [m, v] of [[seen.t, t], [seen.d, d]]) { if (m.has(v)) no(`repite texto de ${m.get(v)}`); m.set(v, path); }
+    if (path !== '/hola' && one(/rel="canonical" href="(.*?)"/) !== `https://ibraguimovstudio.com${path}`) no('dirección canónica');
+    if (path === '/hola' ? !/content="noindex"/.test(h) : /noindex/.test(h + (r.headers.get('x-robots-tag') ?? ''))) no('permiso para buscadores');
+    const ld = JSON.parse(one(/application\/ld\+json">(.*?)<\/script>/)), ids = new Set(ld['@graph'].map((x) => x['@id']));
+    if (ids.size !== ld['@graph'].length) no('datos estructurados repetidos');
+    if (PRIV.test(path.startsWith('/legal/') ? JSON.stringify(ld) + d + t : h)) no('el NIF o la calle solo pueden estar en el texto legal');
+    if (/resto\s?panel|@gmail|workers\.dev|undefined|\{\{|lorem/i.test(h)) no('texto que no debe aparecer');
+    if (!['/legal/aviso-legal', '/legal/privacidad', '/legal/cookies', '/legal/condiciones'].every((x) => h.includes(`href="${x}"`))) no('faltan enlaces legales');
+    if (text.length < 900) no('poco texto');
+    for (const [, f] of h.matchAll(/property="og:image" content="https:\/\/[^/]+(\/[^"]+)"/g)) if ((await fetch(URL_ + f.slice(1), { method: 'HEAD' })).status !== 200) no(`imagen para compartir ${f}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+await test('ningún enlace ni imagen de la web está roto', {}, async () => {
+  const done = new Map(), bad = [];
+  for (const path of ALL) {
+    const h = await (await fetch(URL_ + path.slice(1))).text();
+    const all = [...h.matchAll(/(?:href|src|data-src)="(\/[^"]*)"/g)].map((m) => m[1]), set = [...h.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(' ')[0]));
+    for (const l of new Set([...all, ...set])) {
+      const [u, hash] = l.split('#');
+      if (!done.has(u)) { const r = await fetch(URL_ + u.slice(1), { redirect: 'manual' }); done.set(u, { s: r.status, h: hash ? await r.text() : '' }); }
+      if (done.get(u).s !== 200) bad.push(`${path} → ${l} (${done.get(u).s})`);
+    }
+    for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) if (!id.startsWith('i-') && !h.includes(`id="${id}"`)) bad.push(`${path} → #${id}`);
+  }
+  assert.deepEqual(bad, []);
+  console.log(`   ${ALL.length} páginas y ${done.size} direcciones comprobadas`);
+});
+
+await test('robots, resumen para IA y versiones en texto', {}, async () => {
+  const get = async (x) => (await fetch(URL_ + x)).text();
+  assert.match(await get('robots.txt'), /GPTBot[\s\S]*Sitemap: https:\/\/ibraguimovstudio\.com\/sitemap\.xml/);
+  const l = await get('llms.txt');
+  for (const [, u] of l.matchAll(/\(https:\/\/ibraguimovstudio\.com\/([^)]+)\)/g)) { const t = await get(u); assert.ok(t.startsWith('# ') && !/\{\{|<div/.test(t), u); }
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(await get(f), PRIV);
+});
+
+await test('páginas interiores: el objeto 3D, las preguntas y las capturas funcionan', { path: 'servicios/diseno-web' }, async (p) => {
+  await p.mouse.move(500, 300);
+  await p.mouse.move(800, 300, { steps: 5 });
+  await p.waitForSelector('.cab__obj canvas');
+  await p.locator('.faq__i summary').first().click();
+  await p.waitForTimeout(600);
+  assert.ok(await p.locator('.faq__i .faq__a').first().isVisible());
+  await p.goto(`${URL_}portfolio/corredera-gourmet`);
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+  await p.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
+});
+
+await test('contacto: el formulario de su página funciona igual que el de la portada', { path: 'contacto' }, async (p) => {
+  await jump(p, '#contacto');
+  await p.fill('#f-name', 'Ana');
+  await p.fill('#f-msg', 'Quiero una carta con QR');
+  await p.locator('.form [name=accept]').check();
+  await p.locator('.form button[value=wa]').click();
+  assert.equal((await p.evaluate(() => window.__open)).length, 1);
+});
+
+await test('creador de enlaces de WhatsApp: enlace correcto y QR que se lee', { path: 'herramientas/enlace-whatsapp' }, async (p) => {
+  await p.fill('#h-tel', '612 345 678');
+  await p.fill('#h-msg', 'Hola, quiero reservar mesa & cenar');
+  const want = 'https://wa.me/34612345678?text=Hola%2C%20quiero%20reservar%20mesa%20%26%20cenar';
+  await p.waitForFunction((u) => document.querySelector('[data-link]').textContent === u && document.querySelector('[data-qr] svg'), want);
+  const [d] = await Promise.all([p.waitForEvent('download'), p.locator('[data-do=png]').click()]);
+  const { data, info } = await sharp(await d.path()).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  assert.equal(jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data, want);
+  await p.fill('#h-tel', '123');
+  await p.locator('#h-msg').focus();
+  assert.match(await p.locator('#h-err').textContent(), /Revisa el número/);
+});
+
+await test('tarjeta digital: WhatsApp a la vista y contacto descargable', { path: 'hola', viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, async (p) => {
+  const q = await p.locator('.hola__b a[href^="https://wa.me/34677467134"]').boundingBox();
+  assert.ok(q && q.y + q.height < 740);
+  const [d] = await Promise.all([p.waitForEvent('download'), p.locator('[data-vcard]').tap()]);
+  assert.match(fs.readFileSync(await d.path(), 'utf8'), /EMAIL;TYPE=INTERNET:hola@ibraguimovstudio\.com/);
+});
+
+// Solo con el servidor de Cloudflare (E2E_URL): redirecciones, página perdida y contador
+if (process.env.E2E_URL) await test('redirecciones permanentes, página perdida y contador protegido', {}, async () => {
+  const go = async (u) => { const r = await fetch(URL_ + u, { redirect: 'manual' }); return [r.status, new URL(r.headers.get('location') ?? '/', URL_).pathname]; };
+  for (const [a, z] of [['privacidad', '/legal/privacidad'], ['privacidad.html', '/legal/privacidad'], ['cookies', '/legal/cookies'], ['servicios/', '/servicios'], ['servicios/diseno-web.html', '/servicios/diseno-web'], ['proyectos/dni-gym', '/portfolio/dni-gym'], ['como-trabajo', '/proceso']]) assert.deepEqual(await go(a), [301, z], a);
+  assert.equal((await go('esto-no-existe'))[0], 404);
+  assert.equal((await fetch(`${URL_}e`, { method: 'POST', body: '{}' })).status, 403);
 });
 
 await b.close();

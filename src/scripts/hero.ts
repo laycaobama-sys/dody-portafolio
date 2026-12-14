@@ -1,28 +1,22 @@
-import { $, $$, clamp, ease, fine, pointer, reduced, whileVisible } from './motion';
+import { $, $$, clamp, fine, pointer, reduced, whileVisible } from './motion';
 import type { Wings } from '../three/wings';
 
 export function hero() {
   const root = $('[data-hero]')!, box = $('.hero__wings', root)!, canvas = $<HTMLCanvasElement>('canvas', box)!;
   const dody = $('.hero__dody', root)!, name = $('.hero__name', root)!, chars = $$('.ch', root);
-  // Imagen fija de las alas cuando no hay 3D o se prefiere menos movimiento
-  const still = () => { wings = null; box.classList.remove('live'); box.classList.add('still'); };
-  let wings: Wings | null = null;
-  if (reduced) { still(); return; }
-
-  let t0 = 0, quality = 1, slow = 0, frames = 0, skip = false;
+  if (reduced) return;
+  // La portada se pinta con una imagen de las alas. El 3D en directo empieza cuando alguien mueve el ratón:
+  // así la página aparece al instante y los móviles no gastan batería.
+  let wings: Wings | null = null, t0 = 0, quality = 1, slow = 0, frames = 0, skip = false;
   const size = () => { if (wings) wings.size(box.clientWidth, box.clientHeight, clamp(devicePixelRatio * 1.5, 1.5, 2) * quality); };
   const start = async () => {
     const { createWings } = await import('../three/wings');
-    wings = createWings(canvas, innerWidth > 820);
+    wings = createWings(canvas);
     size();
-    box.classList.add('live');
     new ResizeObserver(size).observe(box);
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); still(); });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); wings = null; box.classList.remove('live'); });
   };
-  // Las alas se cargan cuando el nombre y la foto ya están en pantalla
-  const later = () => { setTimeout(() => start().catch(still), 60); };
-  if (document.readyState === 'complete') later();
-  else addEventListener('load', later, { once: true });
+  if (fine) addEventListener('pointermove', () => setTimeout(() => start().catch(() => { wings = null; }), document.readyState === 'complete' ? 0 : 900), { once: true, passive: true });
 
   // Letras que se inclinan en 3D hacia el cursor
   const pos = chars.map(() => ({ x: 0, y: 0, k: 0, a: 0 }));
@@ -30,14 +24,18 @@ export function hero() {
     const top = root.getBoundingClientRect().top;
     chars.forEach((c, i) => { const r = c.getBoundingClientRect(); Object.assign(pos[i]!, { x: r.left + r.width / 2, y: r.top - top + r.height / 2 }); });
   };
-  setTimeout(measure, 2200);
+  if (fine) setTimeout(measure, 2200);
   addEventListener('resize', measure);
 
+  let was = '';
   whileVisible(root, (now, dt) => {
     const top = root.getBoundingClientRect().top, h = root.clientHeight, k = clamp(-top / h);
-    const sx = fine ? pointer.sx : Math.sin(now * 0.5) * 0.35, sy = fine ? pointer.sy : 0;
-    dody.style.transform = `translate3d(${-sx * 16}px,${k * h * 0.16}px,0) rotateY(${sx * 3.2}deg) scale(${1 + k * 0.05})`;
-    name.style.transform = `translate3d(${sx * 18}px,${-k * h * 0.14 + sy * 5}px,0)`;
+    const sx = fine ? pointer.sx : 0, sy = fine ? pointer.sy : 0, state = `${k.toFixed(3)} ${sx.toFixed(3)} ${sy.toFixed(3)}`;
+    if (state !== was) {
+      was = state;
+      dody.style.transform = `translate3d(${-sx * 16}px,${k * h * 0.16}px,0) rotateY(${sx * 3.2}deg) scale(${1 + k * 0.05})`;
+      name.style.transform = `translate3d(${sx * 18}px,${-k * h * 0.14 + sy * 5}px,0)`;
+    }
     if (fine && now > 2.2) {
       const R = Math.max(150, innerWidth * 0.14), s = 1 - Math.exp(-dt * 9);
       chars.forEach((c, i) => {
@@ -57,9 +55,10 @@ export function hero() {
     }
     if (skip && frames % 2) return;
     const live = fine && pointer.seen;
-    wings.open(ease(clamp((now - t0) / 2.4)) * (1 - k * 0.75));
+    wings.open(1 - k * 0.75);
     wings.pointer(live ? pointer.x / innerWidth * 2 - 1 : Math.sin(now * 0.4) * 0.6, live ? 1 - (pointer.y - top) / box.clientHeight * 2 : 0.3 + Math.sin(now * 0.27) * 0.3);
     wings.tilt(sx * 0.14, sy * 0.07);
     wings.render(now);
+    if (now - t0 > 0.1) box.classList.add('live');
   }, '0px');
 }

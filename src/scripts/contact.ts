@@ -5,11 +5,11 @@ export const CONTACT = {
   phone: '+34 677 467 134',
   tel: '+34677467134',
   wa: '34677467134',
-  email: 'ibraguimova19@gmail.com',
+  email: 'hola@ibraguimovstudio.com',
 } as const;
 
-export interface Lead { reason: string; name: string; web?: string; message: string }
-export type LeadErrors = Partial<Record<'name' | 'web' | 'message', string>>;
+export interface Lead { reason: string; name: string; web?: string; message: string; accept: boolean }
+export type LeadErrors = Partial<Record<'name' | 'web' | 'message' | 'accept', string>>;
 
 export function normalizeWeb(raw: string): string | null {
   const v = raw.trim();
@@ -27,6 +27,7 @@ export function validate(l: Lead): LeadErrors {
   if (l.name.trim().length < 2) e.name = 'Escribe tu nombre.';
   if (l.web && normalizeWeb(l.web) === null) e.web = 'Revisa la dirección. Ejemplo: tunegocio.es';
   if (l.message.trim().length < 10) e.message = 'Cuéntame un poco más, con una frase basta.';
+  if (!l.accept) e.accept = 'Marca la casilla para poder enviarlo.';
   return e;
 }
 
@@ -42,3 +43,11 @@ export function vcard(url = ''): string {
   return ['BEGIN:VCARD', 'VERSION:3.0', 'N:Ibraguimov;Dody;;;', `FN:${CONTACT.name}`, `ORG:${CONTACT.org}`, 'TITLE:Fundador',
     `TEL;TYPE=CELL,VOICE:${CONTACT.tel}`, `EMAIL;TYPE=INTERNET:${CONTACT.email}`, url && `URL:${url}`, 'END:VCARD', ''].filter((x, i, a) => x || i === a.length - 1).join('\r\n');
 }
+
+/** Número en formato internacional, sin signos. Añade el 34 a los números españoles de nueve cifras. */
+export function phone(raw: string): string | null {
+  const plus = /^\s*(\+|00)/.test(raw), d = raw.replace(/\D/g, '').replace(/^00/, '');
+  if (!plus && /^[6789]\d{8}$/.test(d)) return `34${d}`;
+  return d.length >= 10 && d.length <= 15 && !d.startsWith('0') ? d : null;
+}
+export const link = (tel: string, msg: string) => `https://wa.me/${tel}${msg.trim() ? `?text=${encodeURIComponent(msg.trim())}` : ''}`;

@@ -19,23 +19,32 @@
     "render:3d": "node tools/render-3d.mjs",
     "share": "node tools/share.mjs",
     "cards": "node tools/cards.mjs",
-    "deploy": "npm run check && npx wrangler@4 deploy"
+    "deploy": "npm run check && wrangler deploy",
+    "images": "node tools/images.mjs",
+    "deploy:redireccion": "wrangler deploy -c redireccion/wrangler.jsonc",
+    "informe": "node tools/informe.mjs",
+    "ia": "node tools/ia.mjs",
+    "avisar": "node tools/avisar.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "three": "^0.187.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/qrcode": "^1.5.6",
     "@types/three": "^0.187.0",
     "jsqr": "^1.4.0",
     "lucide-static": "^1.91.0",
+    "marked": "^18.4.1",
     "oxlint": "^1.98.0",
     "playwright-core": "^1.66.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
+    "three": "^0.187.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   }
 }

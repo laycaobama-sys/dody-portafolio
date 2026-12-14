@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ibraguimov Studio · Páginas web, aplicaciones e IA para negocios</title>
-<meta name="description" content="Dody Ibraguimov crea páginas web, aplicaciones a medida, vídeos y automatizaciones con IA para empresas y negocios. Mira sus aplicaciones en funcionamiento.">
+<title>Páginas web y aplicaciones en Madrid · Ibraguimov Studio</title>
+<meta name="description" content="Páginas web, aplicaciones a medida, IA y vídeo para negocios, desde Madrid. Precio y plazo por escrito y ves el avance en un enlace.">
 <meta name="theme-color" content="#05060D">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Ibraguimov Studio">
-<meta property="og:title" content="Ibraguimov Studio · Webs, aplicaciones e IA para negocios">
+<meta property="og:title" content="Webs, aplicaciones e IA para negocios · Ibraguimov Studio">
 <meta property="og:description" content="Entra y mira las aplicaciones de Dody Ibraguimov funcionando, con sus paneles reales.">
 <!--site--><link rel="canonical" href="%SITE%/">
 <meta property="og:url" content="%SITE%/">
@@ -24,26 +24,15 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken.woff2" crossorigin>
 <link rel="preload" as="image" href="/media/dody/recorte.webp" imagesrcset="/media/dody/recorte-520.webp 520w, /media/dody/recorte.webp 780w" imagesizes="(max-width: 820px) 86vw, 46vw" fetchpriority="high">
 <link rel="stylesheet" href="/src/styles/main.css">
+<link rel="alternate" type="text/plain" title="Resumen para asistentes de IA" href="/llms.txt">
 <!--ld-->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.md"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <!--sprite-->
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="nav" data-nav>
-  <div class="nav__in wrap">
-    <a class="brand" href="#inicio" aria-label="Ibraguimov Studio, inicio"><img src="/media/marca-96.webp" alt="" width="96" height="77"><span>Ibraguimov <em>Studio</em></span></a>
-    <nav class="nav__links" id="menu" aria-label="Principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajo</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn btn--wa" href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}<span>WhatsApp</span></a>
-    <button type="button" class="nav__btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
-  </div>
-</header>
+{{header}}
 
 <main id="contenido">
   <section class="hero" id="inicio" data-hero>
@@ -52,10 +41,11 @@
         <div class="hero__wings"><canvas aria-hidden="true"></canvas></div>
         <img class="hero__dody" src="/media/dody/recorte.webp" srcset="/media/dody/recorte-520.webp 520w, /media/dody/recorte.webp 780w" sizes="(max-width: 820px) 86vw, 46vw" alt="Dody Ibraguimov, con traje azul marino y camisa blanca" width="780" height="1012" fetchpriority="high" draggable="false">
         <div class="hero__shade"></div>
-        <h1 class="hero__name"><span class="sr">Dody Ibraguimov, creación de páginas web y aplicaciones</span><span class="hero__first" aria-hidden="true">Dody</span><span class="hero__last" aria-hidden="true">{{letters}}</span></h1>
+        <p class="hero__name" aria-hidden="true"><span class="hero__first">Dody</span><span class="hero__last">{{letters}}</span></p>
       </div>
       <div class="hero__copy">
-        <p class="hero__lead">Creo webs, aplicaciones y vídeos para que tu negocio consiga más clientes.</p>
+        <h1 class="hero__h1">Páginas web y aplicaciones a medida en Madrid</h1>
+        <p class="hero__lead">Soy Dody Ibraguimov. Creo webs, aplicaciones y vídeos para que tu negocio consiga más clientes.</p>
         <div class="hero__cta">
           <a class="btn btn--cop" href="#contacto">Cuéntame tu proyecto</a>
           <a class="btn btn--line" href="#proyectos">Ver mis aplicaciones</a>
@@ -111,6 +101,16 @@
         <svg class="how__line" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 150C90 180 180 96 300 92C430 88 500 150 640 128C790 104 830 34 980 38C1080 41 1140 70 1196 24"/></svg>
         <ol class="steps">{{steps}}</ol>
       </div>
+      <div class="pact" data-r>
+        <p class="pact__t">Antes de empezar lo tienes todo por escrito.</p>
+        <ul>
+          <li>{{i:file-check}}<span><b>Precio cerrado</b>Sabes cuánto cuesta y qué incluye.</span></li>
+          <li>{{i:calendar-check}}<span><b>Plazo acordado</b>Sabes qué día lo tienes.</span></li>
+          <li>{{i:eye}}<span><b>Avance a la vista</b>Lo sigues en un enlace.</span></li>
+          <li>{{i:globe}}<span><b>En tu dominio</b>Se publica con tu nombre.</span></li>
+        </ul>
+        <a class="link" href="/proceso">Cómo trabajo, paso a paso{{i:arrow-right}}</a>
+      </div>
     </div>
   </section>
 
@@ -127,12 +127,19 @@
         <h2 data-r>Hola, soy Dody.</h2>
         <p data-r>He creado tres aplicaciones propias que están publicadas y en marcha: DNI Growth, DNI Gym y DNI Directos. También he hecho la web y la tienda de Corredera Gourmet, en Madrid.</p>
         <p data-r>Lo que aprendo construyendo mis productos lo pongo en los tuyos. Diseño, programo y preparo los vídeos, así que hablas siempre con la persona que hace el trabajo.</p>
-        <p data-r><a class="btn btn--cop" href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}Hablar conmigo</a></p>
+        <p data-r><a class="btn btn--cop" href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}Hablar conmigo</a><a class="link" href="/sobre-mi">Conóceme mejor{{i:arrow-right}}</a></p>
       </div>
     </div>
   </section>
 
-  <section class="con" id="contacto">
+  <section class="preg preg--casa" id="preguntas">
+    <div class="wrap preg__in">
+      <div><h2 data-r>Lo que me preguntan antes de empezar</h2><p class="preg__m" data-r><a class="link" href="/faq">Todas las preguntas{{i:arrow-right}}</a><a class="link" href="/precios">Precios orientativos{{i:arrow-right}}</a><a class="link" href="/blog">Guías para tu negocio{{i:arrow-right}}</a></p></div>
+      {{faq}}
+    </div>
+  </section>
+
+  <!--formulario--><section class="con" id="contacto">
     <div class="con__in wrap">
       <div class="con__l">
         <h2 data-r>Envíame tu web. Te diré qué mejoraría primero.</h2>
@@ -144,19 +151,20 @@
             <div class="field"><label for="f-web">Tu web <span>(si tienes)</span></label><input id="f-web" name="web" inputmode="url" autocomplete="url" placeholder="tunegocio.es" aria-describedby="e-web"><p class="err" id="e-web"></p></div>
           </div>
           <div class="field"><label for="f-msg">Tu mensaje</label><textarea id="f-msg" name="message" rows="3" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+          <div class="acepto"><label><input type="checkbox" name="accept" required aria-describedby="e-accept"><span>He leído y acepto la <a href="/legal/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label><p class="err" id="e-accept"></p></div>
           <div class="form__go">
             <button class="btn btn--cop" type="submit" value="wa">{{i:whatsapp}}Enviar por WhatsApp</button>
             <button class="btn btn--line" type="submit" value="mail">{{i:mail}}Enviar por correo</button>
           </div>
           <p class="form__ok" role="status" aria-live="polite"></p>
-          <p class="form__legal">Tu mensaje se abre en tu WhatsApp o en tu correo y lo envías tú. Esta web no guarda nada. <a href="/privacidad.html">Privacidad</a></p>
+          <p class="form__legal"><b>Información básica.</b> Responsable: Dody Ibraguimov. Finalidad: responderte y prepararte un presupuesto. Base: tu petición y tu consentimiento. No se ceden datos salvo obligación legal; al escribir por WhatsApp o correo intervienen esos servicios. Puedes acceder a tus datos, corregirlos o borrarlos en {{email}}. Tu mensaje se abre en tu WhatsApp o en tu correo y lo envías tú: esta web no lo guarda.</p>
         </form>
       </div>
       <div class="con__r">
         <div class="bc" data-card>
           <button type="button" class="bc__in" aria-label="Tarjeta de visita de Dody Ibraguimov. Pulsa para darle la vuelta" data-cur="Girar">
-            <img class="bc__f" src="/media/tarjeta/frente.webp" alt="" width="1004" height="650" loading="lazy" decoding="async" draggable="false">
-            <img class="bc__k" src="/media/tarjeta/dorso.webp" alt="" width="1004" height="650" loading="lazy" decoding="async" draggable="false">
+            <img class="bc__f" src="/media/tarjeta/frente.webp?v=3" alt="" width="1004" height="650" loading="lazy" decoding="async" draggable="false">
+            <img class="bc__k" src="/media/tarjeta/dorso.webp?v=3" alt="" width="1004" height="650" loading="lazy" decoding="async" draggable="false">
           </button>
         </div>
         <ul class="data">
@@ -167,20 +175,10 @@
         </ul>
       </div>
     </div>
-  </section>
+  </section><!--/formulario-->
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__top">
-      <p>Páginas web, aplicaciones, vídeo e inteligencia artificial para empresas y negocios.</p>
-      <nav aria-label="Aplicaciones">{{footlinks}}</nav>
-      <nav aria-label="Contacto"><a href="{{tel}}">{{phone}}</a><a href="{{mail}}">{{email}}</a><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></nav>
-    </div>
-    <p class="foot__big" aria-hidden="true">Ibraguimov <em>Studio</em></p>
-    <p class="foot__end"><span>© {{year}} Dody Ibraguimov</span><a href="/privacidad.html">Privacidad</a><a href="#inicio">Volver arriba</a></p>
-  </div>
-</footer>
+{{footer}}
 
 <a class="fab" href="{{wa}}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-fab>{{i:whatsapp}}</a>
 <div class="toast" role="status" aria-live="polite" data-toast></div>

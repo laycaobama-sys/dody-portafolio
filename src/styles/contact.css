@@ -21,10 +21,18 @@
 .field [aria-invalid=true]{border-color:#FF9C86}
 .err{color:#FFB3A1;font-size:.95rem;min-height:0}
 .err:not(:empty){margin-top:6px}
+.acepto label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;line-height:1.45;min-height:44px;padding-top:9px}
+.acepto input{appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:8px;border:1.5px solid rgba(255,245,234,.5);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.acepto input::before{content:'';width:12px;height:7px;border:solid #130C08;border-width:0 0 2.5px 2.5px;rotate:-45deg;translate:0 -2px;scale:0;transition:scale .25s var(--out)}
+.acepto input:checked{background:var(--cobre);border-color:var(--cobre)}
+.acepto input:checked::before{scale:1}
+.acepto [aria-invalid=true]{border-color:#FF9C86}
+.acepto a{text-decoration:underline;text-underline-offset:.2em}
 .form__go{display:flex;flex-wrap:wrap;gap:12px}
 .form__ok{font-weight:600;color:#A8E6B6}
 .form__ok:empty{display:none}
-.form__legal{font-size:.92rem;color:var(--tx2);max-width:60ch;line-height:1.5}
+.form__legal{font-size:.92rem;color:var(--tx2);max-width:68ch;line-height:1.5}
+.form__legal b{color:var(--tx);font-weight:600}
 .form__legal a,.form__ok a{text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding:4px 0}
 
 .bc{perspective:1300px;max-width:470px;margin-inline:auto}
