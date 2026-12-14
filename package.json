@@ -1,0 +1,41 @@
+{
+  "name": "ibraguimov-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portafolio de Dody Ibraguimov · Ibraguimov Studio",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "e2e": "node tools/e2e.mjs",
+    "render:3d": "node tools/render-3d.mjs",
+    "share": "node tools/share.mjs",
+    "cards": "node tools/cards.mjs",
+    "deploy": "npm run check && npx wrangler@4 deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "jsqr": "^1.4.0",
+    "lucide-static": "^1.91.0",
+    "oxlint": "^1.98.0",
+    "playwright-core": "^1.66.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,4 @@
+/* Grosor óptico de los titulares. Va el último porque «font» lo reinicia. */
+h1,h2,h3,.brand,.say__txt,.me__card b,.nav__links a,.ring__f span{font-variation-settings:'opsz' 18}
+.hero__name,.foot__big{font-variation-settings:'opsz' 20}
+.step__n{font-variation-settings:'opsz' 8}

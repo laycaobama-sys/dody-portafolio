@@ -1,0 +1,21 @@
+import { $$, reveals } from './scripts/motion';
+import { nav } from './scripts/nav';
+import { hero } from './scripts/hero';
+import { statement } from './scripts/statement';
+import { projects } from './scripts/projects';
+import { services } from './scripts/services';
+import { details } from './scripts/details';
+import { contactForm } from './scripts/contact-form';
+import { businessCard } from './scripts/business-card';
+import { cursor } from './scripts/cursor';
+
+document.documentElement.classList.add('js');
+// Cada pieza arranca por separado: si una falla, el resto de la página sigue funcionando.
+for (const start of [nav, reveals, hero, statement, projects, services, details, contactForm, businessCard, cursor]) {
+  try {
+    start();
+  } catch (err) {
+    console.error(`No se pudo iniciar ${start.name}`, err);
+    if (start === reveals) $$('[data-r]').forEach((e) => e.classList.add('in'));
+  }
+}

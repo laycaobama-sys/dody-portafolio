@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ibraguimov Studio · Páginas web, aplicaciones e IA para negocios</title>
+<meta name="description" content="Dody Ibraguimov crea páginas web, aplicaciones a medida, vídeos y automatizaciones con IA para empresas y negocios. Mira sus aplicaciones en funcionamiento.">
+<meta name="theme-color" content="#05060D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Ibraguimov Studio">
+<meta property="og:title" content="Ibraguimov Studio · Webs, aplicaciones e IA para negocios">
+<meta property="og:description" content="Entra y mira las aplicaciones de Dody Ibraguimov funcionando, con sus paneles reales.">
+<!--site--><link rel="canonical" href="%SITE%/">
+<meta property="og:url" content="%SITE%/">
+<meta property="og:image" content="%SITE%/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><!--/site-->
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bodoni.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/hanken.woff2" crossorigin>
+<link rel="preload" as="image" href="/media/dody/recorte.webp" imagesrcset="/media/dody/recorte-520.webp 520w, /media/dody/recorte.webp 780w" imagesizes="(max-width: 820px) 86vw, 46vw" fetchpriority="high">
+<link rel="stylesheet" href="/src/styles/main.css">
+<!--ld-->
+</head>
+<body>
+<!--sprite-->
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" data-nav>
+  <div class="nav__in wrap">
+    <a class="brand" href="#inicio" aria-label="Ibraguimov Studio, inicio"><img src="/media/marca-96.webp" alt="" width="96" height="77"><span>Ibraguimov <em>Studio</em></span></a>
+    <nav class="nav__links" id="menu" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--wa" href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}<span>WhatsApp</span></a>
+    <button type="button" class="nav__btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio" data-hero>
+    <div class="hero__pin">
+      <div class="hero__stage">
+        <div class="hero__wings"><canvas aria-hidden="true"></canvas></div>
+        <img class="hero__dody" src="/media/dody/recorte.webp" srcset="/media/dody/recorte-520.webp 520w, /media/dody/recorte.webp 780w" sizes="(max-width: 820px) 86vw, 46vw" alt="Dody Ibraguimov, con traje azul marino y camisa blanca" width="780" height="1012" fetchpriority="high" draggable="false">
+        <div class="hero__shade"></div>
+        <h1 class="hero__name"><span class="sr">Dody Ibraguimov, creación de páginas web y aplicaciones</span><span class="hero__first" aria-hidden="true">Dody</span><span class="hero__last" aria-hidden="true">{{letters}}</span></h1>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__lead">Creo webs, aplicaciones y vídeos para que tu negocio consiga más clientes.</p>
+        <div class="hero__cta">
+          <a class="btn btn--cop" href="#contacto">Cuéntame tu proyecto</a>
+          <a class="btn btn--line" href="#proyectos">Ver mis aplicaciones</a>
+        </div>
+      </div>
+      <ul class="hero__data">
+        <li><a href="{{tel}}">{{i:phone}}<span>{{phone}}</span></a></li>
+        <li><a href="{{mail}}">{{i:mail}}<span>{{email}}</span></a></li>
+        <li><a href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}<span>Escríbeme por WhatsApp</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="say" data-say aria-label="Para qué sirve una buena web">
+    <div class="say__pin">
+      <canvas class="say__mono" width="760" height="608" aria-hidden="true"></canvas>
+      <p class="say__txt" data-words>Que te encuentren en Google. Que te escriban por WhatsApp. Que reserven sin llamarte. <em>Para eso sirve una buena web.</em></p>
+    </div>
+  </section>
+
+  <section class="pros" id="proyectos">
+    <div class="pros__head wrap">
+      <h2 data-r>Aplicaciones que ya están funcionando</h2>
+      <div data-r>
+        <p>Las he diseñado y construido yo, y puedes entrar a verlas ahora mismo. Elige una función y mira su panel real.</p>
+        <nav class="jump" aria-label="Ir a un proyecto">{{jump}}</nav>
+      </div>
+    </div>
+    {{projects}}
+  </section>
+
+  <section class="srv" id="servicios" data-srvs>
+    <div class="srv__pin">
+      <div class="srv__in wrap">
+        <div class="srv__txt">
+          <h2>Lo que puedo hacer por tu empresa</h2>
+          <ol class="srv__list">{{services}}</ol>
+          <div class="srv__nav">
+            <button type="button" data-dir="-1" aria-label="Servicio anterior">{{i:chevron-left}}</button>
+            <span aria-live="polite" data-count>1 de 7</span>
+            <button type="button" data-dir="1" aria-label="Servicio siguiente">{{i:chevron-right}}</button>
+          </div>
+        </div>
+        <div class="ring"><ul class="ring__in" aria-label="Servicios">{{ring}}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="proceso">
+    <div class="wrap">
+      <h2 data-r>Cómo trabajo</h2>
+      <div class="how__row">
+        <svg class="how__line" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 150C90 180 180 96 300 92C430 88 500 150 640 128C790 104 830 34 980 38C1080 41 1140 70 1196 24"/></svg>
+        <ol class="steps">{{steps}}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="me" id="sobre-mi" data-me>
+    <div class="me__in wrap">
+      <div class="me__pic" data-tilt>
+        <div class="me__card">
+          <i class="me__plate"></i>
+          <img src="/media/dody/retrato.webp" alt="Retrato de Dody Ibraguimov" width="780" height="1012" loading="lazy" decoding="async" draggable="false">
+          <p><b>Dody Ibraguimov</b>Fundador de Ibraguimov Studio</p>
+        </div>
+      </div>
+      <div class="me__txt">
+        <h2 data-r>Hola, soy Dody.</h2>
+        <p data-r>He creado tres aplicaciones propias que están publicadas y en marcha: DNI Growth, DNI Gym y DNI Directos. También he hecho la web y la tienda de Corredera Gourmet, en Madrid.</p>
+        <p data-r>Lo que aprendo construyendo mis productos lo pongo en los tuyos. Diseño, programo y preparo los vídeos, así que hablas siempre con la persona que hace el trabajo.</p>
+        <p data-r><a class="btn btn--cop" href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}Hablar conmigo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="con" id="contacto">
+    <div class="con__in wrap">
+      <div class="con__l">
+        <h2 data-r>Envíame tu web. Te diré qué mejoraría primero.</h2>
+        <p class="con__lead" data-r>Y si todavía no tienes, cuéntame tu idea.</p>
+        <form class="form" novalidate data-form data-r>
+          <fieldset><legend>¿Qué necesitas?</legend><div class="chips">{{reasons}}</div></fieldset>
+          <div class="form__2">
+            <div class="field"><label for="f-name">Tu nombre</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+            <div class="field"><label for="f-web">Tu web <span>(si tienes)</span></label><input id="f-web" name="web" inputmode="url" autocomplete="url" placeholder="tunegocio.es" aria-describedby="e-web"><p class="err" id="e-web"></p></div>
+          </div>
+          <div class="field"><label for="f-msg">Tu mensaje</label><textarea id="f-msg" name="message" rows="3" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+          <div class="form__go">
+            <button class="btn btn--cop" type="submit" value="wa">{{i:whatsapp}}Enviar por WhatsApp</button>
+            <button class="btn btn--line" type="submit" value="mail">{{i:mail}}Enviar por correo</button>
+          </div>
+          <p class="form__ok" role="status" aria-live="polite"></p>
+          <p class="form__legal">Tu mensaje se abre en tu WhatsApp o en tu correo y lo envías tú. Esta web no guarda nada. <a href="/privacidad.html">Privacidad</a></p>
+        </form>
+      </div>
+      <div class="con__r">
+        <div class="bc" data-card>
+          <button type="button" class="bc__in" aria-label="Tarjeta de visita de Dody Ibraguimov. Pulsa para darle la vuelta" data-cur="Girar">
+            <img class="bc__f" src="/media/tarjeta/frente.webp" alt="" width="1004" height="650" loading="lazy" decoding="async" draggable="false">
+            <img class="bc__k" src="/media/tarjeta/dorso.webp" alt="" width="1004" height="650" loading="lazy" decoding="async" draggable="false">
+          </button>
+        </div>
+        <ul class="data">
+          <li><a href="{{tel}}">{{i:phone}}<span><small>Teléfono</small>{{phone}}</span></a><button type="button" data-copy="{{phone}}" aria-label="Copiar el teléfono">{{i:copy}}{{i:check}}</button></li>
+          <li><a href="{{mail}}">{{i:mail}}<span><small>Correo</small>{{email}}</span></a><button type="button" data-copy="{{email}}" aria-label="Copiar el correo">{{i:copy}}{{i:check}}</button></li>
+          <li><a href="{{wa}}" target="_blank" rel="noopener">{{i:whatsapp}}<span><small>WhatsApp</small>Abrir conversación</span></a></li>
+          <li><button type="button" class="data__v" data-vcard>{{i:user-round-plus}}<span><small>En tu agenda</small>Guardar mi contacto</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <p>Páginas web, aplicaciones, vídeo e inteligencia artificial para empresas y negocios.</p>
+      <nav aria-label="Aplicaciones">{{footlinks}}</nav>
+      <nav aria-label="Contacto"><a href="{{tel}}">{{phone}}</a><a href="{{mail}}">{{email}}</a><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></nav>
+    </div>
+    <p class="foot__big" aria-hidden="true">Ibraguimov <em>Studio</em></p>
+    <p class="foot__end"><span>© {{year}} Dody Ibraguimov</span><a href="/privacidad.html">Privacidad</a><a href="#inicio">Volver arriba</a></p>
+  </div>
+</footer>
+
+<a class="fab" href="{{wa}}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-fab>{{i:whatsapp}}</a>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<dialog class="big" data-big aria-label="Pantalla en grande">
+  <div class="big__bar"><p data-big-t></p><button type="button" data-big-x aria-label="Cerrar">{{i:x}}</button></div>
+  <div class="big__scr"><img data-big-i alt="" width="1440" height="900"></div>
+  <div class="big__nav"><button type="button" data-big-d="-1">{{i:chevron-left}}Anterior</button><button type="button" data-big-d="1">Siguiente{{i:chevron-right}}</button></div>
+</dialog>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
