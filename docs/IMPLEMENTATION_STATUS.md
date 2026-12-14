@@ -8,12 +8,19 @@ Actualizado el 14 de diciembre de 2026.
 | Cuatro proyectos con 24 funciones y sus paneles | Real | `npm run e2e` pulsa las 24 y comprueba el panel que aparece |
 | Vídeo del panel de DNI Directos | Real | `npm run e2e` comprueba que se reproduce y salta a cada función |
 | Servicios en anillo 3D | Real | `npm run e2e` recorre los 7 |
-| Formulario a WhatsApp o correo | Real | `npm test` y `npm run e2e` comprueban el texto que llega |
+| Formulario a WhatsApp o correo, con casilla de privacidad | Real | `npm test` y `npm run e2e` comprueban el texto que llega |
 | Copiar datos y guardar contacto | Real | `npm run e2e` lee el portapapeles y el archivo descargado |
 | Tarjetas de visita para imprenta | Real | `npm run cards` lee el QR de la imagen final |
-| Publicación en internet | Real | https://ibraguimov-studio.ibraguimova19.workers.dev (Cloudflare Workers), con `npm run e2e` sobre la web publicada |
-| Dominio propio | Pendiente | Falta que Dody confirme el nombre y lo compre |
-| Aviso legal | Bloqueado | Faltan el NIF y el domicilio profesional de Dody |
+| Dominio ibraguimovstudio.com | Real | `npm run e2e` completo sobre la web publicada: 31 de 31. La dirección antigua y `www` responden 301 |
+| Correo hola@ibraguimovstudio.com | Real | Reenvío activo en Cloudflare. Para responder desde esa dirección falta un paso de Dody |
+| 33 páginas para buscadores y tarjeta digital `/hola` | Real | `npm run e2e` revisa título, descripción, datos, enlaces e imágenes de todas |
+| Alta en Google y Bing | Real | Dominio verificado en los dos. Google leyó el mapa: 33 páginas, «Correcto». Salir en los resultados tarda de días a semanas |
+| Textos legales | Parcial | Publicados con los datos de Dody. Falta la revisión de un gestor |
+| Velocidad en móvil | Real | 100 en PageSpeed Insights (14/12/2026); LCP 1,6 s |
+| Recuento anónimo de visitas | Real | `npm test` (13 casos) y `npm run informe` sobre la base de datos publicada |
+| Creador de enlaces de WhatsApp | Real | `npm run e2e` lee el QR descargado |
+| Vídeo en iPhone | Parcial | Corregido para funcionar sin envío por trozos. Sin probar en un iPhone real |
+| Ficha de Google, reseñas y perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
 
 ## Origen de las capturas
 
