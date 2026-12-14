@@ -16,7 +16,7 @@ Actualizado el 14 de diciembre de 2026.
 | 33 páginas para buscadores y tarjeta digital `/hola` | Real | `npm run e2e` revisa título, descripción, datos, enlaces e imágenes de todas |
 | Alta en Google y Bing | Real | Dominio verificado en los dos. Google leyó el mapa: 33 páginas, «Correcto». Salir en los resultados tarda de días a semanas |
 | Textos legales | Parcial | Publicados con los datos de Dody. Falta la revisión de un gestor |
-| Velocidad en móvil | Real | 100 en PageSpeed Insights (14/12/2026); LCP 1,6 s |
+| Velocidad | Real | 100 en PageSpeed Insights (14/12/2026); LCP 1,7 s en móvil y 0,4 s en ordenador |
 | Recuento anónimo de visitas | Real | `npm test` (13 casos) y `npm run informe` sobre la base de datos publicada |
 | Creador de enlaces de WhatsApp | Real | `npm run e2e` lee el QR descargado |
 | Vídeo en iPhone | Parcial | Corregido para funcionar sin envío por trozos. Sin probar en un iPhone real |

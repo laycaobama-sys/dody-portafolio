@@ -5,14 +5,14 @@
 | | Antes | Ahora | Cómo se midió |
 | --- | --- | --- | --- |
 | Rendimiento en móvil | 46 | **100** | Lighthouse: antes en el equipo de Dody, ahora en PageSpeed Insights de Google |
-| Aparece lo principal (LCP) | 4,9 s | **1,6 s** | Igual |
+| Aparece lo principal (LCP) | 4,9 s | **1,7 s** | Igual |
 | Página bloqueada (TBT) | 4.190 ms | **0 ms** | Igual |
 | Peso de la portada en móvil | 2.173 KB | **341 KB** | Lighthouse en el mismo equipo las dos veces |
 | Accesibilidad | 97 | **100** | Igual que el rendimiento |
 | Buenas prácticas y SEO | 100 y 100 | 100 y 100 | Igual |
 | Páginas que Google puede mostrar | 2 | **33** | Mapa del sitio |
 
-Ojo con la comparación: el equipo de Dody es lento y baja la nota. En ese mismo equipo la portada pasó de 46 a 71. El informe de Google: https://pagespeed.web.dev/analysis/https-ibraguimovstudio-com/zm450ag6tkjl7qo9l0z5hq
+Ojo con la comparación: el equipo de Dody es lento y baja la nota. En ese mismo equipo la portada pasó de 46 a 71. El informe de Google de la versión final, con 100 en las cuatro notas en móvil y en ordenador: https://pagespeed.web.dev/analysis/https-ibraguimovstudio-com/o2oigqvmppz8aw7kk9nd10
 
 ## Qué fallaba, por prioridad
 
