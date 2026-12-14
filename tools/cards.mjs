@@ -8,11 +8,14 @@ import jsQR from 'jsqr';
 import sharp from 'sharp';
 
 const CHROME = process.env.CHROME_PATH ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => fs.existsSync(p));
-const LINK = `https://wa.me/34677467134?text=${encodeURIComponent('Hola Dody, mira mi web: ')}`;
+const LINK = 'https://ibraguimovstudio.com/hola';
 const uri = (f, t) => `data:${t};base64,${fs.readFileSync(f).toString('base64')}`;
-const lucide = (n) => fs.readFileSync(`node_modules/lucide-static/icons/${n}.svg`, 'utf8').replace(/<!--.*?-->/s, '').replace(/stroke-width="2"/, 'stroke-width="1.9"');
 const wa = fs.readFileSync('src/icons/whatsapp.svg', 'utf8').replace('<svg ', '<svg fill="currentColor" ');
 const qr = await QRCode.toString(LINK, { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#0C1426', light: '#0000' } });
+// Cada servicio con el mismo objeto 3D que tiene en la web
+const SERVICES = [['web', 'Páginas web<br>y tiendas'], ['software', 'Aplicaciones<br>a medida'], ['seo', 'Salir en<br>Google'], ['ia', 'Inteligencia<br>artificial'], ['video', 'Vídeo<br>y redes'], ['streaming', 'Directos<br>24 horas']];
+const cut = async (id) => `data:image/png;base64,${(await sharp(`public/media/3d/${id}/12.webp`).trim().resize(420, 420, { fit: 'inside' }).png().toBuffer()).toString('base64')}`;
+const items = (await Promise.all(SERVICES.map(async ([id, name]) => `<li><i><img src="${await cut(id)}" alt=""></i>${name}</li>`))).join('');
 
 const html = `<!doctype html><html lang="es"><meta charset="utf-8"><style>
 @font-face{font-family:Bodoni;font-weight:400 900;src:url(${uri('public/fonts/bodoni.woff2', 'font/woff2')})}
@@ -26,34 +29,37 @@ section:last-child{break-after:auto}
 svg{display:block}
 .d{font-family:Bodoni;font-weight:500;font-variation-settings:'opsz' 11;letter-spacing:-.01em}
 /* Frente */
-.f{background:#04050B url(${uri('tools/cards/frente-arte.webp', 'image/webp')}) calc(50% + .8mm) 0/94.3mm auto no-repeat;color:#FFF5EA;text-align:center}
-.f .d{position:absolute;left:0;right:0;top:39.4mm;font-size:19.5pt;line-height:1}
+.f{background:#04050B url(${uri('tools/cards/frente-arte.webp', 'image/webp')}) calc(50% + .8mm) -1.6mm/94.3mm auto no-repeat;color:#FFF5EA;text-align:center}
+.f .d{position:absolute;left:0;right:0;top:37.2mm;font-size:19pt;line-height:1}
 .f em{color:#D9AA80}
-.f p{position:absolute;left:0;right:0;top:48.8mm;font-size:8.6pt;font-weight:450;color:#E6DFD8}
+.f p{position:absolute;left:0;right:0;top:45.4mm;font-size:8.4pt;font-weight:450;color:#E6DFD8}
+.f b{position:absolute;left:0;right:0;top:50.9mm;font-size:8.8pt;font-weight:650;color:#D9AA80}
 /* Dorso */
-.k{background:#0C1426;color:#FFF5EA}
-.l{position:absolute;left:0;top:0;width:61mm;height:48mm;background:#FFF5EA;color:#0C1426;padding:7.4mm 0 0 9mm}
-.l h1{font-size:16.6pt;line-height:1;white-space:nowrap}
-.l .r{font-size:8.2pt;font-weight:600;color:#8A5233;margin-top:1.1mm}
-.l ul{list-style:none;margin-top:2.1mm;padding-top:2mm;width:46mm;border-top:.22mm solid #C08F6C;display:grid;gap:1.25mm}
-.l li{font-size:7.1pt;line-height:1.22;color:#3D4356}
-.l b{display:block;font-size:8.4pt;font-weight:650;color:#0C1426;line-height:1.2}
-.q{position:absolute;left:61mm;right:3mm;top:0;height:48mm;text-align:center;padding-top:7.9mm}
-.q .d{font-size:12.4pt;line-height:1.06}
+.k{background:#FFF5EA;color:#0C1426}
+.l{position:absolute;left:8.4mm;top:7.3mm;width:51.6mm}
+.l h1{font-size:14.6pt;line-height:1;white-space:nowrap}
+.l p{font-size:7.7pt;font-weight:600;color:#8A5233;margin-top:.9mm}
+.l ul{list-style:none;margin-top:2.2mm;display:grid;grid-template-columns:24.6mm 1fr;gap:1mm .8mm}
+.l li{display:flex;align-items:center;gap:1.7mm;font-size:7.7pt;line-height:1.14;font-weight:650;white-space:nowrap}
+.l i{flex:none;display:grid;place-items:center;width:6.8mm;height:6.8mm;border-radius:1.7mm;background:linear-gradient(150deg,#22336F,#0C1426)}
+.l img{width:6mm;height:6mm;object-fit:contain}
+.c{position:absolute;left:0;width:62mm;top:43mm;bottom:0;padding:2.3mm 0 0 8.4mm;background:#D9AA80}
+.c .d{font-size:13.6pt;font-weight:600;line-height:1;white-space:nowrap}
+.c span{display:block;font-size:7.7pt;font-weight:650;line-height:1.1;margin-top:1mm}
+.q{position:absolute;left:62mm;right:0;top:0;bottom:0;padding:8mm 3mm 0 0;text-align:center;color:#FFF5EA;background:linear-gradient(160deg,#1F2F6B,#0C1426 70%)}
+.q .d{font-size:11.2pt;line-height:1.1}
 .q em{color:#D9AA80}
-.q .b{width:19.6mm;height:19.6mm;margin:2mm auto 1.8mm;background:#fff;border-radius:1.2mm;padding:1.75mm}
+.q .b{width:20.6mm;height:20.6mm;margin:2.7mm auto 1.7mm;background:#fff;border-radius:1.3mm;padding:1.7mm}
 .q .b svg{width:100%;height:100%}
-.q p{font-size:7pt;line-height:1.28;font-weight:500}
-.c{position:absolute;left:9mm;right:8mm;top:48mm;height:10mm;display:flex;align-items:center;justify-content:space-between;font-size:7.9pt;font-weight:600}
-.c span{display:flex;align-items:center;gap:1.5mm;white-space:nowrap}
-.c svg{width:3.3mm;height:3.3mm;color:#D9AA80}
+.q p{font-size:7.1pt;line-height:1.25;font-weight:550}
+.q b{display:flex;align-items:center;justify-content:center;gap:1mm;margin-top:3.6mm;font-size:7.7pt;font-weight:700;white-space:nowrap;color:#D9AA80}
+.q b svg{width:3.2mm;height:3.2mm;flex:none}
 </style>
-<section class="f"><div class="d">Ibraguimov <em>Studio</em></div><p>Webs, aplicaciones y vídeo para empresas</p></section>
+<section class="f"><div class="d">Ibraguimov <em>Studio</em></div><p>Webs, aplicaciones y vídeo para empresas</p><b>ibraguimovstudio.com</b></section>
 <section class="k">
-  <div class="l"><h1 class="d">Dody Ibraguimov</h1><p class="r">Fundador de Ibraguimov Studio</p>
-    <ul><li><b>Webs y aplicaciones</b>Con WhatsApp, reservas y tienda.</li><li><b>Visibilidad en Google</b>Para que te encuentren en tu zona.</li><li><b>Vídeo y directos 24/7</b>Contenido para tus redes y tu canal.</li></ul></div>
-  <div class="q"><div class="d">Envíame <br><em>tu web.</em></div><div class="b" id="qr">${qr}</div><p>Te diré qué<br>mejoraría primero.</p></div>
-  <div class="c"><span>${lucide('phone')}${wa}+34 677 467 134</span><span>${lucide('mail')}ibraguimova19@gmail.com</span></div>
+  <div class="l"><h1 class="d">Dody Ibraguimov</h1><p>Hago que te encuentren y te escriban</p><ul>${items}</ul></div>
+  <div class="c"><div class="d">ibraguimovstudio.com</div><span>hola@ibraguimovstudio.com</span></div>
+  <div class="q"><div class="d">Mira lo que <br><em>ya funciona</em></div><div class="b" id="qr">${qr}</div><p>Escanéame</p><b>${wa}677 467 134</b></div>
 </section></html>`;
 
 fs.mkdirSync('tarjetas', { recursive: true });
