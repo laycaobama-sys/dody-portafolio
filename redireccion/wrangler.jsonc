@@ -1,0 +1,11 @@
+{
+  // Lleva www.ibraguimovstudio.com y la dirección antigua (workers.dev) a https://ibraguimovstudio.com
+  // Solo hay que publicarlo si cambia: npx wrangler@4 deploy -c redireccion/wrangler.jsonc
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "ibraguimov-studio",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.ibraguimovstudio.com", "custom_domain": true }]
+}

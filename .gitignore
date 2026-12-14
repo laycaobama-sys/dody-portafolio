@@ -8,3 +8,4 @@ dist
 .tmp
 *.log
 .DS_Store
+datos-legales.json
