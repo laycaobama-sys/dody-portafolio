@@ -1,5 +1,7 @@
 # Ibraguimov Studio
 
+**Web publicada: https://ibraguimov-studio.ibraguimova19.workers.dev**
+
 Portafolio de Dody Ibraguimov: sus aplicaciones con el panel real de cada función, los servicios que ofrece y cómo contactar.
 
 ![Portada](public/og.jpg)
@@ -36,11 +38,9 @@ Se abre en http://localhost:5180
 | `npm run share` | Regenera la imagen que sale al compartir el enlace (con `npm run dev` en marcha) |
 | `npm run deploy` | Comprueba todo y publica en Cloudflare |
 
-Antes de publicar, indica la dirección definitiva para que Google y WhatsApp la usen:
+La dirección que usan Google y WhatsApp está en `vite.config.ts`. Al estrenar dominio propio, cámbiala ahí y vuelve a publicar.
 
-```bash
-SITE_URL=https://tu-dominio.com npm run deploy
-```
+Para probar la web ya publicada: `E2E_URL=https://ibraguimov-studio.ibraguimova19.workers.dev npm run e2e`.
 
 ## Cómo está hecha
 

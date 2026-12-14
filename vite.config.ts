@@ -3,8 +3,8 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { icon, jsonld, PARTS } from './src/html.ts';
 
-// Dirección pública de la web, p. ej. SITE_URL=https://ibraguimovstudio.com. Sin ella no se publican canonical ni sitemap.
-const SITE = (process.env.SITE_URL ?? '').replace(/\/$/, '');
+// Dirección pública de la web. Al estrenar dominio propio, se cambia aquí.
+const SITE = (process.env.SITE_URL ?? 'https://ibraguimov-studio.ibraguimova19.workers.dev').replace(/\/$/, '');
 
 // Las mismas cabeceras de seguridad que tendrá publicada, para probarlas aquí
 const HEADERS = Object.fromEntries([...readFileSync('public/_headers', 'utf8').split('\n/assets')[0]!.matchAll(/^ {2}([\w-]+): (.+)$/gm)].map((m) => [m[1]!, m[2]!]).filter(([k]) => k !== 'Strict-Transport-Security'));
@@ -32,7 +32,7 @@ function page(): Plugin {
       },
     },
     generateBundle() {
-      const pages = ['/', '/privacidad.html'];
+      const pages = ['/', '/privacidad'];
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n${SITE ? `\nSitemap: ${SITE}/sitemap.xml\n` : ''}` });
       if (SITE) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n` });
     },

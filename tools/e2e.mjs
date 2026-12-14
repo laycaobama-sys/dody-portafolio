@@ -6,7 +6,7 @@ import { preview } from 'vite';
 
 const CHROME = process.env.CHROME_PATH ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => fs.existsSync(p));
 const srv = process.env.E2E_URL ? null : await preview({ logLevel: 'error' });
-const URL_ = process.env.E2E_URL ?? 'http://localhost:4180/';
+const URL_ = new URL('/', process.env.E2E_URL ?? 'http://localhost:4180/').href;
 const b = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 let ok = 0;
 const bad = [];

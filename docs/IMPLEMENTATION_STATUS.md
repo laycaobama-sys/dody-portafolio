@@ -11,7 +11,8 @@ Actualizado el 14 de diciembre de 2026.
 | Formulario a WhatsApp o correo | Real | `npm test` y `npm run e2e` comprueban el texto que llega |
 | Copiar datos y guardar contacto | Real | `npm run e2e` lee el portapapeles y el archivo descargado |
 | Tarjetas de visita para imprenta | Real | `npm run cards` lee el QR de la imagen final |
-| Publicación en internet | Pendiente | Falta elegir dirección o dominio |
+| Publicación en internet | Real | https://ibraguimov-studio.ibraguimova19.workers.dev (Cloudflare Workers), con `npm run e2e` sobre la web publicada |
+| Dominio propio | Pendiente | Falta que Dody confirme el nombre y lo compre |
 | Aviso legal | Bloqueado | Faltan el NIF y el domicilio profesional de Dody |
 
 ## Origen de las capturas
