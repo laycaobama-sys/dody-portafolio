@@ -41,3 +41,8 @@ CREATE TABLE IF NOT EXISTS revisiones (
   detalle TEXT NOT NULL,
   avisado TEXT NOT NULL DEFAULT ''
 ) WITHOUT ROWID;
+-- Intentos de entrar al panel con la clave corta. Solo el número de cada día, sin saber de quién.
+CREATE TABLE IF NOT EXISTS intentos (
+  dia TEXT PRIMARY KEY,
+  n INTEGER NOT NULL
+) WITHOUT ROWID;

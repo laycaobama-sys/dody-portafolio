@@ -7,7 +7,7 @@ import { inside, panel } from './panel';
 import { clean, langOf, published, reviews } from './resenas';
 import { review } from './revision';
 
-interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<unknown> }
+interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<unknown>; first<T>(): Promise<T | null> }
 interface Limit { limit(o: { key: string }): Promise<{ success: boolean }> }
 export interface Env {
   ASSETS: { fetch(r: Request): Promise<Response> };
@@ -16,7 +16,10 @@ export interface Env {
   LIMITE_OPINION: Limit;
   OTROS?: { resumen(days: number): Promise<unknown> };
   CORREO?: { send(m: { from: { email: string; name: string }; to: string; subject: string; text: string }): Promise<unknown> };
+  /** Clave larga del archivo de acceso. También firma las sesiones. */
   PANEL_CLAVE?: string;
+  /** Clave corta, para escribirla a mano. Con límite de intentos. */
+  PANEL_CORTA?: string;
   AVISO_A?: string;
 }
 interface Ctx { waitUntil(p: Promise<unknown>): void }
@@ -105,7 +108,7 @@ export default {
   async scheduled(_: unknown, env: Env): Promise<void> {
     const d = new Date();
     d.setUTCMonth(d.getUTCMonth() - 25);
-    await env.DB.batch([...['eventos', 'dims', 'revisiones'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))), clean(env)]);
+    await env.DB.batch([...['eventos', 'dims', 'revisiones', 'intentos'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))), clean(env)]);
     await review(env);
   },
 };

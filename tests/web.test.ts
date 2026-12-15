@@ -93,7 +93,7 @@ describe('idiomas y datos para buscadores', () => {
 const HOME = 'https://ibraguimovstudio.com', KEY = 'clave-de-prueba-con-mas-de-treinta-y-dos-caracteres';
 const ctx = { waitUntil: (p: Promise<unknown>) => void p };
 function env(ok = true) {
-  const saved: unknown[][] = [], stmt = (q: string) => ({ q, v: [] as unknown[], bind(...v: unknown[]) { this.v = v; return this; }, async run() { saved.push([this.q, ...this.v]); return {}; } });
+  const saved: unknown[][] = [], stmt = (q: string) => ({ q, v: [] as unknown[], bind(...v: unknown[]) { this.v = v; return this; }, async run() { saved.push([this.q, ...this.v]); return {}; }, async first<T>() { return null as T | null; } });
   const batch = vi.fn(async (list: ReturnType<typeof stmt>[]) => { for (const s of list) saved.push([s.q, ...s.v]); return list.map(() => ({ results: [] as Record<string, unknown>[] })); });
   const page = async (r: Request) => { const p = new URL(r.url).pathname; return p.endsWith('.mp4') ? new Response('0123456789', { headers: { 'Content-Type': 'video/mp4' } }) : new Response(p === '/precios' ? '<html>' : null, { status: p === '/precios' ? 200 : 404, headers: { 'Content-Type': 'text/html' } }); };
   return { saved, batch, PANEL_CLAVE: KEY, ASSETS: { fetch: vi.fn(page) }, DB: { prepare: stmt, batch }, LIMITE: { limit: async () => ({ success: ok }) }, LIMITE_OPINION: { limit: async () => ({ success: ok }) }, AVISO_A: 'yo@ejemplo.es', CORREO: { send: vi.fn(async () => ({})) } };
@@ -157,6 +157,22 @@ describe('contador de visitas', () => {
 });
 
 describe('panel privado', () => {
+  it('la clave corta entra, y al octavo fallo del día se cierra para todos menos para la larga', async () => {
+    const CORTA = 'corta-1', post = (key: string, e: object) => worker.fetch(new Request(`${HOME}/panel/entrar`, { method: 'POST', headers: { Origin: HOME }, body: key }), e as ReturnType<typeof env>, ctx);
+    let n = 0;
+    const base = env(), DB = { ...base.DB, prepare: (q: string) => ({ bind() { return this; }, async first() { return { n: ++n }; }, async run() { if (q.includes('n - 1')) n--; return {}; } }) }, e = { ...base, DB, PANEL_CORTA: CORTA };
+    const ok = await post(CORTA, e);
+    expect([ok.status, n]).toEqual([200, 0]);
+    expect(ok.headers.get('Set-Cookie')).not.toContain(CORTA);
+    expect((await read(ok.headers.get('Set-Cookie')!.split(';')[0]!)).status).toBe(200);
+    const seen: number[] = [];
+    for (let i = 0; i < 10; i++) seen.push((await post(`mala-${i}`, e)).status);
+    expect(seen).toEqual([...Array<number>(8).fill(401), 423, 423]);
+    expect(base.CORREO.send).toHaveBeenCalledTimes(1);
+    expect((await post(CORTA, e)).status).toBe(423);
+    expect((await post(KEY, e)).status).toBe(200);
+    expect((await post('', { ...e, PANEL_CORTA: '' })).status).toBe(401);
+  });
   const enter = (key: string, e = env(), origin = HOME) => worker.fetch(new Request(`${HOME}/panel/entrar`, { method: 'POST', headers: { Origin: origin }, body: key }), e, ctx);
   const read = (cookie = '', e = env()) => worker.fetch(new Request(`${HOME}/panel/datos?dias=30`, { headers: cookie ? { Cookie: cookie } : {} }), e, ctx);
   it('no enseña nada sin la clave', async () => {

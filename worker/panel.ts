@@ -1,9 +1,12 @@
 /** Panel privado: entrada con clave y datos resumidos. Sin la clave no se responde nada. */
 import type { Env } from './index';
+import { notify } from './aviso';
 import { manage } from './resenas';
 import { review } from './revision';
 
 const NAME = '__Host-panel', DAYS = 180;
+/** Intentos al día con la clave corta, entre todo el mundo. La clave larga del archivo de acceso entra siempre. */
+export const TRIES = 8;
 const text = new TextEncoder();
 const b64 = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const sha = async (s: string) => new Uint8Array(await crypto.subtle.digest('SHA-256', text.encode(s)));
@@ -26,13 +29,28 @@ const json = (body: unknown, status = 200, more: Record<string, string> = {}) =>
 
 const back = (days: number) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() - days * 864e5));
 
+/** La clave corta se puede adivinar probando: cada intento se apunta antes de mirarla y al octavo se cierra hasta el día siguiente. */
+async function short(key: string, env: Env): Promise<'si' | 'no' | 'cerrada'> {
+  if (!env.PANEL_CORTA) return 'no';
+  const day = back(0), row = await env.DB.prepare('INSERT INTO intentos (dia, n) VALUES (?, 1) ON CONFLICT (dia) DO UPDATE SET n = n + 1 RETURNING n').bind(day).first<{ n: number }>();
+  const n = row?.n ?? Infinity;
+  if (n > TRIES) return 'cerrada';
+  if (await same(key, env.PANEL_CORTA)) { await env.DB.prepare('UPDATE intentos SET n = n - 1 WHERE dia = ?').bind(day).run(); return 'si'; }
+  if (n === TRIES) await notify(env, 'Alguien ha fallado la clave de tu panel 8 veces', ['La clave corta queda cerrada hasta mañana. Nadie ha entrado con esos intentos.', 'Si eras tú, entra con el botón de tu archivo panel-acceso.html: ese funciona siempre. Si no eras tú, conviene cambiar la clave corta por otra más larga.']);
+  return 'no';
+}
+
 export async function panel(req: Request, env: Env, url: URL): Promise<Response> {
   if (url.pathname === '/panel/entrar' || url.pathname === '/panel/salir') {
     if (req.method !== 'POST' || req.headers.get('Origin') !== url.origin) return json({ error: 'no' }, 403);
     if (url.pathname === '/panel/salir') return json({ ok: true }, 200, { 'Set-Cookie': `${NAME}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict` });
     if (!(await env.LIMITE.limit({ key: `panel:${req.headers.get('CF-Connecting-IP') ?? '-'}` })).success) return json({ error: 'espera' }, 429);
     const key = (await req.text()).slice(0, 200);
-    if (!env.PANEL_CLAVE || env.PANEL_CLAVE.length < 32 || !(await same(key, env.PANEL_CLAVE))) return json({ error: 'clave' }, 401);
+    if (!env.PANEL_CLAVE || env.PANEL_CLAVE.length < 32 || !key) return json({ error: 'clave' }, 401);
+    if (!(await same(key, env.PANEL_CLAVE))) {
+      const r = await short(key, env);
+      if (r !== 'si') return json({ error: r === 'no' ? 'clave' : 'cerrada' }, r === 'no' ? 401 : 423);
+    }
     const until = String(Date.now() + DAYS * 864e5);
     return json({ ok: true }, 200, { 'Set-Cookie': `${NAME}=${until}.${await sign(env.PANEL_CLAVE, until)}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Strict` });
   }

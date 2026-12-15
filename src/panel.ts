@@ -242,7 +242,7 @@ async function enter(secret: string) {
   const r = await fetch('/panel/entrar', { method: 'POST', body: secret, credentials: 'same-origin' }).catch(() => null);
   if (r?.ok) return load();
   door.hidden = false;
-  notice.textContent = r?.status === 401 ? 'Esa clave no es correcta.' : 'No se ha podido comprobar la clave. Espera un minuto y prueba otra vez.';
+  notice.textContent = r?.status === 401 ? 'Esa clave no es correcta.' : r?.status === 423 ? 'Demasiados intentos por hoy. Entra con tu archivo de acceso, o prueba mañana.' : 'No se ha podido comprobar la clave. Espera un minuto y prueba otra vez.';
 }
 $('[data-key]').addEventListener('submit', (e) => { e.preventDefault(); const i = $<HTMLInputElement>('#clave'), k = i.value.trim(); i.value = ''; void enter(k); });
 $('[data-out]').addEventListener('click', () => void fetch('/panel/salir', { method: 'POST' }).then(() => { panel.hidden = true; door.hidden = false; last = null; clearTimeout(timer); }));

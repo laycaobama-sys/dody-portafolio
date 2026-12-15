@@ -44,6 +44,7 @@ Se abre en http://localhost:5180
 | `npm run deploy` | Comprueba todo y publica en Cloudflare |
 | `npm run deploy:otros` | Publica el programa que sirve los archivos para las otras webs |
 | `npm run clave` | Crea una clave nueva para el panel y el archivo `panel-acceso.html`. La anterior deja de servir |
+| `npx wrangler secret put PANEL_CORTA` | Cambia la clave corta, la que se escribe a mano. Se cierra hasta el día siguiente tras 8 fallos |
 | `npm run video` | Vuelve a crear el vídeo de presentación |
 | `npm run perfil` | Crea las imágenes para la ficha de Google en `perfil-google/` |
 | `npm run avisar` | Avisa a Bing al momento. No hace falta: la revisión diaria lo hace sola |
