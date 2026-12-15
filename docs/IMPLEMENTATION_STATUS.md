@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado el 14 de diciembre de 2026.
+Actualizado el 15 de diciembre de 2026.
 
 | Parte | Estado | Prueba |
 | --- | --- | --- |
@@ -20,7 +20,13 @@ Actualizado el 14 de diciembre de 2026.
 | Recuento anónimo de visitas | Real | `npm test` (13 casos) y `npm run informe` sobre la base de datos publicada |
 | Creador de enlaces de WhatsApp | Real | `npm run e2e` lee el QR descargado |
 | Vídeo en iPhone | Parcial | Corregido para funcionar sin envío por trozos. Sin probar en un iPhone real |
-| Ficha de Google, reseñas y perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
+| Web en seis idiomas, 77 páginas | Real | `npm run e2e` sobre la web publicada: 35 de 35. Search Console: mapa «Correcto», 77 páginas (15/12/2026) |
+| Panel privado de métricas `/panel` | Real | Responde 200; sin la clave, los datos dan 401 |
+| Aviso de Google por la fecha de `/sobre-mi` | Parcial | Corregido; validación en Search Console iniciada el 15/12/2026, sin resultado todavía |
+| Lectura de páginas nuevas por Google | Parcial | Pedida para /en, /fr, /de y el estudio de precios. Faltan /it, /pt, /video y sectores |
+| Ficha de Google | Bloqueado | Completa, sin local y con la calle oculta. Falta el vídeo que debe grabar Dody: `seo/VERIFICAR-GOOGLE.md` |
+| Enlaces desde los otros cuatro proyectos | Pendiente | Sin empezar |
+| Reseñas y otros perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
 
 ## Origen de las capturas
 
