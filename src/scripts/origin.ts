@@ -18,7 +18,7 @@ export function source(referrer: string, host: string, search = ''): Source {
   // Enlaces propios señalados, como el de la ficha de Google, y los que marca ChatGPT
   const tag = (new URLSearchParams(search).get('utm_source') ?? '').toLowerCase();
   if (tag === 'ficha-google' || tag === 'tarjeta') return tag;
-  return named(from) ?? named(tag) ?? (from ? 'otra-web' : 'directo');
+  return named(from) ?? named(tag) ?? named(`${tag}.com`) ?? (from ? 'otra-web' : 'directo');
 }
 
 /** Cuánto ha estado abierta la página, en tramos. */

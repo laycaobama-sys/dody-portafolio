@@ -18,6 +18,7 @@ describe('origen de la visita', () => {
     expect(source('', 'ibraguimovstudio.com', '?utm_source=chatgpt.com')).toBe('chatgpt');
     expect(source('https://www.google.es/', 'ibraguimovstudio.com', '?utm_source=ficha-google')).toBe('ficha-google');
     expect(source('', 'ibraguimovstudio.com', '?utm_source=inventado')).toBe('directo');
+    expect(source('', 'ibraguimovstudio.com', '?utm_source=instagram')).toBe('redes');
   });
   it('agrupa el tiempo y la lectura en tramos', () => {
     expect([3, 12, 45, 100, 900].map(timeStep)).toEqual(['0-10', '10-30', '30-60', '60-180', '180+']);
