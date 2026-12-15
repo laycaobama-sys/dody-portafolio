@@ -5,7 +5,7 @@ titulo: Política de privacidad · Ibraguimov Studio
 descripcion: Qué datos trata Ibraguimov Studio cuando le escribes, para qué, durante cuánto tiempo y cómo ejercer tus derechos.
 h1: Política de privacidad
 entrada: Qué pasa con tus datos cuando visitas la web o me escribes, explicado con claridad.
-fecha: 2026-12-14
+fecha: 2026-12-15
 ---
 ## Resumen rápido
 
@@ -31,12 +31,21 @@ El formulario no envía nada a ningún servidor de esta web. Al pulsar el botón
 
 ## Recuento de visitas sin identificarte
 
-Para saber qué páginas interesan, esta web lleva un recuento propio y anónimo. Cada visita suma uno a un contador diario con cinco datos: el día, la página, el tipo de acción (por ejemplo, abrir la página o pulsar en WhatsApp), de qué sitio llega la visita (por ejemplo, Google o ChatGPT) y si la página ha cargado rápido, regular o lento.
+Para saber qué páginas interesan, esta web lleva un recuento propio y anónimo. Cada visita suma uno a varios contadores diarios que van por separado:
+
+- La página y lo que se hace en ella, como abrirla o pulsar en WhatsApp.
+- De qué sitio llega la visita, como Google o ChatGPT.
+- El país y la región.
+- El tipo de aparato, el navegador y el sistema, como «móvil», «Chrome» y «Android».
+- La hora del día, cuánto tiempo ha estado abierta la página, hasta dónde se ha leído y si ha cargado rápido.
+
+Estas son las garantías:
 
 - No usa cookies ni guarda nada en tu dispositivo.
-- No guarda tu dirección IP, tu navegador ni ningún identificador.
-- No permite saber quién eres, ni si has venido antes, ni seguirte por otras webs.
+- No guarda tu dirección IP. Se usa un instante para saber el país y la región y para frenar abusos.
+- Los contadores son totales sueltos. No se relacionan entre sí ni con ninguna persona, así que no permiten saber quién eres, ni si has venido antes, ni seguirte por otras webs.
 - Los datos no se comparten con ninguna empresa de publicidad ni de analítica.
+- Los contadores se borran a los 25 meses.
 
 Si tu navegador tiene activada la señal «No rastrear» o «Control global de privacidad», tu visita no se cuenta.
 
@@ -79,4 +88,4 @@ Si crees que no se ha atendido bien tu petición, puedes reclamar ante la [Agenc
 
 La web usa conexión cifrada, no almacena los formularios y limita el acceso a la información de clientes. Los servicios se dirigen a empresas y profesionales; no se recogen a sabiendas datos de menores de 14 años.
 
-*Última actualización: 14 de diciembre de 2026.*
+*Última actualización: 15 de diciembre de 2026.*

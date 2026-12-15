@@ -24,6 +24,14 @@ Quien entrena suele usar una app para la rutina, otra para la comida y una nota 
 - **Elegir tocando.** Los ejercicios se buscan pulsando el músculo que quieres trabajar.
 - **Progreso a la vista.** La fuerza se compara mes a mes, con las mejores marcas de cada ejercicio.
 
+## En cifras
+
+| Qué se mide | Cifra |
+| --- | --- |
+| Ejercicios con su técnica | 866 |
+| Páginas públicas, revisadas antes de publicar | 932 |
+| Dónde funciona | Móvil y ordenador, en el navegador |
+
 ## Lo que hice
 
 El diseño, la programación y la publicación de la aplicación completa, con versión para móvil y para ordenador.

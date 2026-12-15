@@ -1,4 +1,5 @@
-import { $, $$, clamp, ease, fine, near, pointer, reduced, whileVisible } from './motion';
+import { t } from './textos';
+import { $, $$, clamp, ease, near, pointer, reduced, whileVisible } from './motion';
 
 /** Segundos que dura cada función en la grabación de DNI Directos. */
 const SEG = 3.6;
@@ -24,13 +25,13 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
   const setAuto = (v: boolean) => {
     auto = v;
     play.classList.toggle('off', !v);
-    play.setAttribute('aria-label', v ? 'Pausar el recorrido' : 'Reanudar el recorrido');
+    play.setAttribute('aria-label', v ? t('Pausar el recorrido') : t('Reanudar el recorrido'));
     run();
   };
   const select = (i: number, user = false) => {
     active = (i + tabs.length) % tabs.length;
     const tab = tabs[active]!;
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === active)); t.tabIndex = j === active ? 0 : -1; });
+    tabs.forEach((b, j) => { b.setAttribute('aria-selected', String(j === active)); b.tabIndex = j === active ? 0 : -1; });
     screen.setAttribute('aria-labelledby', tab.id);
     shots.forEach((s, j) => s.classList.toggle('on', j === active));
     if (tab.dataset.phone) phones.forEach((p) => p.classList.toggle('on', p.src.endsWith(`/${tab.dataset.phone}-240.webp`)));
@@ -47,9 +48,9 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
     else run();
   };
 
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(i, true));
-    t.addEventListener('keydown', (e) => {
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => select(i, true));
+    b.addEventListener('keydown', (e) => {
       const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
       const to = step ? i + step : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
       if (to === null) return;
@@ -69,8 +70,7 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
   // Con movimiento reducido o ahorro de datos se quedan las capturas fijas
   const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
   if (video && !reduced && !saving) {
-    // Se descarga entero (0,7 MB) porque el servidor no envía vídeos por trozos, y sin eso
-    // el iPhone no los reproduce y ningún navegador puede saltar a cada función.
+    // Se descarga entero (0,7 MB) para poder saltar a cada función al instante.
     near(lap, () => void (async () => {
       const r = await fetch(video.dataset.src!);
       if (!r.ok) return;
@@ -86,23 +86,22 @@ function laptop(root: HTMLElement, big: ReturnType<typeof viewer>) {
   }
 
   const app = $('.pro__name', root)!.textContent!;
-  const slides = tabs.map((t) => ({ src: `/media/${t.dataset.img}.webp`, name: $('.tabs__n', t)!.textContent!, text: $('.tabs__d', t)!.textContent! }));
+  const slides = tabs.map((b) => ({ src: `/media/${b.dataset.img}.webp`, name: $('.tabs__n', b)!.textContent!, text: $('.tabs__d', b)!.textContent! }));
   $('[data-zoom]', root)!.addEventListener('click', () => big(app, slides, active, (i) => select(i, true)));
 
-  if (reduced) return;
   // La tapa se abre al llegar y el conjunto gira siguiendo el cursor
   const body = $('.lap__body', root)!, lid = $('.lap__lid', root)!, pho = $('.pho', root)!, side = root.classList.contains('pro--flip') ? 1 : -1;
   let was = '';
   whileVisible(lap, () => {
     const r = lap.getBoundingClientRect(), vh = innerHeight;
     const open = ease(clamp((vh * 1.02 - r.top) / (vh * 0.62))), away = clamp((-r.top - vh * 0.05) / vh);
-    const rx = ((1 - open) * 15 - away * 12 - (fine ? pointer.sy * 2.4 : 0)).toFixed(2);
-    const ry = ((fine ? pointer.sx * 5 : 0) + (1 - open) * 16 * side).toFixed(2);
+    const rx = ((1 - open) * 15 - away * 12 - pointer.sy * 2.4).toFixed(2);
+    const ry = (pointer.sx * 5 + (1 - open) * 16 * side).toFixed(2);
     const now = `${rx} ${ry} ${open.toFixed(3)}`;
     if (now === was) return;
     was = now;
     body.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-    pho.style.transform = `translate3d(${(fine ? -pointer.sx * 9 : 0).toFixed(1)}px,${((1 - open) * 46).toFixed(1)}%,0) rotateX(${rx}deg) rotateY(${(13 * side + (fine ? pointer.sx * 8 : 0)).toFixed(2)}deg)`;
+    pho.style.transform = `translate3d(${(-pointer.sx * 9).toFixed(1)}px,${((1 - open) * 46).toFixed(1)}%,0) rotateX(${rx}deg) rotateY(${(13 * side + pointer.sx * 8).toFixed(2)}deg)`;
     lid.style.transform = `rotateX(${(-84 + open * 85).toFixed(2)}deg)`;
   }, '15%');
 }

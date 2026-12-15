@@ -1,44 +1,89 @@
-/** Recuento propio y anónimo: suma uno a un contador diario. No guarda IP, navegador ni identificadores. */
-import { z } from 'zod';
+/**
+ * La web son archivos fijos. Este programa solo añade cuatro cosas: el recuento anónimo de visitas (/e), qué robots
+ * leen cada página, los vídeos por trozos que necesita el iPhone y el panel privado. Si algo falla, la página sale igual.
+ */
+import { counts, robot, today, Visit, type Place } from './visita';
+import { inside, panel } from './panel';
 
-interface Env {
+interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<unknown> }
+export interface Env {
   ASSETS: { fetch(r: Request): Promise<Response> };
-  DB: { prepare(q: string): { bind(...v: unknown[]): { run(): Promise<unknown> } } };
+  DB: { prepare(q: string): Stmt; batch(s: Stmt[]): Promise<{ results?: Record<string, unknown>[] }[]> };
   LIMITE: { limit(o: { key: string }): Promise<{ success: boolean }> };
+  OTROS?: { resumen(days: number): Promise<unknown> };
+  PANEL_CLAVE?: string;
 }
+interface Ctx { waitUntil(p: Promise<unknown>): void }
 
-export const Visit = z.object({
-  tipo: z.enum(['ver', 'whatsapp', 'telefono', 'correo', 'formulario', 'contacto', 'agenda', 'herramienta', 'carga-rapida', 'carga-media', 'carga-lenta']),
-  pagina: z.string().max(80).regex(/^\/[a-z0-9/-]*$/),
-  origen: z.enum(['directo', 'interno', 'google', 'bing', 'duckduckgo', 'chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'redes', 'proyectos', 'otra-web']),
-});
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor/i;
 const none = (status = 204) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
+const SUM = 'INSERT INTO dims (dia, dim, valor, pagina, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT (dia, dim, valor, pagina) DO UPDATE SET n = n + 1';
+const ip = (r: Request) => r.headers.get('CF-Connecting-IP') ?? '-';
+
+async function count(req: Request, env: Env, url: URL): Promise<Response> {
+  if (req.method !== 'POST') return none(405);
+  if (req.headers.get('Origin') !== url.origin) return none(403);
+  const ua = req.headers.get('User-Agent') ?? 'bot';
+  if (BOT.test(ua)) return none();
+  // La IP solo se usa en memoria para frenar abusos; no se escribe en ningún sitio
+  if (!(await env.LIMITE.limit({ key: ip(req) })).success) return none(429);
+  const raw = await req.text();
+  if (raw.length > 300) return none(413);
+  let body: unknown;
+  try { body = JSON.parse(raw); } catch { return none(400); }
+  const v = Visit.safeParse(body);
+  if (!v.success) return none(400);
+  // Las visitas de quien lleva la web no cuentan
+  if (await inside(req, env)) return none();
+  const { tipo, pagina, origen } = v.data;
+  // Solo se cuentan páginas que existen
+  if ((await env.ASSETS.fetch(new Request(new URL(pagina, url), { method: 'HEAD' }))).status !== 200) return none(400);
+  const dia = today();
+  try {
+    await env.DB.batch([
+      ...(tipo === 'salida' ? [] : [env.DB.prepare('INSERT INTO eventos (dia, pagina, tipo, origen, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT (dia, pagina, tipo, origen) DO UPDATE SET n = n + 1').bind(dia, pagina, tipo, origen)]),
+      ...counts(v.data, ua, (req as Request & { cf?: Place }).cf ?? {}).map(([dim, valor, p]) => env.DB.prepare(SUM).bind(dia, dim, valor, p)),
+    ]);
+  } catch (err) {
+    console.error('No se pudo sumar la visita', err instanceof Error ? err.message : '');
+  }
+  return none();
+}
+
+/** El iPhone solo reproduce un vídeo si el servidor sabe entregarlo por trozos. */
+async function video(req: Request, env: Env): Promise<Response> {
+  const res = await env.ASSETS.fetch(new Request(req.url, { method: req.method })), m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') ?? '');
+  const head = new Headers(res.headers);
+  head.set('Accept-Ranges', 'bytes');
+  if (res.status !== 200 || !m || req.method !== 'GET' || (!m[1] && !m[2])) return new Response(res.body, { status: res.status, headers: head });
+  const all = await res.arrayBuffer(), size = all.byteLength;
+  const a = m[1] ? +m[1] : Math.max(0, size - +m[2]!), b = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+  if (a > b || a >= size) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  head.set('Content-Range', `bytes ${a}-${b}/${size}`);
+  head.set('Content-Length', String(b - a + 1));
+  return new Response(all.slice(a, b + 1), { status: 206, headers: head });
+}
+
+async function page(req: Request, env: Env, ctx: Ctx, url: URL): Promise<Response> {
+  const res = await env.ASSETS.fetch(req), who = req.method === 'GET' && res.status === 200 ? robot(req.headers.get('User-Agent') ?? '') : undefined;
+  if (who && /^\/[a-z0-9/.-]{0,79}$/.test(url.pathname) && /html|markdown|plain|xml/.test(res.headers.get('Content-Type') ?? '')) ctx.waitUntil((async () => {
+    if ((await env.LIMITE.limit({ key: `${who}:${ip(req)}` })).success) await env.DB.prepare(SUM).bind(today(), 'robot', who, url.pathname).run();
+  })().catch(() => {}));
+  return res;
+}
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
-    if (url.pathname !== '/e') return env.ASSETS.fetch(req);
-    if (req.method !== 'POST') return none(405);
-    if (req.headers.get('Origin') !== url.origin) return none(403);
-    if (BOT.test(req.headers.get('User-Agent') ?? 'bot')) return none();
-    // La IP solo se usa en memoria para frenar abusos; no se escribe en ningún sitio
-    if (!(await env.LIMITE.limit({ key: req.headers.get('CF-Connecting-IP') ?? '-' })).success) return none(429);
-    const raw = await req.text();
-    if (raw.length > 300) return none(413);
-    let body: unknown;
-    try { body = JSON.parse(raw); } catch { return none(400); }
-    const v = Visit.safeParse(body);
-    if (!v.success) return none(400);
-    const { tipo, pagina, origen } = v.data;
-    // Solo se cuentan páginas que existen
-    if ((await env.ASSETS.fetch(new Request(new URL(pagina, url), { method: 'HEAD' }))).status !== 200) return none(400);
-    const dia = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
-    try {
-      await env.DB.prepare('INSERT INTO eventos (dia, pagina, tipo, origen, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT (dia, pagina, tipo, origen) DO UPDATE SET n = n + 1').bind(dia, pagina, tipo, origen).run();
-    } catch (err) {
-      console.error('No se pudo sumar la visita', err instanceof Error ? err.message : '');
-    }
-    return none();
+    if (url.pathname === '/e') return count(req, env, url);
+    if (url.pathname.startsWith('/panel/')) return panel(req, env, url);
+    if (url.pathname.startsWith('/video/') && url.pathname.endsWith('.mp4')) return video(req, env);
+    return page(req, env, ctx, url);
+  },
+  /** Una vez por semana se borra lo que tiene más de 25 meses. */
+  async scheduled(_: unknown, env: Env): Promise<void> {
+    const d = new Date();
+    d.setUTCMonth(d.getUTCMonth() - 25);
+    await env.DB.batch(['eventos', 'dims'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))));
   },
 };

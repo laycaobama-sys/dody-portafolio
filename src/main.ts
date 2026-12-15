@@ -7,12 +7,13 @@ import { services } from './scripts/services';
 import { details } from './scripts/details';
 import { contactForm } from './scripts/contact-form';
 import { businessCard } from './scripts/business-card';
-import { cursor } from './scripts/cursor';
+import { cursor, touches } from './scripts/cursor';
+import { hint } from './scripts/aviso-idioma';
 import { metrics } from './scripts/metrics';
 
 document.documentElement.classList.add('js');
 // Cada pieza arranca por separado: si una falla, el resto de la página sigue funcionando.
-for (const start of [nav, reveals, hero, statement, projects, services, details, contactForm, businessCard, cursor, metrics]) {
+for (const start of [nav, reveals, hero, statement, projects, services, details, contactForm, businessCard, cursor, touches, hint, metrics]) {
   try {
     start();
   } catch (err) {

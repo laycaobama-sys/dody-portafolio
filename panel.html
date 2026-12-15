@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de Ibraguimov Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05060D">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/hanken.woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/panel.css">
+</head>
+<body>
+<main class="puerta" data-door hidden>
+  <img src="/media/marca-96.webp" alt="" width="96" height="77">
+  <h1>Panel privado</h1>
+  <p data-door-say>Abre el panel desde tu archivo de acceso, o pega aquí tu clave.</p>
+  <form data-key>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="puerta__v"><a href="/">Volver a la web</a></p>
+</main>
+
+<div class="pan" data-panel hidden>
+  <header class="pan__h">
+    <a class="pan__m" href="/" aria-label="Ir a la web"><img src="/media/marca-96.webp" alt="" width="96" height="77"><span>Ibraguimov <em>Studio</em></span></a>
+    <div class="rango" role="group" aria-label="Periodo" data-range>
+      <button type="button" value="1">Hoy</button><button type="button" value="7">7 días</button><button type="button" value="30" aria-pressed="true">30 días</button><button type="button" value="90">90 días</button><button type="button" value="365">1 año</button>
+    </div>
+    <p class="pan__a"><i data-dot></i><span data-when></span></p>
+    <button type="button" class="pan__s" data-out>Salir</button>
+  </header>
+  <main data-body>
+    <section class="cima">
+      <div class="cima__n">
+        <h1>Visitas</h1>
+        <p class="cifra" data-hero></p>
+        <p class="delta" data-hero-d></p>
+        <dl class="kpi" data-kpi></dl>
+      </div>
+      <figure class="cima__g">
+        <figcaption><span data-trend-t></span><span class="ley" data-legend></span></figcaption>
+        <div class="graf" data-trend></div>
+        <details class="tab"><summary>Ver en una tabla</summary><div data-trend-tab></div></details>
+      </figure>
+    </section>
+    <div class="rejilla">
+      <section class="pz pz--7" aria-labelledby="h-or"><h2 id="h-or">De dónde llegan</h2><div data-sources></div></section>
+      <section class="pz pz--5 pz--ia" aria-labelledby="h-ia"><h2 id="h-ia">Llegan desde una IA</h2><div data-ai></div></section>
+      <section class="pz pz--5 pz--alta" aria-labelledby="h-pa"><h2 id="h-pa">Países</h2><div data-countries></div></section>
+      <section class="pz pz--7" aria-labelledby="h-re"><h2 id="h-re">Retención</h2><div class="doble"><figure><figcaption>Cuántos llegan a cada punto de la página</figcaption><div class="graf" data-depth></div></figure><figure><figcaption>Cuánto tiempo la tienen abierta</figcaption><div data-time></div></figure></div></section>
+      <section class="pz pz--7" aria-labelledby="h-ho"><h2 id="h-ho">A qué hora entran</h2><figure><figcaption>Hora de Madrid</figcaption><div class="graf" data-hours></div></figure></section>
+      <section class="pz pz--12" aria-labelledby="h-pg"><h2 id="h-pg">Páginas</h2><div class="ancha" data-pages></div></section>
+      <section class="pz pz--12" aria-labelledby="h-ap"><h2 id="h-ap">Con qué entran</h2><div class="triple" data-devices></div></section>
+      <section class="pz pz--7" aria-labelledby="h-ro"><h2 id="h-ro">Robots que leen la web</h2><div class="ancha" data-bots></div></section>
+      <section class="pz pz--5" aria-labelledby="h-ve"><h2 id="h-ve">Lo que hacen</h2><div data-actions></div></section>
+      <section class="pz pz--12" aria-labelledby="h-ot"><h2 id="h-ot">Tus otros proyectos</h2><div class="triple" data-others></div></section>
+    </div>
+    <section class="notas" aria-labelledby="h-no"><h2 id="h-no">De dónde sale cada dato</h2><ul data-notes></ul></section>
+  </main>
+</div>
+<div class="nube" data-tip role="status" hidden></div>
+<noscript><p class="puerta">El panel necesita JavaScript.</p></noscript>
+<script type="module" src="/src/panel.ts"></script>
+</body>
+</html>

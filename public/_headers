@@ -5,9 +5,18 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'inline-speculation-rules'; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/panel
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
 /*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/datos/*
+  Content-Type: text/csv; charset=utf-8
+  Cache-Control: public, max-age=86400
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 /llms-full.txt

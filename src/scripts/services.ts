@@ -1,9 +1,9 @@
-import { $, $$, clamp, fine, lerp, near, pointer, reduced, scene, whileVisible } from './motion';
+import { $, $$, clamp, lerp, near, pointer, scene, whileVisible } from './motion';
 import { Sequence } from './sequence';
+import { t } from './textos';
 
 /** Anillo 3D de servicios. La posición del desplazamiento manda: arrastrar o pulsar solo mueve la página. */
 export function services() {
-  if (reduced) return;
   const root = $('[data-srvs]')!, ring = $('.ring', root)!, wheel = $('.ring__in', root)!, items = $$('[data-srv]', root);
   const count = $('[data-count]', root)!, btns = $$<HTMLButtonElement>('[data-dir]', root), n = items.length, step = 360 / n;
   document.documentElement.classList.add('ring-on');
@@ -22,13 +22,13 @@ export function services() {
     if (now === active) return;
     active = now;
     items.forEach((el, j) => el.classList.toggle('on', j === active));
-    count.textContent = `${active + 1} de ${n}`;
+    count.textContent = `${active + 1} ${t('de')} ${n}`;
     ends();
   });
 
   whileVisible(root, (_, dt) => {
     f = lerp(f, target, 1 - Math.exp(-dt * 9));
-    const sx = fine ? pointer.sx : 0, sy = fine ? pointer.sy : 0;
+    const sx = pointer.sx, sy = pointer.sy;
     wheel.style.transform = `translateZ(calc(var(--z)*-1)) rotateX(${(-4 - sy * 3).toFixed(2)}deg) rotateY(${(-f * step + sx * 5).toFixed(2)}deg)`;
     objs.forEach((o, i) => {
       let rel = (i - f) % n;

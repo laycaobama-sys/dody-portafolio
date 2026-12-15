@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Vídeo de presentación</title>
+<!-- Se graba con: npm run video. Todo depende de ver(t), así que cada fotograma sale siempre igual. -->
+<style>
+@font-face{font-family:B;src:url(../../public/fonts/bodoni.woff2);font-weight:400 900}
+@font-face{font-family:BI;src:url(../../public/fonts/bodoni-italica.woff2);font-weight:400 900}
+@font-face{font-family:H;src:url(../../public/fonts/hanken.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#05060D;color:#FFF5EA;font-family:H}
+.e,.f{position:absolute;inset:0}
+.e{visibility:hidden}
+.cam{position:absolute;inset:0;perspective:2000px;transform-style:preserve-3d}
+.ala{position:absolute;inset:-6% -6%;background:url(../../public/media/3d/alas.webp) 50% 40%/cover;transform-origin:50% 78%}
+.ala.i{clip-path:inset(-20% 50% -20% -20%)}.ala.d{clip-path:inset(-20% -20% -20% 50%)}
+.cen{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.l{display:inline-block;will-change:transform}
+.marca,.gr,.tx h2{font-variation-settings:'opsz' 18}
+.marca{font:400 186px/1 B;letter-spacing:-.025em}
+.marca em,.cob{font-family:BI;font-style:normal;color:#D9AA80}
+.sub{font:500 46px/1.3 H;color:#E4DFDA}
+.gr{font:400 118px/1.12 B;letter-spacing:-.02em}
+.pl{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 70px 130px rgba(0,0,0,.6);background-size:cover;background-position:50% 0;backface-visibility:hidden}
+.pl::after{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%) var(--b,120%) 0/260% 100% no-repeat}
+.mo{border-radius:44px;border:9px solid #10131F}
+.mo::after{border-radius:36px}
+.tx{position:absolute;left:110px;width:700px}
+.tx h2{font:400 112px/1 B;letter-spacing:-.025em}
+.tx p{font:500 40px/1.36 H;max-width:610px;margin-top:26px;color:#EDE6DF}
+.tx small{display:block;font:500 25px/1.3 H;color:#B9BDCC;margin-top:34px}
+.ray{width:120px;height:5px;border-radius:5px;background:var(--a);margin-bottom:38px;transform-origin:0 50%}
+.dody{position:absolute;right:150px;bottom:-70px;height:1010px}
+.som{position:absolute;inset:auto 0 0;height:420px;background:linear-gradient(to top,#05060D 8%,transparent)}
+.cta{display:inline-block;padding:26px 52px;border-radius:99px;background:#D9AA80;color:#130C08;font:650 46px/1 H}
+.vig{position:absolute;inset:0;background:radial-gradient(75% 85% at 50% 48%,transparent 55%,rgba(3,4,10,.75));pointer-events:none}
+</style>
+<body>
+<div class="f" id="fondo"></div>
+<section class="e" id="abre"><div class="cam"><div class="ala i"></div><div class="ala d"></div></div><canvas id="mono" width="760" height="608" style="position:absolute;left:530px;top:60px;width:860px"></canvas><div class="cen marca" style="top:680px" data-letras="Ibraguimov |Studio"></div><div class="cen sub" style="top:900px">Páginas web, aplicaciones e inteligencia artificial para negocios</div></section>
+<section class="e" id="dice"><div class="cen gr" style="top:290px"><div>Que te encuentren en Google.</div><div>Que te escriban por WhatsApp.</div><div class="cob">Que reserven sin llamarte.</div></div></section>
+<div id="casos"></div>
+<section class="e" id="cierra"><div class="cam"><div class="ala i"></div><div class="ala d"></div></div><img class="dody" src="../../public/media/dody/recorte.webp"><div class="som"></div><div class="tx" style="top:250px;width:1000px"><h2 style="font-size:148px">Cuéntame<br>tu proyecto</h2><p style="font-size:45px;max-width:none">Soy Dody Ibraguimov. Trabajo desde Madrid,<br>para toda España y en remoto.</p><p style="margin-top:56px"><span class="cta">ibraguimovstudio.com</span></p></div></section>
+<div class="vig"></div>
+<script>
+const P='../../public/media/',DUR=28;
+const CASOS=[
+ {t:7.2,n:'DNI Growth',x:'Revisa una web entera y dice qué corregir primero.',s:'Panel real con datos de ejemplo',a:'#A8F25A',g:'#1F3A12',p:['growth/auditoria','growth/mejoras','growth/plan'],m:'growth/movil-inicio'},
+ {t:11.4,n:'DNI Gym',x:'Rutina, comida y progreso en una sola aplicación.',s:'Aplicación real con datos de ejemplo',a:'#FF8A3C',g:'#4A1F08',p:['gym/inicio','gym/explorar','gym/nutricion'],m:'gym/movil-entrenar'},
+ {t:15.6,n:'DNI Directos',x:'Canales que emiten solos las 24 horas.',s:'Panel real con datos de ejemplo',a:'#FF6F52',g:'#46140E',p:['directos/inicio','directos/programacion','directos/monitor'],m:'directos/movil'},
+ {t:19.8,n:'Corredera Gourmet',x:'La web y la tienda de un negocio de Madrid.',s:'Publicada en correderamadrid.com',a:'#E7A9A0',g:'#4C1219',p:['corredera/inicio','corredera/tienda','corredera/jamones'],m:'corredera/movil-inicio'}];
+const L=4.2,$=(s,r=document)=>r.querySelector(s),c01=x=>Math.max(0,Math.min(1,x)),seg=(t,a,b)=>c01((t-a)/(b-a)),out=x=>1-Math.pow(1-x,4),io=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,inn=x=>x*x*x,mix=(a,b,k)=>a+(b-a)*k;
+const spring=x=>x<=0?0:x>=1?1:1-Math.exp(-6.2*x)*Math.cos(8.5*x)*(1-x);
+for(const e of document.querySelectorAll('[data-letras]')){const [a,b]=e.dataset.letras.split('|');e.innerHTML=[...a].map(c=>`<span class="l">${c===' '?'&nbsp;':c}</span>`).join('')+'<em>'+[...b].map(c=>`<span class="l">${c}</span>`).join('')+'</em>'}
+for(const d of document.querySelectorAll('#dice .gr>div'))d.innerHTML=d.textContent.split(' ').map(w=>`<span class="l">${w}</span>`).join(' ');
+$('#casos').innerHTML=CASOS.map((c,i)=>`<section class="e" id="c${i}" style="--a:${c.a}"><div class="cam">${c.p.map((p,k)=>`<div class="pl p${k}" style="width:1240px;height:775px;left:${k===0?760:780}px;top:${150}px;background-image:url(${P}${p}.webp)"></div>`).join('')}<div class="pl mo" style="width:316px;height:684px;left:1500px;top:330px;background-image:url(${P}${c.m}.webp)"></div></div><div class="tx" style="top:${i===3?270:330}px"><div class="ray"></div><h2>${c.n}</h2><p>${c.x}</p><small>${c.s}</small></div></section>`).join('');
+const frames=[];
+const ready=(async()=>{for(let i=0;i<40;i++){const im=new Image();im.src=`${P}3d/monogram/${String(i).padStart(2,'0')}.webp`;await im.decode();frames.push(im)}await Promise.all([...CASOS.flatMap(c=>[...c.p,c.m]).map(p=>{const i=new Image();i.src=`${P}${p}.webp`;return i.decode()}),$('.dody').decode(),document.fonts.load('400 90px B'),document.fonts.load('400 90px BI'),document.fonts.load('500 40px H')]);await document.fonts.ready})();
+const show=(id,on)=>{$(id).style.visibility=on?'visible':'hidden'};
+const wings=(root,t,k,o)=>{const f=Math.sin(t*1.5)*9+(1-k)*-70;$('.ala.i',root).style.transform=`rotateY(${f}deg) scale(${mix(.7,1.08+t*.01,k)})`;$('.ala.d',root).style.transform=`rotateY(${-f}deg) scale(${mix(.7,1.08+t*.01,k)})`;for(const a of root.querySelectorAll('.ala'))a.style.opacity=o*k};
+function ver(t){
+  const bg=$('#fondo');const C=['#16224F',...CASOS.map(c=>c.g),'#16224F'],T=[...CASOS.map(c=>c.t),24],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let col=rgb(C[0]);T.forEach((a,i)=>{const k=io(seg(t,a-.4,a+.4)),b=rgb(C[i+1]);col=col.map((v,j)=>mix(v,b[j],k))});col=`rgb(${col.map(Math.round)})`;
+  // Inicio
+  show('#abre',t<4.3);
+  if(t<4.3){const r=$('#abre'),o=out(seg(t,0,1.5)),s=inn(seg(t,3.6,4.3));wings(r,t,o,1-s);r.style.opacity=1-s;r.style.transform=`scale(${1+s*.5})`;
+    const x=$('#mono').getContext('2d'),m=out(seg(t,.2,2.6));x.clearRect(0,0,760,608);x.globalAlpha=c01(seg(t,.15,.8));const f=((-22*(1-m))+t*1.6+80)%40,a=Math.floor(f);x.drawImage(frames[a],0,0);
+    $('#mono').style.transform=`translateY(${mix(120,0,m)}px) scale(${mix(.75,1,m)})`;
+    r.querySelectorAll('.marca .l').forEach((e,i)=>{const k=spring(seg(t,.9+i*.045,2.3+i*.045));e.style.transform=`translateY(${(1-k)*150}px) rotate(${(1-k)*9}deg)`;e.style.opacity=seg(t,.9+i*.045,1.25+i*.045)});
+    const q=out(seg(t,1.9,2.8));$('.sub',r).style.cssText=`top:900px;opacity:${q};transform:translateY(${(1-q)*40}px)`}
+  // Lo que se consigue
+  show('#dice',t>=4&&t<7.5);
+  if(t>=4&&t<7.5){const r=$('#dice'),s=inn(seg(t,6.5,7.2));r.style.opacity=1-s;r.style.transform=`translateY(${-s*160}px) scale(${mix(.96,1.03,seg(t,4,7.5))})`;
+    r.querySelectorAll('.gr>div').forEach((d,i)=>d.querySelectorAll('.l').forEach((e,j)=>{const a=4.15+i*.72+j*.07,k=out(seg(t,a,a+.75));e.style.transform=`translateY(${(1-k)*90}px)`;e.style.opacity=k}))}
+  // Proyectos
+  CASOS.forEach((c,i)=>{const u=t-c.t,r=$('#c'+i),on=u>-.15&&u<L+.15;show('#c'+i,on);if(!on)return;
+    const en=out(seg(u,-.15,1.2)),ex=inn(seg(u,L-.55,L+.12)),sw=io(seg(u,1.45,2.05)),sw2=io(seg(u,2.7,3.3)),d=u/L;
+    const pos=k=>{// tres pantallas en una baraja que avanza
+      const q=k-sw-sw2; // 0 delante, 1 detrás, -1 ya pasada
+      const back=Math.max(0,q),gone=Math.max(0,-q);
+      const x=mix(160,0,en)+back*150-gone*1500,y=mix(1150,0,en)-ex*1350+back*-74-gone*40+Math.sin(u*1.1+k)*5,z=-back*330+gone*260+mix(-260,0,en);
+      return [`translate3d(${x}px,${y}px,${z}px) rotateY(${mix(-34,-21+d*9,en)-gone*24}deg) rotateX(${mix(-26,5-d*2,en)+ex*30}deg) rotateZ(${mix(5,1.2,en)}deg)`,(gone>.02?1-c01(gone*1.15-.1):1)*(1-Math.max(0,back-1.4))]};
+    for(let k=0;k<3;k++){const [tr,o]=pos(k),e=$('.p'+k,r);e.style.transform=tr;e.style.opacity=o;e.style.setProperty('--b',`${mix(130,-60,seg(u,.3+k*1.25,1.7+k*1.25))}%`)}
+    const ph=out(seg(u,.35,1.6));$('.mo',r).style.transform=`translate3d(${mix(120,0,ph)}px,${mix(1000,0,ph)-ex*1750+Math.sin(u*1.4)*9}px,160px) rotateY(${mix(-60,-17+d*12,ph)}deg) rotateX(4deg)`;$('.mo',r).style.opacity=1;
+    const tt=$('.tx',r),w=(a)=>out(seg(u,a,a+.85));$('.ray',r).style.transform=`scaleX(${w(.1)})`;
+    [['h2',.15],['p',.34],['small',.55]].forEach(([s,a])=>{const k=w(a);$(s,r).style.transform=`translateY(${(1-k)*110}px)`;$(s,r).style.opacity=k});tt.style.opacity=1-c01(ex*1.5);tt.style.transform=`translateY(${-ex*320}px)`;});
+  // Cierre
+  show('#cierra',t>=23.8);
+  if(t>=23.8){const r=$('#cierra'),o=out(seg(t,23.8,25.2));wings(r,t,o,1);r.style.opacity=out(seg(t,23.8,24.3));
+    const k=out(seg(t,23.9,25.3));$('.dody',r).style.transform=`translate(${(1-k)*220}px,${(1-k)*60}px) scale(${mix(.94,1,k)+(t-24)*.006})`;$('.dody',r).style.opacity=k;
+    [...$('.tx',r).children].forEach((e,i)=>{const q=i===2?spring(seg(t,24.9,26.1)):out(seg(t,24.1+i*.22,25+i*.22));e.style.transform=`translateY(${(1-q)*80}px)`;e.style.opacity=c01(q)})}
+  bg.style.background=`radial-gradient(72% 92% at 56% 44%,${col} 0,#0A0F22 62%,#05060D 100%)`;
+  document.body.style.opacity=seg(t,0,.35)*(1-seg(t,27.6,28));
+}
+window.ver=ver;window.lista=ready;
+</script>

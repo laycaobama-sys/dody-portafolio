@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["src", "tests", "worker", "redireccion", "tools/render-3d"]
+  "include": ["vite.config.ts", "src", "tests", "worker", "redireccion", "tools/render-3d"]
 }

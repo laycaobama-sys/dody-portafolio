@@ -48,6 +48,10 @@ Fuente: [Cronoshare, cuánto cuesta desarrollar una app](https://www.cronoshare.
 | Mantenimiento | 50 – 300 € al mes | [Cronoshare](https://www.cronoshare.com/cuanto-cuesta/pagina-web) |
 | Dominio y alojamiento | 50 – 500 € al año | [Cronoshare](https://www.cronoshare.com/cuanto-cuesta/pagina-web) |
 
+## 31 tarifas reales, una a una
+
+En diciembre de 2026 abrí las tarifas de 16 proveedores españoles. La mediana del precio de partida es de 250 € para una página única y de 574 € para una web de empresa. Están todas en [el estudio de precios de 2026](/blog/precios-diseno-web-espana-2026).
+
 ## ¿Qué hace que el precio suba o baje?
 
 - **Cuántas páginas distintas hay que diseñar.** Veinte fichas iguales cuestan menos que cinco páginas diferentes.

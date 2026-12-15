@@ -1,14 +1,15 @@
 import { CONTACT, leadText, mailLink, validate, vcard, waLink, type Lead } from './contact';
 import { track } from './metrics';
 import { $, $$ } from './motion';
+import { t } from './textos';
 
 let timer = 0;
 function toast(text: string) {
-  const t = $('[data-toast]')!;
-  t.textContent = text;
-  t.classList.add('on');
+  const box = $('[data-toast]')!;
+  box.textContent = text;
+  box.classList.add('on');
   clearTimeout(timer);
-  timer = window.setTimeout(() => t.classList.remove('on'), 2600);
+  timer = window.setTimeout(() => box.classList.remove('on'), 2600);
 }
 
 export function contactForm() {
@@ -28,8 +29,8 @@ export function contactForm() {
     }
     return errors;
   };
-  form.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.hasAttribute('aria-invalid')) paint(t.name); });
-  form.addEventListener('change', (e) => { const t = e.target as HTMLInputElement; if (t.name === 'accept') paint('accept'); });
+  form.addEventListener('input', (e) => { const f = e.target as HTMLInputElement; if (f.hasAttribute('aria-invalid')) paint(f.name); });
+  form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'accept') paint('accept'); });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     ok.textContent = '';
@@ -41,8 +42,8 @@ export function contactForm() {
     if (mail) location.href = href;
     else window.open(href, '_blank', 'noopener');
     const again = document.createElement('a');
-    Object.assign(again, { href, textContent: 'Ábrelo aquí.', rel: 'noopener', target: mail ? '' : '_blank' });
-    ok.append(`${mail ? 'Tu correo está preparado.' : 'Tu mensaje está escrito en WhatsApp.'} Solo falta que pulses enviar. ¿No se ha abierto? `, again);
+    Object.assign(again, { href, textContent: t('Ábrelo aquí.'), rel: 'noopener', target: mail ? '' : '_blank' });
+    ok.append(`${mail ? t('Tu correo está preparado.') : t('Tu mensaje está escrito en WhatsApp.')} ${t('Solo falta que pulses enviar. ¿No se ha abierto?')} `, again);
   });
 
   $$<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
@@ -51,7 +52,7 @@ export function contactForm() {
       await navigator.clipboard.writeText(text);
       b.classList.add('ok');
       setTimeout(() => b.classList.remove('ok'), 1800);
-      toast(text.includes('@') ? 'Correo copiado' : 'Teléfono copiado');
+      toast(text.includes('@') ? t('Correo copiado') : t('Teléfono copiado'));
     } catch {
       toast(text);
     }
@@ -69,6 +70,6 @@ export function saveContact() {
     Object.assign(a, { href: url, download: `${CONTACT.name}.vcf` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-    toast('Contacto descargado. Ábrelo para guardarlo.');
+    toast(t('Contacto descargado. Ábrelo para guardarlo.'));
   });
 }

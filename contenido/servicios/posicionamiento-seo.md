@@ -26,7 +26,7 @@ No, y conviene desconfiar de quien lo haga. El orden lo decide Google y cambia s
 
 ## ¿Cómo aparece mi negocio en ChatGPT y otros asistentes?
 
-Los asistentes responden con lo que encuentran publicado sobre ti. Ayuda tener páginas con respuestas directas, los mismos datos de contacto en todas partes, opiniones reales y menciones en otras webs. También hace falta que la web permita leer sus páginas a esos buscadores. No hay un truco que lo asegure y los resultados varían de una consulta a otra.
+Los asistentes responden con lo que encuentran publicado sobre ti. Ayuda tener páginas con respuestas directas, los mismos datos de contacto en todas partes, opiniones reales y menciones en otras webs. También hace falta que la web permita leer sus páginas a esos buscadores. No hay un truco que lo asegure y los resultados varían de una consulta a otra. Lo explico con las fuentes oficiales en [Cómo aparecer en ChatGPT y en la IA de Google](/blog/aparecer-en-chatgpt).
 
 ## ¿Qué se hace primero?
 

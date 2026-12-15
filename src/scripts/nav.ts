@@ -1,4 +1,5 @@
 import { $, $$ } from './motion';
+import { t } from './textos';
 
 /** Antes de saltar a un apartado se calcula la página entera: si no, las alturas estimadas desvían el salto. */
 function jumps() {
@@ -26,7 +27,7 @@ export function nav() {
   const toggle = (open: boolean) => {
     bar.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    btn.setAttribute('aria-label', open ? t('Cerrar menú') : t('Abrir menú'));
     document.body.style.overflow = open ? 'hidden' : '';
     $('main')!.inert = open;
   };

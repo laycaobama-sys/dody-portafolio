@@ -21,7 +21,10 @@
     "cards": "node tools/cards.mjs",
     "deploy": "npm run check && wrangler deploy",
     "images": "node tools/images.mjs",
+    "deploy:otros": "wrangler deploy -c worker/otros/wrangler.jsonc",
     "deploy:redireccion": "wrangler deploy -c redireccion/wrangler.jsonc",
+    "clave": "node tools/acceso.mjs",
+    "video": "node tools/video.mjs",
     "informe": "node tools/informe.mjs",
     "ia": "node tools/ia.mjs",
     "avisar": "node tools/avisar.mjs"

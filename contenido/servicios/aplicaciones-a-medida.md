@@ -53,6 +53,10 @@ Más detalle y tablas en [Precios](/precios).
 - [DNI Gym](/portfolio/dni-gym): entrenamiento, nutrición y 866 ejercicios.
 - [DNI Directos](/portfolio/dni-directos): canales que emiten solos las 24 horas.
 
+## Para quién
+
+Tengo una página para [gimnasios y entrenadores](/sectores/gimnasios-y-entrenadores) y otra para quien quiere crear [una plataforma por suscripción](/sectores/negocios-por-suscripcion).
+
 ## Preguntas frecuentes
 ### ¿Es una app de las que se descargan?
 Normalmente empiezo con una aplicación que se abre en el navegador y se puede instalar en la pantalla del móvil. Cuesta menos, funciona en todos los dispositivos y se actualiza al momento. Si necesitas estar en las tiendas de Apple y Google, se valora aparte.

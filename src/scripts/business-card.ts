@@ -19,8 +19,8 @@ export function businessCard() {
   addEventListener('pointercancel', end);
   card.addEventListener('click', (e) => { if (!moved || !e.detail) turns += 1; moved = false; });
   whileVisible(root, (_, dt) => {
-    const r = root.getBoundingClientRect(), live = fine && pointer.seen;
-    const px = live ? clamp((pointer.x - r.left - r.width / 2) / innerWidth * 2, -1, 1) : 0, py = live ? (pointer.y - r.top - r.height / 2) / innerHeight : 0;
+    const r = root.getBoundingClientRect(), live = fine ? pointer.seen : true;
+    const px = !live ? 0 : fine ? clamp((pointer.x - r.left - r.width / 2) / innerWidth * 2, -1, 1) : pointer.sx, py = !live ? 0 : fine ? (pointer.y - r.top - r.height / 2) / innerHeight : pointer.sy * 0.5;
     const want = drag && moved ? drag.from + pull : turns * 180 + px * 16, s = 1 - Math.exp(-dt * (drag ? 18 : 5.5));
     ry += (want - ry) * s;
     rx += (-py * 16 - rx) * s;

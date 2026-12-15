@@ -6,7 +6,7 @@ export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const icon = (n: string) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ext = 'target="_blank" rel="noopener"';
 
-const HELLO = 'Hola Dody, he visto tu web y quiero contarte mi proyecto.';
+export const HELLO = 'Hola Dody, he visto tu web y quiero contarte mi proyecto.';
 
 function project(p: Project, n: number): string {
   const img = (src: string, alt: string, cls: string, w: number, h: number) => `<img class="${cls}" src="/media/${src}-${w > h ? 720 : 240}.webp"${w > h ? ` srcset="/media/${src}-720.webp 720w, /media/${src}.webp 1440w" sizes="(max-width: 700px) 78vw, (max-width: 1080px) 70vw, 45vw"` : ''} alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false">`;

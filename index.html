@@ -6,17 +6,7 @@
 <title>Páginas web y aplicaciones en Madrid · Ibraguimov Studio</title>
 <meta name="description" content="Páginas web, aplicaciones a medida, IA y vídeo para negocios, desde Madrid. Precio y plazo por escrito y ves el avance en un enlace.">
 <meta name="theme-color" content="#05060D">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="Ibraguimov Studio">
-<meta property="og:title" content="Webs, aplicaciones e IA para negocios · Ibraguimov Studio">
-<meta property="og:description" content="Entra y mira las aplicaciones de Dody Ibraguimov funcionando, con sus paneles reales.">
-<!--site--><link rel="canonical" href="%SITE%/">
-<meta property="og:url" content="%SITE%/">
-<meta property="og:image" content="%SITE%/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><!--/site-->
+<!--ficha-->
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -139,6 +129,7 @@
     </div>
   </section>
 
+  {{opiniones}}
   <!--formulario--><section class="con" id="contacto">
     <div class="con__in wrap">
       <div class="con__l">
@@ -180,7 +171,7 @@
 
 {{footer}}
 
-<a class="fab" href="{{wa}}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-fab>{{i:whatsapp}}</a>
+<div class="barra" data-fab><a class="btn btn--cop" href="#contacto">Cuéntame tu proyecto</a><a class="fab" href="{{wa}}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{{i:whatsapp}}</a></div>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
 <dialog class="big" data-big aria-label="Pantalla en grande">
@@ -189,6 +180,6 @@
   <div class="big__nav"><button type="button" data-big-d="-1">{{i:chevron-left}}Anterior</button><button type="button" data-big-d="1">Siguiente{{i:chevron-right}}</button></div>
 </dialog>
 
-<script type="module" src="/src/main.ts"></script>
+<!--textos--><script type="module" src="/src/main.ts"></script>
 </body>
 </html>

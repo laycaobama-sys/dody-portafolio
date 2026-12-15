@@ -20,7 +20,7 @@ Sí. Durante el desarrollo tienes un enlace donde ves el avance real. Lo abres e
 ### ¿La web queda a mi nombre?
 Se publica en tu dominio, que se contrata a tu nombre. Los derechos sobre el diseño y el código se concretan por escrito en el presupuesto.
 ### ¿Trabajas solo en Madrid?
-Estoy en Madrid y trabajo en remoto con negocios de toda España, por WhatsApp, llamada o videollamada.
+No. Estoy en Madrid y trabajo en remoto con negocios de toda España y de otros países, por WhatsApp, llamada o videollamada.
 ### ¿Me garantizas salir el primero en Google?
 No, nadie puede garantizarlo con honestidad. Sí puedo enseñarte qué falla en tu web, corregirlo por orden de importancia y medir contigo si llegan más visitas y más contactos.
 ### ¿Qué puede hacer la inteligencia artificial por mi negocio?

@@ -7,10 +7,13 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "ibraguimovstudio.com", "custom_domain": true }],
-  // Las páginas se sirven directamente, sin pasar por ningún programa: es lo más rápido y no gasta cuota.
-  // El programa solo atiende /e, el contador anónimo de visitas.
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/e"] },
+  // Las imágenes, letras y programas se sirven directamente. Las páginas pasan por el programa para saber qué robots las leen.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/*", "!/assets/*", "!/media/*", "!/fonts/*", "!/og/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "ibraguimov-metricas", "database_id": "e66f6192-29bf-4715-94e0-3caf68efb1bf" }],
+  // Totales de los otros proyectos para el panel. Es otro programa, sin dirección pública (worker/otros)
+  "services": [{ "binding": "OTROS", "service": "ibraguimov-otros" }],
+  // Lunes de madrugada: borra los contadores de más de 25 meses
+  "triggers": { "crons": ["17 3 * * 1"] },
   "ratelimits": [{ "name": "LIMITE", "namespace_id": "6701", "simple": { "limit": 40, "period": 60 } }],
   // Solo se guardan los errores del programa, nunca los datos de quien visita la web
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }

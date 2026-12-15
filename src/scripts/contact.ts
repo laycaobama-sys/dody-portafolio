@@ -1,3 +1,5 @@
+import { t } from './textos.ts';
+
 /** Datos de contacto y construcción de mensajes. Es lógica pura: se prueba en tests/contact.test.ts. */
 export const CONTACT = {
   name: 'Dody Ibraguimov',
@@ -24,23 +26,23 @@ export function normalizeWeb(raw: string): string | null {
 
 export function validate(l: Lead): LeadErrors {
   const e: LeadErrors = {};
-  if (l.name.trim().length < 2) e.name = 'Escribe tu nombre.';
-  if (l.web && normalizeWeb(l.web) === null) e.web = 'Revisa la dirección. Ejemplo: tunegocio.es';
-  if (l.message.trim().length < 10) e.message = 'Cuéntame un poco más, con una frase basta.';
-  if (!l.accept) e.accept = 'Marca la casilla para poder enviarlo.';
+  if (l.name.trim().length < 2) e.name = t('Escribe tu nombre.');
+  if (l.web && normalizeWeb(l.web) === null) e.web = t('Revisa la dirección. Ejemplo: tunegocio.es');
+  if (l.message.trim().length < 10) e.message = t('Cuéntame un poco más, con una frase basta.');
+  if (!l.accept) e.accept = t('Marca la casilla para poder enviarlo.');
   return e;
 }
 
 export function leadText(l: Lead): string {
   const web = normalizeWeb(l.web ?? '');
-  return [`Hola Dody, soy ${l.name.trim()}.`, `Motivo: ${l.reason}`, web ? `Mi web: ${web}` : '', '', l.message.trim()]
+  return [`${t('Hola Dody, soy')} ${l.name.trim()}.`, `${t('Motivo')}: ${l.reason}`, web ? `${t('Mi web')}: ${web}` : '', '', l.message.trim()]
     .filter((x, i) => x || i === 3).join('\n').trim();
 }
 export const waLink = (text: string) => `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(text)}`;
 export const mailLink = (subject: string, body: string) => `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
 
 export function vcard(url = ''): string {
-  return ['BEGIN:VCARD', 'VERSION:3.0', 'N:Ibraguimov;Dody;;;', `FN:${CONTACT.name}`, `ORG:${CONTACT.org}`, 'TITLE:Fundador',
+  return ['BEGIN:VCARD', 'VERSION:3.0', 'N:Ibraguimov;Dody;;;', `FN:${CONTACT.name}`, `ORG:${CONTACT.org}`, `TITLE:${t('Fundador')}`,
     `TEL;TYPE=CELL,VOICE:${CONTACT.tel}`, `EMAIL;TYPE=INTERNET:${CONTACT.email}`, url && `URL:${url}`, 'END:VCARD', ''].filter((x, i, a) => x || i === a.length - 1).join('\r\n');
 }
 

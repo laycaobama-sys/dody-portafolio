@@ -24,6 +24,14 @@ La mayoría de las auditorías terminan en un informe largo que nadie aplica. Fa
 - **Un plan.** Las correcciones se reparten por semanas, cada una con su estado.
 - **Un resultado.** Los contactos llegan con su origen, y cada dato del centro de control dice de dónde sale.
 
+## En cifras
+
+| Qué se mide | Cifra |
+| --- | --- |
+| Páginas que analiza en cada auditoría | Hasta 500 |
+| Duración del plan de mejoras | 30 días |
+| Comprobaciones automáticas antes de publicar | 641 |
+
 ## Lo que hice
 
 Diseño, programación y publicación de la aplicación completa: el análisis, los paneles, las páginas de captación con comparación A/B y el seguimiento de contactos.

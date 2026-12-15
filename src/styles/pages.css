@@ -11,7 +11,8 @@
 .cab__l{margin-top:20px;font-size:clamp(1.12rem,1.45vw,1.36rem);line-height:1.48;color:#DAD9E2;max-width:52ch}
 .cab__b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px}
 .cab--legal,.cab--contacto{padding-bottom:clamp(30px,5vh,56px)}
-.cab--legal h1{font-size:clamp(2.3rem,4.4vw,4rem)}
+.cab--legal h1{font-size:clamp(1.75rem,9.2vw,2.3rem)}
+@media (min-width:821px){.cab--legal h1{font-size:clamp(2.3rem,4.4vw,4rem)}}
 .cab--legal::before{opacity:.28}
 .migas{margin-bottom:clamp(18px,4vh,36px);font-size:.95rem;color:var(--tx2)}
 .migas ol{display:flex;flex-wrap:wrap;column-gap:10px}
@@ -184,7 +185,7 @@
 @media (max-width:620px){.herr__r{grid-template-columns:1fr}.herr__q{width:200px}}
 
 /* ——— Tarjeta digital ——— */
-.pag--hola .nav,.pag--hola .fab{display:none}
+.pag--hola .nav,.pag--hola .barra{display:none}
 .hola{background:radial-gradient(90% 46% at 50% 0,#1C2C6C,#0A1029 60%,var(--noche));padding:34px 20px 70px}
 .hola__in{max-width:520px;margin-inline:auto;text-align:center}
 .hola__f{width:168px;height:168px;object-fit:cover;object-position:50% 14%;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 0 2px var(--noche),0 0 0 4px var(--cobre)}
@@ -211,4 +212,4 @@
 .doc__l{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}
 .doc__l a{display:inline-flex;align-items:center;min-height:46px;color:var(--cobre);font-weight:600}
 @media (prefers-reduced-motion:reduce){.cab__obj :is(img,canvas){animation:none}}
-@media print{.nav,.foot,.fab,.fin,.mas,.indice,.rel{display:none}.cab,.cuerpo,.preg{background:#fff;color:#000;padding-block:12px}.cab::before{display:none}.cab__l{color:#222}}
+@media print{.nav,.foot,.barra,.mira,.fin,.mas,.indice,.rel{display:none}.cab,.cuerpo,.preg{background:#fff;color:#000;padding-block:12px}.cab::before{display:none}.cab__l{color:#222}}

@@ -26,6 +26,14 @@ Un jamón no se vende como una camiseta. El precio depende del peso, del corte y
 - **Cada familia con su página**, para que se encuentre por lo que se busca.
 - **Español e inglés**, por la gente que visita Madrid.
 
+## En cifras
+
+| Qué se mide | Cifra |
+| --- | --- |
+| Productos en el catálogo | 117 |
+| Idiomas | 2 |
+| Comisión de plataforma por pedido de WhatsApp | Ninguna |
+
 ## Lo que hice
 
 El diseño, la programación y la publicación de la web y la tienda.

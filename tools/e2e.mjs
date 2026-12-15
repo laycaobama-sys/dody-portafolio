@@ -11,7 +11,8 @@ const srv = process.env.E2E_URL ? null : await preview({ logLevel: 'error' });
 const URL_ = new URL('/', process.env.E2E_URL ?? 'http://localhost:4180/').href;
 const b = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 // Todas las páginas, tal como las anuncia el sitemap, más la tarjeta digital
-const PATHS = [...(await (await fetch(`${URL_}sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]), ALL = [...PATHS, '/hola'];
+const PATHS = [...(await (await fetch(`${URL_}sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]), HIDDEN = ['/hola', '/opinion'], ALL = [...PATHS, ...HIDDEN];
+const LEGAL = /\/legal\/|datenschutz$|confidentialite$|\/it\/privacy$|privacidade$/, langOf = (path) => /^\/(en|fr|de|it|pt)(?=\/|$)/.exec(path)?.[1] ?? 'es';
 // El NIF y la calle, que solo pueden salir en los textos legales
 const PRIV = new RegExp(Object.values(JSON.parse(fs.readFileSync('datos-legales.json', 'utf8'))).map((v) => String(v).split(',')[0].replace(/[^\p{L}\d ]/gu, '.')).join('|'));
 let ok = 0;
@@ -45,10 +46,10 @@ const jump = async (p, sel, off = 0) => {
 for (const [w, h] of [[320, 640], [360, 740], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 589], [1440, 900], [1920, 1080]]) {
   const touch = w < 900;
   await test(`${w}×${h}: nada se sale de la pantalla y los botones tienen buen tamaño`, { viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch }, async (p, _, logs) => {
-    for (const url of ['', 'servicios', 'servicios/diseno-web', 'portfolio', 'portfolio/dni-gym', 'precios', 'sobre-mi', 'contacto', 'blog', 'blog/directo-24-horas-youtube', 'herramientas/enlace-whatsapp', 'legal/privacidad', 'hola', 'no-existe'].map((x) => URL_ + x)) {
+    for (const url of ['', 'servicios', 'servicios/diseno-web', 'portfolio', 'portfolio/dni-gym', 'precios', 'sobre-mi', 'contacto', 'blog', 'blog/directo-24-horas-youtube', 'herramientas/enlace-whatsapp', 'legal/privacidad', 'hola', 'opinion', 'video', 'sectores/gimnasios-y-entrenadores', 'blog/precios-diseno-web-espana-2026', 'en', 'fr', 'de', 'it', 'pt', 'en/pricing', 'en/work/dni-gym', 'de/datenschutz', 'fr/prix-site-web-espagne-2026', 'no-existe'].map((x) => URL_ + x)) {
       if (url.endsWith('no-existe')) { await p.goto(url); logs.length = 0; }
       await p.goto(url, { waitUntil: 'load' });
-      await p.addStyleTag({ content: '[data-r],.fab{transform:none!important;transition:none!important}' });
+      await p.addStyleTag({ content: '[data-r],.fab,.avi{transform:none!important;transition:none!important}' });
       const r = await p.evaluate(() => {
         const vw = document.documentElement.clientWidth;
         const out = [...document.querySelectorAll('h2,h3,p,li,a,button,input,textarea,label')].filter((e) => {
@@ -185,15 +186,59 @@ await test('la tarjeta de visita se gira al pulsarla', {}, async (p) => {
   assert.ok(Math.abs(await angle() - a) > 140);
 });
 
-await test('cursor: aparece al mover el ratón y toma la forma del botón', {}, async (p) => {
-  assert.equal(await p.locator('.cur.on').count(), 0);
+await test('cursor: aparece al mover el ratón y enmarca el botón', {}, async (p) => {
+  assert.equal(await p.locator('.mira.on').count(), 0);
+  assert.match(await p.evaluate(() => getComputedStyle(document.body).cursor), /flecha/);
   await p.waitForTimeout(2600);
   const q = await p.locator('.hero__cta .btn--cop').boundingBox();
   await p.mouse.move(q.x + 60, q.y + 60);
   await p.mouse.move(q.x + q.width / 2, q.y + q.height / 2, { steps: 5 });
+  await p.waitForTimeout(900);
+  const r = await p.locator('.mira i').evaluateAll((l) => { const b = l.map((e) => e.getBoundingClientRect()); return { w: Math.max(...b.map((c) => c.right)) - Math.min(...b.map((c) => c.left)), h: Math.max(...b.map((c) => c.bottom)) - Math.min(...b.map((c) => c.top)), y: Math.min(...b.map((c) => c.top)) }; });
+  assert.ok(Math.abs(r.w - q.width) < 22 && Math.abs(r.h - q.height) < 22 && Math.abs(r.y - q.y) < 12, `marco de ${r.w}×${r.h} y botón de ${q.width}×${q.height}`);
+});
+
+await test('móvil: hay movimiento, la barra fija aparece al bajar y lleva al formulario', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (p) => {
+  await p.waitForTimeout(2500);
+  assert.ok(await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length) >= 4, 'la portada debe moverse sola');
+  assert.equal(await p.locator('.barra .btn').isVisible(), false);
+  await p.touchscreen.tap(195, 300);
+  await p.waitForFunction(() => document.querySelector('.hero__wings').classList.contains('live'), null, { timeout: 15000 });
+  await jump(p, '#growth', 0.05);
   await p.waitForTimeout(700);
-  const r = await p.locator('.cur').boundingBox();
-  assert.ok(Math.abs(r.width - q.width) < 16, `cursor ${r.width} y botón ${q.width}`);
+  assert.ok(await p.locator('.barra .btn').isVisible());
+  assert.match(await p.locator('.barra .fab').getAttribute('href'), /^https:\/\/wa\.me\/34677467134/);
+  await p.locator('.barra .btn').tap();
+  await p.waitForTimeout(1800);
+  assert.ok(Math.abs(await p.locator('#contacto').evaluate((e) => e.getBoundingClientRect().top)) < 160);
+});
+
+await test('idiomas: el selector lleva a la misma página y el aviso propone el idioma del navegador', { path: 'en/pricing', locale: 'de-DE' }, async (p) => {
+  assert.equal(await p.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await p.locator('.avi').count(), 0, 'no hay versión alemana de esta página');
+  await p.goto(`${URL_}en`);
+  assert.equal(await p.locator('.avi a').getAttribute('href'), '/de');
+  await p.locator('.avi button').click();
+  assert.equal(await p.locator('.avi').count(), 0);
+  await p.goto(`${URL_}en/pricing`);
+  await p.locator('.nav .idi summary').click();
+  await p.locator('.nav .idi a[hreflang=es]').click();
+  await p.waitForURL('**/precios');
+});
+
+await test('opinión de clientes: pide permiso y prepara el mensaje', { path: 'opinion' }, async (p) => {
+  await p.fill('#o-name', 'Ana');
+  await p.fill('#o-text', 'La web quedó lista a tiempo y se ve muy bien.');
+  await p.locator('[data-opinion] button[value=wa]').click();
+  assert.deepEqual(await p.evaluate(() => window.__open), [], 'sin permiso no se envía');
+  await p.locator('[data-opinion] [name=ok]').check();
+  await p.locator('[data-opinion] button[value=wa]').click();
+  assert.match(decodeURIComponent((await p.evaluate(() => window.__open))[0]), /Ana[\s\S]*Te doy permiso/);
+});
+
+await test('vídeo de presentación: se carga y se reproduce', { path: 'video' }, async (p) => {
+  const r = await p.locator('video').first().evaluate(async (v) => { v.muted = true; await v.play(); await new Promise((k) => setTimeout(k, 1500)); return [v.videoWidth, v.videoHeight, Math.round(v.duration), v.currentTime > 0.3]; });
+  assert.deepEqual(r, [1920, 1080, 28, true]);
 });
 
 await test('menú del móvil: abre, navega y se cierra', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async (p) => {
@@ -204,12 +249,16 @@ await test('menú del móvil: abre, navega y se cierra', { viewport: { width: 39
   assert.equal(await p.locator('.nav__btn').getAttribute('aria-expanded'), 'false');
   const top = await p.locator('#contacto').evaluate((e) => e.getBoundingClientRect().top);
   assert.ok(Math.abs(top) < 120, `contacto queda a ${top}px`);
-  assert.equal(await p.locator('.cur').count(), 0);
+  assert.equal(await p.locator('.mira i').count(), 0);
 });
 
 await test('con «reducir movimiento» todo el contenido se ve', { reducedMotion: 'reduce' }, async (p) => {
   await jump(p, '#servicios');
-  assert.equal(await p.locator('[data-srv]').evaluateAll((l) => l.filter((e) => getComputedStyle(e).visibility === 'visible').length), 7);
+  for (let i = 1; i <= 7; i++) {
+    assert.equal(await p.locator('[data-count]').textContent(), `${i} de 7`);
+    assert.ok(await p.locator('.srv__i.on h3').isVisible());
+    if (i < 7) { await p.locator('[data-dir="1"]').click(); await p.waitForTimeout(700); }
+  }
   await p.locator('#tab-growth-crm').click();
   assert.equal(await p.locator('#tab-growth-crm').getAttribute('aria-selected'), 'true');
 });
@@ -233,28 +282,34 @@ await test('enlaces, textos alternativos y nombres accesibles', {}, async (p) =>
 });
 
 await test('todas las páginas: un título, descripción, dirección y datos para buscadores propios', {}, async () => {
-  const seen = { t: new Map(), d: new Map() }, bad = [];
+  const seen = { t: new Map(), d: new Map() }, bad = [], alts = new Map();
   assert.ok(PATHS.length >= 33, `solo hay ${PATHS.length} páginas en el sitemap`);
   for (const path of ALL) {
     const r = await fetch(URL_ + path.slice(1)), h = await r.text(), no = (m) => bad.push(`${path}: ${m}`);
     const one = (re) => re.exec(h)?.[1]?.replace(/&amp;/g, '&') ?? '';
     const t = one(/<title>(.*?)<\/title>/), d = one(/name="description" content="(.*?)"/), text = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
     if (r.status !== 200) no(r.status);
-    if (!h.includes('<html lang="es">')) no('sin idioma');
+    const l = langOf(path), here = `https://ibraguimovstudio.com${path}`;
+    if (!h.includes(`<html lang="${l}">`)) no('idioma equivocado');
     if ((h.match(/<h1[ >]/g) ?? []).length !== 1) no('debe tener un solo h1');
     if (!t || t.length > 60) no(`título de ${t.length}`);
     if (d.length < 70 || d.length > 155) no(`descripción de ${d.length}`);
-    for (const [m, v] of [[seen.t, t], [seen.d, d]]) { if (m.has(v)) no(`repite texto de ${m.get(v)}`); m.set(v, path); }
-    if (path !== '/hola' && one(/rel="canonical" href="(.*?)"/) !== `https://ibraguimovstudio.com${path}`) no('dirección canónica');
-    if (path === '/hola' ? !/content="noindex"/.test(h) : /noindex/.test(h + (r.headers.get('x-robots-tag') ?? ''))) no('permiso para buscadores');
+    for (const [m, v] of [[seen.t, `${l} ${t}`], [seen.d, d]]) { if (m.has(v)) no(`repite texto de ${m.get(v)}`); m.set(v, path); }
+    const open = !HIDDEN.includes(path), alt = [...h.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+    if (open && one(/rel="canonical" href="(.*?)"/) !== here) no('dirección canónica');
+    if (alt.length && !alt.some(([k, u]) => k === l && u === here)) no('no se nombra entre sus idiomas');
+    alts.set(here, alt);
+    if (!open ? !/content="noindex"/.test(h) : /noindex/.test(h + (r.headers.get('x-robots-tag') ?? ''))) no('permiso para buscadores');
     const ld = JSON.parse(one(/application\/ld\+json">(.*?)<\/script>/)), ids = new Set(ld['@graph'].map((x) => x['@id']));
     if (ids.size !== ld['@graph'].length) no('datos estructurados repetidos');
-    if (PRIV.test(path.startsWith('/legal/') ? JSON.stringify(ld) + d + t : h)) no('el NIF o la calle solo pueden estar en el texto legal');
+    if (PRIV.test(LEGAL.test(path) ? JSON.stringify(ld) + d + t : h)) no('el NIF o la calle solo pueden estar en el texto legal');
     if (/resto\s?panel|@gmail|workers\.dev|undefined|\{\{|lorem/i.test(h)) no('texto que no debe aparecer');
-    if (!['/legal/aviso-legal', '/legal/privacidad', '/legal/cookies', '/legal/condiciones'].every((x) => h.includes(`href="${x}"`))) no('faltan enlaces legales');
+    if (!['/legal/aviso-legal', { es: '/legal/privacidad', en: '/en/legal/privacy', fr: '/fr/confidentialite', de: '/de/datenschutz', it: '/it/privacy', pt: '/pt/privacidade' }[l]].every((x) => h.includes(`href="${x}"`))) no('faltan enlaces legales');
     if (text.length < 900) no('poco texto');
     for (const [, f] of h.matchAll(/property="og:image" content="https:\/\/[^/]+(\/[^"]+)"/g)) if ((await fetch(URL_ + f.slice(1), { method: 'HEAD' })).status !== 200) no(`imagen para compartir ${f}`);
   }
+  // Si una página dice que otra es su traducción, la otra tiene que decir lo mismo
+  for (const [u, list] of alts) for (const [, v] of list) if (!alts.get(v)?.some(([, w]) => w === u)) bad.push(`${u} y ${v} no se nombran entre sí`);
   assert.deepEqual(bad, []);
 });
 
@@ -326,9 +381,13 @@ await test('tarjeta digital: WhatsApp a la vista y contacto descargable', { path
 // Solo con el servidor de Cloudflare (E2E_URL): redirecciones, página perdida y contador
 if (process.env.E2E_URL) await test('redirecciones permanentes, página perdida y contador protegido', {}, async () => {
   const go = async (u) => { const r = await fetch(URL_ + u, { redirect: 'manual' }); return [r.status, new URL(r.headers.get('location') ?? '/', URL_).pathname]; };
-  for (const [a, z] of [['privacidad', '/legal/privacidad'], ['privacidad.html', '/legal/privacidad'], ['cookies', '/legal/cookies'], ['servicios/', '/servicios'], ['servicios/diseno-web.html', '/servicios/diseno-web'], ['proyectos/dni-gym', '/portfolio/dni-gym'], ['como-trabajo', '/proceso']]) assert.deepEqual(await go(a), [301, z], a);
+  for (const [a, z] of [['guias', '/blog'], ['rss.xml', '/feed.xml'], ['en/', '/en'], ['privacidad', '/legal/privacidad'], ['privacidad.html', '/legal/privacidad'], ['cookies', '/legal/cookies'], ['servicios/', '/servicios'], ['servicios/diseno-web.html', '/servicios/diseno-web'], ['proyectos/dni-gym', '/portfolio/dni-gym'], ['como-trabajo', '/proceso']]) assert.deepEqual(await go(a), [301, z], a);
   assert.equal((await go('esto-no-existe'))[0], 404);
   assert.equal((await fetch(`${URL_}e`, { method: 'POST', body: '{}' })).status, 403);
+  assert.equal((await fetch(`${URL_}panel/datos`)).status, 401, 'el panel no puede enseñar datos sin clave');
+  assert.match((await fetch(`${URL_}panel`)).headers.get('x-robots-tag') ?? '', /noindex/);
+  const v = await fetch(`${URL_}video/dni-directos.mp4`, { headers: { Range: 'bytes=0-99' } });
+  assert.deepEqual([v.status, (await v.arrayBuffer()).byteLength], [206, 100]);
 });
 
 await b.close();

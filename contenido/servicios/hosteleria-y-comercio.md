@@ -43,6 +43,8 @@ Empieza por WhatsApp si quieres hablar con el cliente, si los precios dependen d
 
 Una tienda online de hasta 50 productos se mueve en España entre 1.500 y 3.500 €, según la [guía de Cronoshare](https://www.cronoshare.com/cuanto-cuesta/pagina-web) consultada en diciembre de 2026. Es un dato de mercado, no mi tarifa. Una carta digital o una web sencilla con WhatsApp cuesta menos. Lo tuyo va por escrito antes de empezar.
 
+Si vendes jamón, queso, fruta o conservas, mira la página de [tiendas de alimentación](/sectores/tiendas-de-alimentacion).
+
 ## Preguntas frecuentes
 ### ¿Haces webs para restaurantes con pedidos por WhatsApp?
 Sí. El cliente elige en la web, añade lo que quiere y se abre WhatsApp con el pedido escrito. Puedes ver cómo funciona en la web de Corredera Gourmet, en Madrid.

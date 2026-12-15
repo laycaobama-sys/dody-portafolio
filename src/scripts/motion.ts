@@ -14,6 +14,7 @@ const loop = (now: number) => {
   const dt = Math.min(0.1, (now - last) / 1000 || 0.016);
   last = now;
   const s = 1 - Math.exp(-dt * 7);
+  drift(now);
   pointer.sx += (pointer.nx - pointer.sx) * s;
   pointer.sy += (pointer.ny - pointer.sy) * s;
   for (const t of ticks) t(now / 1000, dt);
@@ -30,10 +31,41 @@ export const pointer = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0, sx
 addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch') return;
   pointer.x = e.clientX; pointer.y = e.clientY;
+  if (reduced) return;
   pointer.nx = (e.clientX / innerWidth) * 2 - 1;
   pointer.ny = (e.clientY / innerHeight) * 2 - 1;
   pointer.seen = true;
 }, { passive: true });
+
+// Sin ratón, la escena responde al dedo y a la inclinación del teléfono; si no pasa nada, deriva despacio.
+let touching = 0;
+const tilt = { x: 0, y: 0, bx: NaN, by: 0 };
+if (!fine && !reduced) {
+  const finger = (e: TouchEvent) => {
+    const f = e.touches[0];
+    if (!f) return;
+    pointer.x = f.clientX; pointer.y = f.clientY; pointer.seen = true;
+    pointer.nx = (f.clientX / innerWidth) * 2 - 1;
+    pointer.ny = (f.clientY / innerHeight) * 2 - 1;
+    touching = performance.now() + 700;
+  };
+  addEventListener('touchstart', finger, { passive: true });
+  addEventListener('touchmove', finger, { passive: true });
+  addEventListener('touchend', () => { pointer.seen = false; }, { passive: true });
+  addEventListener('deviceorientation', (e) => {
+    if (e.gamma === null || e.beta === null) return;
+    if (Number.isNaN(tilt.bx)) { tilt.bx = e.gamma; tilt.by = e.beta; }
+    // La postura de partida se adapta poco a poco a cómo se sujeta el teléfono
+    tilt.bx += (e.gamma - tilt.bx) * 0.012; tilt.by += (e.beta - tilt.by) * 0.012;
+    tilt.x = clamp((e.gamma - tilt.bx) / 22, -1, 1); tilt.y = clamp((e.beta - tilt.by) / 22, -1, 1);
+  }, { passive: true });
+}
+function drift(now: number) {
+  if (fine || reduced || now < touching) return;
+  const t = now / 1000;
+  pointer.nx = clamp(Math.sin(t * 0.55) * 0.6 + tilt.x, -1, 1);
+  pointer.ny = clamp(Math.sin(t * 0.37 + 1) * 0.4 + tilt.y, -1, 1);
+}
 
 /** Ejecuta `on` solo mientras el elemento está cerca de la pantalla. */
 export function whileVisible(el: Element, on: Tick, margin = '10%') {

@@ -46,7 +46,7 @@ En [Precios](/precios) tienes las tablas completas y qué hace que suban o bajen
 
 ## ¿Para qué negocios?
 
-Trabajo con comercios, bares y restaurantes, gimnasios y entrenadores, clínicas, profesionales y empresas de servicios. Si tu caso es hostelería o comercio, mira también [la página dedicada a ese sector](/servicios/hosteleria-y-comercio).
+Trabajo con comercios, bares y restaurantes, gimnasios y entrenadores, clínicas, profesionales y empresas de servicios. Si tu caso es hostelería o comercio, mira también [la página dedicada a ese sector](/servicios/hosteleria-y-comercio). También hay una para [gimnasios y entrenadores](/sectores/gimnasios-y-entrenadores) y otra para [tiendas de alimentación](/sectores/tiendas-de-alimentacion).
 
 ## Preguntas frecuentes
 ### ¿Quién me hace una web en Madrid?

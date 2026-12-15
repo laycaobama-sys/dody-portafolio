@@ -1,0 +1,15 @@
+{
+  // Lector interno para el panel. Sin dirección pública: solo lo llama la web por dentro.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ibraguimov-otros",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DIRECTOS", "database_name": "dni-directos", "database_id": "fd971803-98ef-4261-8ab8-6d043cd0e310" },
+    { "binding": "GYM", "database_name": "dni-gym-db", "database_id": "5ac6b3cc-f614-4c9c-8c92-2f0ab0bcff31" },
+    { "binding": "GROWTH", "database_name": "dni-growth-db", "database_id": "1d423865-538d-444c-946b-30ae60828aeb" }
+  ],
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}
