@@ -12,9 +12,14 @@
   "d1_databases": [{ "binding": "DB", "database_name": "ibraguimov-metricas", "database_id": "e66f6192-29bf-4715-94e0-3caf68efb1bf" }],
   // Totales de los otros proyectos para el panel. Es otro programa, sin dirección pública (worker/otros)
   "services": [{ "binding": "OTROS", "service": "ibraguimov-otros" }],
-  // Lunes de madrugada: borra los contadores de más de 25 meses
-  "triggers": { "crons": ["17 3 * * 1"] },
-  "ratelimits": [{ "name": "LIMITE", "namespace_id": "6701", "simple": { "limit": 40, "period": 60 } }],
+  // Cada madrugada: borra lo caducado, revisa las cinco webs y avisa a Bing de lo que ha cambiado
+  "triggers": { "crons": ["17 5 * * *"] },
+  // Correo a Dody si llega una opinión o falla algo. Solo puede escribir a direcciones verificadas de la cuenta
+  "send_email": [{ "name": "CORREO" }],
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "6701", "simple": { "limit": 40, "period": 60 } },
+    { "name": "LIMITE_OPINION", "namespace_id": "6702", "simple": { "limit": 4, "period": 60 } }
+  ],
   // Solo se guardan los errores del programa, nunca los datos de quien visita la web
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

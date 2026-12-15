@@ -24,7 +24,11 @@ Dody Ibraguimov (Ibraguimov Studio) · numéro fiscal espagnol {{nif}} · {{domi
 
 ## Le formulaire
 
-Le formulaire n'envoie rien à un serveur de ce site. Votre WhatsApp ou votre messagerie s'ouvre avec le message déjà écrit, et c'est vous qui décidez de l'envoyer.
+Le formulaire de contact n'envoie rien à un serveur de ce site. Votre WhatsApp ou votre messagerie s'ouvre avec le message déjà écrit, et c'est vous qui décidez de l'envoyer.
+
+## Avis des clients
+
+Si vous laissez un avis, le site enregistre votre nom, votre entreprise si vous l'indiquez, votre e-mail, la note, le texte, la langue et la date. Tout est publié sauf l'e-mail, qui sert seulement à vérifier que vous avez été client et à vous répondre. Dody Ibraguimov vérifie chaque avis en personne et reçoit un e-mail avec votre nom, votre entreprise et la note.
 
 ## Comptage des visites sans vous identifier
 
@@ -42,11 +46,12 @@ Si votre navigateur envoie « Do Not Track » ou « Global Privacy Control », v
 
 - **Demandes et devis :** mesures précontractuelles (art. 6.1.b du RGPD) et consentement (art. 6.1.a). Conservation : 12 mois au plus après le dernier contact.
 - **Clients :** exécution du contrat (art. 6.1.b) et obligations légales (art. 6.1.c). Conservation : durée de la relation, puis délais légaux, en général jusqu'à 6 ans.
+- **Avis :** consentement (art. 6.1.a). Conservation : jusqu'à votre demande de retrait. Si l'avis n'est pas publié, vos données sont effacées 30 jours après la décision.
 - **Sécurité et comptage anonyme :** intérêt légitime (art. 6.1.f).
 
 ## Prestataires
 
-Cloudflare, Inc. héberge et protège le site ; Google Ireland Ltd. intervient si vous écrivez par e-mail ; WhatsApp Ireland Ltd. si vous écrivez par WhatsApp. Certains peuvent traiter des données hors de l'Espace économique européen avec des garanties adaptées, comme le cadre de protection des données UE-États-Unis ou les clauses contractuelles types.
+Cloudflare, Inc. héberge et protège le site ; Google Ireland Ltd. intervient si vous écrivez par e-mail ou laissez un avis ; WhatsApp Ireland Ltd. si vous écrivez par WhatsApp. Certains peuvent traiter des données hors de l'Espace économique européen avec des garanties adaptées, comme le cadre de protection des données UE-États-Unis ou les clauses contractuelles types.
 
 ## Vos droits
 

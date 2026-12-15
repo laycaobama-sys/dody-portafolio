@@ -1,13 +1,16 @@
 # Qué busca la gente y qué página responde
 
-Las frases marcadas con ● salen en las sugerencias de Google para España (consultadas el 14 de diciembre de 2026): alguien las escribe. **No hay volúmenes de búsqueda**, porque no se ha contratado ninguna herramienta que los dé, y no se han inventado. Las demás frases son del encargo. Se corregirá con los datos de Search Console.
+Las frases marcadas con ● salen en las sugerencias de Google para España (consultadas el 14 y el 15 de diciembre de 2026): alguien las escribe. **No hay volúmenes de búsqueda**, porque no se ha contratado ninguna herramienta que los dé, y no se han inventado. Las demás frases son del encargo. Se corregirá con los datos de Search Console.
 
 | Página | Frase principal | Otras frases | Intención |
 | --- | --- | --- | --- |
 | `/servicios/diseno-web` | ● diseño web madrid | ● diseño web madrid a medida, ● diseño web profesional madrid, ● diseño web económico madrid | Contratar |
 | `/servicios/aplicaciones-a-medida` | ● desarrollo de aplicaciones a medida | ● software a medida para empresas, app a medida para mi negocio | Contratar |
 | `/servicios/inteligencia-artificial` | ● inteligencia artificial para empresas | ● automatizar whatsapp con ia, ● chatbot para mi negocio | Contratar |
-| `/servicios/posicionamiento-seo` | ● agencia posicionamiento web madrid | ● auditoría seo madrid, ● aparecer en google maps negocio, ● cómo hacer para aparecer en chatgpt | Contratar |
+| `/` (sección de posicionamiento) | ● posicionar mi web en google | ● cómo posicionar mi web en chatgpt | Contratar |
+| `/servicios/posicionamiento-seo` | ● agencia posicionamiento web madrid | ● agencia seo geo madrid, ● posicionamiento geo y aeo, ● posicionamiento geo ia, ● experto seo local madrid, ● auditoría seo madrid, ● aparecer en google maps negocio | Contratar |
+| `/blog/seo-geo-aeo` | ● seo geo aeo | ● qué es seo geo y aeo, ● qué es aeo en marketing | Aprender |
+| `/blog/aparecer-en-chatgpt` | ● cómo hacer para aparecer en chatgpt | | Aprender |
 | `/servicios/video-y-redes` | ● reels para empresas | ● ideas de reels para empresas, editor de vídeo freelance madrid | Contratar |
 | `/servicios/directos-24-horas` | canal en directo 24/7 | ● directo 24 horas youtube, emitir en youtube y twitch a la vez | Contratar |
 | `/servicios/hosteleria-y-comercio` | ● página web para restaurante | ● carta digital qr restaurante, ● pedidos por whatsapp restaurante | Contratar |

@@ -7,7 +7,7 @@
 | **Sin calle** fuera de los textos legales | Se trabaja sin atender al público en el domicilio | Decirlo si se abre un local |
 | **Precios de mercado**, no tarifas propias | No hay tarifas confirmadas | Enviar los precios «desde» |
 | **Sin perfiles sociales** en los datos para buscadores | No hay ninguno confirmado | Enviar los enlaces |
-| **Sin testimonios ni estrellas** | No hay reseñas reales autorizadas | Enviar la frase y el permiso |
+| **Sin opiniones publicadas** | Todavía no ha llegado ninguna | Enviar `/opiniones` a los clientes y aprobarlas en el panel |
 | **Sin años de experiencia ni número de clientes** | No están confirmados | Enviarlos |
 | **Se permite leer la web a los robots que entrenan modelos** (GPTBot, ClaudeBot, Google-Extended…) | Interesa que las IA conozcan la marca. A cambio, pueden usar los textos | Editar `robots` en `src/paginas.ts` |
 | **Sin versión en inglés** | El encargo dice que no por defecto | Pedirla |

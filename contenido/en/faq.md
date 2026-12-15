@@ -26,6 +26,8 @@ You can write to me in English and I will answer in English, in writing. That wa
 It is published on your domain, which is registered in your name. Rights to the design and the code are set out in writing in the quote.
 ### Can you guarantee first place on Google?
 No, nobody can honestly guarantee it. I can show you what is failing, fix it in order of importance and measure with you whether more visits and enquiries arrive.
+### Can you help my website rank on Google and in ChatGPT?
+Yes. I review your website, fix what stops it from showing and prepare the content for Google (SEO), for direct answers (AEO) and for AI assistants (GEO). I start with whatever has the most effect. It is all in [SEO, GEO and AEO](/en/services/seo-ai-search).
 ### What can AI do for my business?
 Answer repeated questions, prepare drafts of quotes and emails, sort messages and alert you to what is urgent. You approve what matters. There are examples in [AI automation](/en/services/ai-automation).
 ### How do I run a 24/7 live stream on YouTube?

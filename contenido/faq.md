@@ -23,6 +23,8 @@ Se publica en tu dominio, que se contrata a tu nombre. Los derechos sobre el dis
 No. Estoy en Madrid y trabajo en remoto con negocios de toda España y de otros países, por WhatsApp, llamada o videollamada.
 ### ¿Me garantizas salir el primero en Google?
 No, nadie puede garantizarlo con honestidad. Sí puedo enseñarte qué falla en tu web, corregirlo por orden de importancia y medir contigo si llegan más visitas y más contactos.
+### ¿Me ayudas a posicionar mi web en Google y en ChatGPT?
+Sí. Reviso tu web, corrijo lo que impide que aparezca y preparo los textos para Google (SEO), para las respuestas directas (AEO) y para los asistentes de IA (GEO). Empiezo por lo que más efecto tiene. Todo está en [Posicionamiento SEO, GEO y AEO](/servicios/posicionamiento-seo).
 ### ¿Qué puede hacer la inteligencia artificial por mi negocio?
 Responder las preguntas que se repiten, preparar borradores de presupuestos y correos, ordenar mensajes y avisarte de lo urgente. Tú apruebas lo importante. Hay ejemplos en [Inteligencia artificial](/servicios/inteligencia-artificial).
 ### ¿Haces webs para restaurantes y tiendas con pedidos por WhatsApp?

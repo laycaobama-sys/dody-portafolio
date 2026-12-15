@@ -7,7 +7,7 @@ h1: Cómo aparecer en ChatGPT y en las respuestas con IA de Google
 entrada: No hay un truco. Hay tres puertas que tienen que estar abiertas y un motivo para que te citen. Lo cuento con lo que dicen Google y OpenAI.
 fecha: 2026-12-15
 mensaje: Hola Dody, quiero que las IA conozcan mi negocio. Mi web es:
-relacionados: /servicios/posicionamiento-seo, /blog/precios-diseno-web-espana-2026, /glosario
+relacionados: /servicios/posicionamiento-seo, /blog/seo-geo-aeo, /blog/precios-diseno-web-espana-2026
 ---
 ## La respuesta corta
 
@@ -66,7 +66,7 @@ Depende de cada buscador y nadie lo puede prometer. Una web nueva necesita prime
 
 ## Preguntas frecuentes
 ### ¿Qué es GEO?
-Son las siglas en inglés de «optimización para motores generativos»: preparar una web para que los asistentes de IA la entiendan y la citen. Google considera que, para su buscador, sigue siendo SEO.
+Son las siglas en inglés de «optimización para motores generativos»: preparar una web para que los asistentes de IA la entiendan y la citen. Google considera que, para su buscador, sigue siendo SEO. Lo comparo con el AEO en [esta guía](/blog/seo-geo-aeo).
 ### ¿Se puede pagar para salir en las respuestas?
 Las respuestas normales no se compran. Algunos asistentes muestran anuncios en ciertos países, pero van señalados y son otra cosa.
 ### ¿Tener una ficha de Google ayuda?

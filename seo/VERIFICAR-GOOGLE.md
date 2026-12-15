@@ -1,5 +1,7 @@
 # Verificar la ficha de Google (2 minutos, con el móvil)
 
+**Estado el 15 de diciembre de 2026:** Dody ya envió la verificación de la ficha nueva. Google puede tardar hasta 5 días. Lo que sigue solo hace falta si la rechaza.
+
 La ficha está completa. Falta un vídeo que Google solo acepta **grabado por ti, en directo y de una vez**. No sirve uno ya hecho ni creado por ordenador. No se publica: solo lo ve Google.
 
 La ficha está como negocio **sin local**: la calle no se enseña a nadie, solo la zona (Comunidad de Madrid). Por eso no hace falta letrero.
@@ -28,5 +30,6 @@ Google responde en unos 5 días laborables. Si lo rechaza, dice qué faltaba y s
 ## Después de la verificación
 
 - Publicar los dos textos de [PERFILES.md](PERFILES.md): Google los bloquea hasta entonces.
-- Poner el horario real.
+- Añadir las categorías secundarias de [PERFILES.md](PERFILES.md) y dejar la zona en «Comunidad de Madrid» si el trabajo es sobre todo allí.
+- Confirmar el horario.
 - Pedir la primera reseña a un cliente de verdad.

@@ -4,8 +4,9 @@ Todo lo demás está hecho. Está ordenado por lo que más clientes puede traer.
 
 | # | Qué | Tiempo | Por qué importa |
 | --- | --- | --- | --- |
-| 1 | **Grabar el vídeo de verificación de Google**. La ficha ya está completa; pasos en [VERIFICAR-GOOGLE.md](VERIFICAR-GOOGLE.md) | 5 min | Hasta entonces la ficha no se ve. Es lo que hace que salgas en el mapa |
-| 2 | **Pedir una reseña real** a Corredera Gourmet y a quien ya hayas hecho algún trabajo. Sin regalos a cambio: Google lo prohíbe | 5 min | Es lo primero que mira quien no te conoce |
+| 1 | **Esperar la respuesta de Google** (hasta el 20 de diciembre). Mientras tanto, no cambies el nombre, la dirección, la zona ni la categoría de la ficha: puede volver a pedir la verificación. Si la rechaza, pasos en [VERIFICAR-GOOGLE.md](VERIFICAR-GOOGLE.md) | 1 min | Hasta entonces la ficha no se ve |
+| 2 | **Enviar https://ibraguimovstudio.com/opiniones** a Corredera Gourmet y a quien ya hayas hecho algún trabajo. La ley pide que hayan recibido o usado el trabajo en los últimos 30 días. Sin regalos a cambio | 5 min | Es lo primero que mira quien no te conoce |
+| 2b | **Aprobar las opiniones** que lleguen: te avisa un correo y se hace en el panel. Publica también las malas: la web lo promete | 1 min cada una | Sin tu visto bueno no se publica ninguna |
 | 3 | **Decirme tus perfiles** (LinkedIn, GitHub, Malt, Behance) o crearlos con el mismo nombre, foto y descripción que hay en la página de prensa | 1 h | Google y ChatGPT confían más cuando varios sitios dicen lo mismo de ti |
 | 4 | **Enseñar los textos legales a tu gestor**: aviso legal, privacidad, cookies y condiciones | 30 min | Están escritos con tus datos, pero no los ha revisado un profesional |
 | 5 | **Decidir si publicas tus precios** («desde X €» por servicio). Hoy la página enseña precios de mercado con su fuente | 15 min | Quien compara presupuestos busca «cuánto cuesta» y llega a quien responde |
@@ -15,4 +16,3 @@ Todo lo demás está hecho. Está ordenado por lo que más clientes puede traer.
 ## Opcional
 
 - Bing Places (https://www.bingplaces.com) y Apple Business Connect: copian los datos de la ficha de Google.
-- Testimonios: mándame la frase, el nombre y el permiso por escrito y los pongo.

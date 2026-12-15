@@ -72,7 +72,7 @@ export const SERVICES: Service[] = [
   { id: 'web', name: 'Páginas web', text: 'Rápidas, claras y pensadas para que quien entra te escriba, te llame o te compre.', list: ['Diseño propio para tu marca', 'WhatsApp, reservas y formularios', 'Cuidada en el móvil, que es donde te ven'] },
   { id: 'software', name: 'Aplicaciones a medida', text: 'Tu propia app, tu panel de gestión o tu plataforma de suscripción, como las que acabas de ver.', list: ['Usuarios, planes y pagos', 'Panel para ti y para tu equipo', 'Funciona en ordenador y en móvil'] },
   { id: 'ia', name: 'Inteligencia artificial', text: 'Asistentes que atienden a tus clientes y automatismos que te quitan trabajo repetido.', list: ['Chat que responde con la información de tu negocio', 'Avisos, correos y tareas automáticas', 'Tú apruebas lo importante'] },
-  { id: 'seo', name: 'Que te encuentren', text: 'Posicionamiento en Google, ficha del negocio y presencia en los buscadores con IA.', list: ['Auditoría completa de tu web', 'Ficha de Google para negocios locales', 'Textos que responden a lo que la gente busca'], note: 'Nadie puede garantizarte el primer puesto. Sí puedo enseñarte qué falla y corregirlo.' },
+  { id: 'seo', name: 'Posicionamiento SEO, GEO y AEO', text: 'Optimizo tu web para que te encuentren en Google, en el mapa y en las respuestas de ChatGPT y otros asistentes.', list: ['Auditoría completa de tu web', 'Ficha de Google para negocios locales', 'Textos que responden a lo que la gente busca'], note: 'Nadie puede garantizarte el primer puesto. Sí puedo enseñarte qué falla y corregirlo.' },
   { id: 'video', name: 'Vídeo y redes', text: 'Vídeos cortos, anuncios y gráficos para que tu marca se vea y se recuerde.', list: ['Reels, TikTok y Shorts', 'Anuncios en vídeo', 'Miniaturas, carteles y animaciones'] },
   { id: 'streaming', name: 'Directos 24 horas', text: 'Tu canal emitiendo solo, con su programación, sus listas y sus miniaturas.', list: ['Puesta en marcha del canal', 'Varias plataformas a la vez', 'Aviso si algo se corta'] },
   { id: 'hosteleria', name: 'Hostelería y comercio', text: 'Carta digital, pedidos y reservas para bares, restaurantes y tiendas.', list: ['Carta con QR, fácil de actualizar', 'Pedidos y reservas por WhatsApp', 'Tienda online con tus productos'] },
@@ -85,4 +85,4 @@ export const STEPS = [
   { name: 'Lo publicamos', text: 'Queda funcionando en tu dominio y miramos juntos qué resultados da.' },
 ];
 
-export const REASONS = ['Quiero una web nueva', 'Quiero mejorar mi web', 'Quiero una aplicación', 'Quiero más clientes', 'Otra cosa'];
+export const REASONS = ['Quiero una web nueva', 'Quiero mejorar mi web', 'Quiero una aplicación', 'Quiero posicionar mi web', 'Otra cosa'];

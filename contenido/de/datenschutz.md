@@ -24,7 +24,11 @@ Dody Ibraguimov (Ibraguimov Studio) · spanische Steuernummer {{nif}} · {{domic
 
 ## Das Formular
 
-Das Formular sendet nichts an einen Server dieser Website. Ihr WhatsApp oder Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, und Sie entscheiden, ob Sie sie senden.
+Das Kontaktformular sendet nichts an einen Server dieser Website. Ihr WhatsApp oder Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht, und Sie entscheiden, ob Sie sie senden.
+
+## Kundenbewertungen
+
+Wenn Sie eine Bewertung abgeben, speichert die Website Ihren Namen, Ihr Unternehmen, falls angegeben, Ihre E-Mail-Adresse, die Note, den Text, die Sprache und das Datum. Alles außer der E-Mail-Adresse wird veröffentlicht. Sie dient nur dazu, zu prüfen, ob Sie Kunde waren, und Ihnen zu antworten. Dody Ibraguimov prüft jede Bewertung persönlich und erhält eine E-Mail mit Ihrem Namen, Ihrem Unternehmen und der Note.
 
 ## Besuche zählen, ohne Sie zu erkennen
 
@@ -42,11 +46,12 @@ Sendet Ihr Browser „Do Not Track“ oder „Global Privacy Control“, wird Ih
 
 - **Anfragen und Angebote:** vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO) und Einwilligung (lit. a). Dauer: höchstens 12 Monate nach dem letzten Kontakt.
 - **Kunden:** Vertrag (lit. b) und gesetzliche Pflichten (lit. c). Dauer: während der Zusammenarbeit und danach gesetzliche Fristen, in der Regel bis zu 6 Jahre.
+- **Bewertungen:** Einwilligung (lit. a). Dauer: bis Sie die Entfernung verlangen. Wird die Bewertung nicht veröffentlicht, werden Ihre Daten 30 Tage nach der Entscheidung gelöscht.
 - **Sicherheit und anonyme Zählung:** berechtigtes Interesse (lit. f).
 
 ## Dienstleister
 
-Cloudflare, Inc. hostet und schützt die Website; Google Ireland Ltd. ist beteiligt, wenn Sie per E-Mail schreiben; WhatsApp Ireland Ltd., wenn Sie per WhatsApp schreiben. Einige können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, mit Garantien wie dem EU-US-Datenschutzrahmen oder den Standardvertragsklauseln.
+Cloudflare, Inc. hostet und schützt die Website; Google Ireland Ltd. ist beteiligt, wenn Sie per E-Mail schreiben oder eine Bewertung abgeben; WhatsApp Ireland Ltd., wenn Sie per WhatsApp schreiben. Einige können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, mit Garantien wie dem EU-US-Datenschutzrahmen oder den Standardvertragsklauseln.
 
 ## Ihre Rechte
 

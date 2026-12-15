@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { PROJECTS, STEPS } from './content.ts';
 import { esc } from './html.ts';
 import { homePath, lang, LANG, LANGS, t, using, type Lang } from './idiomas.ts';
-import { best, BLOCKS, casePages, casePath, CLIPS, ENTITY, guidePages, hreflang, inLang, modified, must, pages, plain, project, REVIEWS, servicePages, SITE, trail, versions, type Clip, type Faq, type Page } from './paginas.ts';
+import { best, BLOCKS, casePages, casePath, CLIPS, ENTITY, guidePages, hreflang, inLang, modified, must, pages, plain, project, servicePages, SITE, trail, versions, type Clip, type Faq, type Page } from './paginas.ts';
 import { CONTACT } from './scripts/contact.ts';
 
 const ID = { dody: { '@id': `${SITE}/#dody` }, studio: { '@id': `${SITE}/#studio` }, web: { '@id': `${SITE}/#web` } };
@@ -12,7 +12,7 @@ const areas = () => [{ '@type': 'City', name: 'Madrid' }, { '@type': 'Country', 
 
 const person = () => ({
   '@type': 'Person', ...ID.dody, name: CONTACT.name, jobTitle: t('Desarrollador web y de aplicaciones'), url: `${SITE}${best('/sobre-mi').path}`, image: `${SITE}/media/dody/retrato.webp`, worksFor: ID.studio,
-  knowsAbout: ['Diseño web', 'Desarrollo de aplicaciones a medida', 'Inteligencia artificial', 'Automatización', 'Posicionamiento SEO', 'Vídeo para redes sociales', 'Emisión en directo 24 horas'].map(t), ...same('persona'),
+  knowsAbout: ['Diseño web', 'Desarrollo de aplicaciones a medida', 'Inteligencia artificial', 'Automatización', 'Posicionamiento SEO', 'GEO (optimización para motores generativos)', 'AEO (optimización para motores de respuesta)', 'Vídeo para redes sociales', 'Emisión en directo 24 horas'].map(t), ...same('persona'),
 });
 const studio = () => ({
   '@type': 'ProfessionalService', ...ID.studio, name: CONTACT.org, alternateName: 'Ibraguimov Studio Madrid', url: `${SITE}/`, logo: `${SITE}/icono-512.png`, image: `${SITE}/og.jpg`, description: t(ENTITY), founder: ID.dody, telephone: CONTACT.tel, email: CONTACT.email,
@@ -25,10 +25,9 @@ const website = () => ({ '@type': 'WebSite', ...ID.web, url: `${SITE}/`, name: C
 const faqLd = (url: string, faqs: Faq[]) => ({ '@type': 'FAQPage', '@id': `${url}#preguntas`, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })) });
 const clipLd = (c: Clip) => ({ '@type': 'VideoObject', '@id': `${SITE}${c.page}#video`, name: t(c.name), description: t(c.text), thumbnailUrl: [`${SITE}${c.poster}`], uploadDate: `${c.date}T09:00:00+01:00`, duration: `PT${c.seconds}S`, contentUrl: `${SITE}${c.file}`, width: c.w, height: c.h, inLanguage: 'zxx', publisher: ID.studio, creator: ID.dody });
 const work = (id: string) => {
-  const p = project(id), said = REVIEWS.filter((r) => r.proyecto === id);
+  const p = project(id);
   const base = {
     '@id': `${SITE}${casePath(id)}#proyecto`, name: p.name, url: p.url, description: t(p.text), image: `${SITE}/media/${p.fns[0]!.img}.webp`, creator: ID.dody, publisher: id === 'corredera' ? undefined : ID.studio, inLanguage: id === 'corredera' ? ['es', 'en'] : 'es',
-    ...(said.length ? { review: said.map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.nombre }, datePublished: r.fecha, reviewBody: r.texto, inLanguage: 'es' })) } : {}),
   };
   return id === 'corredera' ? { '@type': ['CreativeWork', 'WebSite'], ...base } : { '@type': 'SoftwareApplication', applicationCategory: { growth: 'BusinessApplication', gym: 'HealthApplication', directos: 'MultimediaApplication' }[id], operatingSystem: 'Web', featureList: p.fns.map((f) => t(f.name)), ...base };
 };
@@ -108,7 +107,7 @@ export const homeMarkdown = (l: Lang) => using(l, () => `# Ibraguimov Studio\n\n
 const line = (p: Page) => `- [${p.name}](${SITE}${p.path}.md): ${p.desc}`;
 const STUDY = '/blog/precios-diseno-web-espana-2026';
 export function llms(): string {
-  const rest = ['/sobre-mi', '/proceso', '/precios', '/faq', '/contacto', '/video', '/prensa', '/glosario', '/herramientas/enlace-whatsapp'].map(must);
+  const rest = ['/sobre-mi', '/proceso', '/precios', '/faq', '/opiniones', '/contacto', '/video', '/prensa', '/glosario', '/herramientas/enlace-whatsapp'].map(must);
   const en = pages().filter((p) => p.lang === 'en' && p.kind !== 'legal' && !p.hidden), more = LANGS.filter((l) => l !== 'es' && l !== 'en');
   return `# Ibraguimov Studio\n\n> ${ENTITY}\n\nContacto: WhatsApp ${CONTACT.phone}, ${CONTACT.email}. Web: ${SITE}\n\nIbraguimov Studio es una marca de Dody Ibraguimov (Madrid, España). Son suyas las aplicaciones ${PROJECTS.filter((p) => p.id !== 'corredera').map((p) => `${p.name} (${p.host})`).join(', ')}.\n\n## Servicios\n\n${servicePages().map(line).join('\n')}\n\n## Proyectos\n\n${casePages().map(line).join('\n')}\n\n## El estudio\n\n${rest.map(line).join('\n')}\n\n## Guías y datos propios\n\n${guidePages().sort((a, b) => Number(b.path === STUDY) - Number(a.path === STUDY)).map(line).join('\n')}\n\n## English\n\n- [Home](${SITE}/en.md): ${using('en', () => t(ENTITY))}\n${en.map(line).join('\n')}\n\n## Optional\n\n${more.map((l) => `- [${LANG[l].name}](${SITE}/${l}.md): ${using(l, () => t(ENTITY))}`).join('\n')}\n`;
 }

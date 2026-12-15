@@ -1,17 +1,29 @@
 ---
 tipo: servicio
 es: /servicios/posicionamiento-seo
-nombre: SEO and AI search
-titulo: SEO and AI search: Google, Maps and ChatGPT
-descripcion: Get found on Google, on the map and in ChatGPT answers. Audit, local profile and content that answers. No promise of first place.
-h1: SEO for Google, Maps and AI assistants
-entrada: Be found on Google, on the map and in answers from ChatGPT and other assistants, with an ordered plan and no promises nobody can keep.
+nombre: SEO, GEO and AEO
+titulo: SEO, GEO and AEO: rank on Google and ChatGPT
+descripcion: I help your website rank on Google, on the map and in ChatGPT answers: SEO, GEO and AEO audit, an ordered plan and no promise of first place.
+h1: SEO, GEO and AEO: get found on Google and in AI answers
+entrada: I optimize your website so people find you on Google, on the map and in answers from ChatGPT and other assistants, with an ordered plan and no promises nobody can keep.
 fecha: 2026-12-15
-mensaje: Hi Dody, I want my business to be found on Google. My website is:
+mensaje: Hi Dody, I want my website to rank on Google and in AI answers. My website is:
 objeto: seo
 proyecto: growth
-relacionados: /en/work/dni-growth, /en/services/web-design, /en/pricing
+relacionados: /en/guides/seo-geo-aeo, /en/work/dni-growth, /en/pricing
 ---
+## What is the difference between SEO, GEO and AEO?
+
+They are three ways to be found, and a well-built website serves all three.
+
+| | What it achieves | What I do |
+| --- | --- | --- |
+| **SEO** | Your website shows in Google results and on Maps | I fix errors, create one page per service and complete your Google profile |
+| **AEO** | A search engine uses your text to answer a question | I put the clear answer first and cover what your customers ask |
+| **GEO** | ChatGPT, Gemini or Copilot understand your business and can cite it | I open your site to their search robots, align your details everywhere and publish original information |
+
+They share the same base. Google says in its [guide to AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) that, for its search engine, AEO and GEO are still SEO. That is why I do not sell them separately. I explain it with examples in [SEO, GEO and AEO: what they are and how they differ](/en/guides/seo-geo-aeo).
+
 ## Can you guarantee first place on Google?
 
 No, and be wary of anyone who does. Google decides the order, and it changes with the person, the place and the moment. What I can do is review your website, show you what is failing, fix it in order of importance and measure with you whether more visits and more enquiries come in.
@@ -27,7 +39,7 @@ No, and be wary of anyone who does. Google decides the order, and it changes wit
 
 ## How do I rank in ChatGPT and other AI assistants?
 
-Assistants answer with what they find published about you. This is often called generative engine optimization, or GEO. These things help:
+Assistants answer with what they find published about you. These things help:
 
 - Pages that answer one question clearly in the first lines.
 - The same name and contact details everywhere.

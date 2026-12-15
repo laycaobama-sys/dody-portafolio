@@ -1,4 +1,4 @@
-import { $$, reveals } from './scripts/motion';
+import { $, $$, near, reveals } from './scripts/motion';
 import { nav } from './scripts/nav';
 import { hero } from './scripts/hero';
 import { statement } from './scripts/statement';
@@ -21,3 +21,6 @@ for (const start of [nav, reveals, hero, statement, projects, services, details,
     if (start === reveals) $$('[data-r]').forEach((e) => e.classList.add('in'));
   }
 }
+// Las opiniones se piden cuando la sección está cerca, para no pesar en la primera carga
+const said = $('[data-opis]');
+if (said) near(said, () => void import('./scripts/opinion').then((m) => m.opinion()));

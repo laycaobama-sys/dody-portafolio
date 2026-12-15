@@ -63,7 +63,7 @@ export function checkMissing() {
 }
 
 // Nombres propios y datos que se escriben igual en todos los idiomas
-const SAME = new RegExp(`^(${['Dody', 'Ibraguimov', 'Studio', 'Dody Ibraguimov', 'Ibraguimov Studio', 'DNI Growth', 'DNI Gym', 'DNI Directos', 'Corredera Gourmet', 'WhatsApp', 'Reels, TikTok y Shorts'].slice(0, -1).join('|')})$`);
+const SAME = new RegExp(`^(${['Dody', 'Ibraguimov', 'Studio', 'Dody Ibraguimov', 'Ibraguimov Studio', 'DNI Growth', 'DNI Gym', 'DNI Directos', 'Corredera Gourmet', 'WhatsApp', 'SEO', 'GEO', 'AEO', 'Reels, TikTok y Shorts'].slice(0, -1).join('|')})$`);
 const keep = (s: string) => s.startsWith('{{') || !/\p{L}{2}/u.test(s) || SAME.test(s) || s.replace(/&nbsp;/g, ' ') === CONTACT.phone || s === CONTACT.email || /^[a-z-]+\.com$/.test(s);
 const phrase = (s: string) => { const k = s.replace(/\s+/g, ' ').trim(); return keep(k) ? s : `${/^\s/.test(s) ? ' ' : ''}${t(k)}${/\s$/.test(s) ? ' ' : ''}`; };
 const ATTR = /\b(alt|aria-label|placeholder|data-cur|value|content|title)="([^"]*)"/g;

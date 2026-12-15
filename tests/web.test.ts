@@ -7,6 +7,8 @@ import { LANGS, using } from '../src/idiomas';
 import { feed, homeLd, llms, llmsFull, pageLd, sitemap, toMarkdown } from '../src/esquema';
 import worker from '../worker/index';
 import { browser, counts, device, robot, system } from '../worker/visita';
+import { render as list, type Row } from '../worker/resenas';
+import { blocksAll, entries, hiddenPage } from '../worker/revision';
 
 describe('origen de la visita', () => {
   const at = (u: string) => source(u, 'ibraguimovstudio.com');
@@ -94,7 +96,7 @@ function env(ok = true) {
   const saved: unknown[][] = [], stmt = (q: string) => ({ q, v: [] as unknown[], bind(...v: unknown[]) { this.v = v; return this; }, async run() { saved.push([this.q, ...this.v]); return {}; } });
   const batch = vi.fn(async (list: ReturnType<typeof stmt>[]) => { for (const s of list) saved.push([s.q, ...s.v]); return list.map(() => ({ results: [] as Record<string, unknown>[] })); });
   const page = async (r: Request) => { const p = new URL(r.url).pathname; return p.endsWith('.mp4') ? new Response('0123456789', { headers: { 'Content-Type': 'video/mp4' } }) : new Response(p === '/precios' ? '<html>' : null, { status: p === '/precios' ? 200 : 404, headers: { 'Content-Type': 'text/html' } }); };
-  return { saved, batch, PANEL_CLAVE: KEY, ASSETS: { fetch: vi.fn(page) }, DB: { prepare: stmt, batch }, LIMITE: { limit: async () => ({ success: ok }) } };
+  return { saved, batch, PANEL_CLAVE: KEY, ASSETS: { fetch: vi.fn(page) }, DB: { prepare: stmt, batch }, LIMITE: { limit: async () => ({ success: ok }) }, LIMITE_OPINION: { limit: async () => ({ success: ok }) }, AVISO_A: 'yo@ejemplo.es', CORREO: { send: vi.fn(async () => ({})) } };
 }
 
 describe('contador de visitas', () => {
@@ -178,5 +180,90 @@ describe('panel privado', () => {
     const e = env();
     await worker.fetch(new Request(`${HOME}/e`, { method: 'POST', headers: { Origin: HOME, 'User-Agent': 'Mozilla/5.0', Cookie: cookie }, body: JSON.stringify({ tipo: 'ver', pagina: '/precios', origen: 'directo' }) }), e, ctx);
     expect(e.saved).toEqual([]);
+  });
+});
+
+describe('opiniones de clientes', () => {
+  const good = { nota: 5, nombre: ' Ana  Pérez ', negocio: 'Panadería Sol', correo: 'Ana@Ejemplo.ES', texto: 'La web quedó lista a tiempo y se ve muy bien.', idioma: 'es', acepto: true, web: '' };
+  const send = (body: unknown, e = env(), h: Record<string, string> = {}) => worker.fetch(new Request(`${HOME}/opiniones/enviar`, { method: 'POST', headers: { Origin: HOME, 'CF-Connecting-IP': '203.0.113.9', ...h }, body: typeof body === 'string' ? body : JSON.stringify(body) }), e, ctx);
+  const stored = (e: ReturnType<typeof env>) => e.saved.filter((s) => String(s[0]).startsWith('INSERT'));
+  it('se guarda limpia y pendiente, sin la IP, y avisa sin enseñar el correo ni el texto', async () => {
+    const e = env(), batch = e.DB.prepare;
+    e.DB.prepare = (q) => { const s = batch(q), run = s.run; s.run = async function () { await run.call(this); return { meta: { changes: 1 } }; }; return s; };
+    expect((await send(good, e)).status).toBe(200);
+    const row = stored(e)[0]!;
+    expect(row.slice(3)).toEqual(['es', 5, 'Ana Pérez', 'Panadería Sol', 'ana@ejemplo.es', good.texto]);
+    expect(String(row[0])).not.toMatch(/estado/);
+    expect(JSON.stringify(e.saved)).not.toContain('203.0.113.9');
+    const mail = JSON.stringify(e.CORREO.send.mock.calls);
+    expect(mail).toContain('Ana Pérez');
+    expect(mail).not.toMatch(/ana@ejemplo|a tiempo/);
+  });
+  it.each<[string, unknown, number, boolean?, Record<string, string>?]>([
+    ['sin permiso', { ...good, acepto: false }, 400], ['nota inventada', { ...good, nota: 6 }, 400], ['nota a medias', { ...good, nota: 4.5 }, 400], ['texto corto', { ...good, texto: 'Bien' }, 400], ['correo roto', { ...good, correo: 'ana' }, 400],
+    ['nombre vacío', { ...good, nombre: '  ' }, 400], ['idioma raro', { ...good, idioma: 'xx' }, 400], ['no es JSON', '{{', 400], ['enorme', 'x'.repeat(9000), 413], ['desde otra web', good, 403, true, { Origin: 'https://ejemplo.es' }], ['demasiadas seguidas', good, 429, false], ['un robot que rellena la trampa', { ...good, web: 'https://spam.com' }, 200],
+  ])('no se guarda: %s', async (_, body, status, ok, h) => {
+    const e = env(ok ?? true);
+    expect((await send(body, e, h)).status).toBe(status);
+    expect(stored(e)).toEqual([]);
+    expect(e.CORREO.send).not.toHaveBeenCalled();
+  });
+  const row = (r: Partial<Row>): Row => ({ id: '1', creada: '2026-12-20T10:00:00.000Z', estado: 'publicada', idioma: 'es', nota: 5, nombre: 'Ana', negocio: '', texto: 'Muy bien todo.', decidida: null, respuesta: null, ...r });
+  it('enseña la media real, las cuentas completas y nada que se pueda ejecutar', () => {
+    const html = list([row({ texto: '<img src=x onerror=alert(1)> "hola"', nombre: '<b>Ana</b>', negocio: 'Pan & Sol', respuesta: 'Gracias <script>' }), row({ nota: 2, idioma: 'en', texto: 'Too slow.\n\nGood design.' })], [{ estado: 'publicada', n: 2 }, { estado: 'pendiente', n: 1 }, { estado: 'rechazada', n: 1 }], 'es');
+    expect(html).not.toMatch(/<(img|script)|<b>Ana<\/b><\/b>/);
+    expect(html).toContain('3,5 de 5');
+    expect(html).toContain('Recibidas: 4. Publicadas: 2. En comprobación: 1. No publicadas: 1.');
+    expect(html).toContain('<blockquote lang="en"><p>Too slow.</p><p>Good design.</p></blockquote>');
+    expect(html).toContain('Respuesta de Dody');
+    expect(html).not.toContain('@');
+  });
+  it('sin opiniones no inventa nada', () => { for (const l of LANGS) expect(list([], [{ estado: 'pendiente', n: 3 }], l)).toBe(''); });
+  it('la lista pública nunca pide el correo a la base de datos', async () => {
+    const e = env();
+    expect(await (await worker.fetch(new Request(`${HOME}/opiniones/lista?l=en`), e, ctx)).text()).toBe('');
+    expect(e.saved.map((s) => s[0]).join()).not.toMatch(/correo|\*\s+FROM resenas(?! WHERE COALESCE)/);
+  });
+  it('solo Dody decide, y no existe forma de cambiar el texto de un cliente', async () => {
+    const id = '0b7c2f6e-6a4e-4c53-9c58-5a1f0b1f7d11', act = (body: unknown, cookie = '', origin = HOME, e = env()) => worker.fetch(new Request(`${HOME}/panel/opiniones`, { method: 'POST', headers: { Origin: origin, ...(cookie ? { Cookie: cookie } : {}) }, body: JSON.stringify(body) }), e, ctx);
+    const say = { accion: 'publicar', id, prueba: 'factura' };
+    expect((await act(say)).status).toBe(401);
+    const door = await worker.fetch(new Request(`${HOME}/panel/entrar`, { method: 'POST', headers: { Origin: HOME }, body: KEY }), env(), ctx), cookie = door.headers.get('Set-Cookie')!.split(';')[0]!;
+    expect((await act(say, cookie, 'https://ejemplo.es')).status).toBe(403);
+    for (const bad of [{ accion: 'publicar', id }, { accion: 'editar', id, texto: 'otro' }, { accion: 'rechazar', id, motivo: 'no me gusta' }, { accion: 'publicar', id: '1', prueba: 'factura' }]) expect((await act(bad, cookie)).status).toBe(400);
+    const e = env();
+    await act(say, cookie, HOME, e);
+    await act({ accion: 'responder', id, respuesta: 'Gracias' }, cookie, HOME, e);
+    for (const s of e.saved) expect(String(s[0])).not.toMatch(/SET[^]*\b(texto|nota) = (?!'')/);
+    await act({ accion: 'rechazar', id, motivo: 'pedido' }, cookie, HOME, e);
+    expect(String(e.saved.at(-1)![0])).toMatch(/correo = ''[^]*texto = ''/);
+  });
+});
+
+describe('revisión diaria', () => {
+  it('distingue una web abierta de una cerrada a los buscadores', () => {
+    expect(blocksAll('User-agent: *\nAllow: /\nDisallow: /panel')).toBe(false);
+    expect(blocksAll('User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /')).toBe(false);
+    expect(blocksAll('User-agent: Bingbot\nUser-agent: *\nDisallow: /')).toBe(true);
+    expect([hiddenPage('<meta name="robots" content="noindex">', null), hiddenPage('<html>', 'noindex'), hiddenPage('<p>noindex</p>', null)]).toEqual([true, true, false]);
+  });
+  it('avisa una sola vez cuando algo falla, y otra cuando se arregla', async () => {
+    const xml = '<urlset><url><loc>https://ibraguimovstudio.com/</loc><lastmod>2026-12-15T10:00:00+01:00</lastmod></url><url><loc>https://ibraguimovstudio.com/rota</loc></url></urlset>';
+    expect(entries(xml)).toHaveLength(2);
+    const run = async (broken: boolean, before: Record<string, unknown> | null) => {
+      const e = env();
+      e.ASSETS.fetch = vi.fn(async (r: Request) => { const p = new URL(r.url).pathname; return p === '/sitemap.xml' ? new Response(xml) : p === '/robots.txt' ? new Response('User-agent: *\nAllow: /\nSitemap: x') : new Response(r.method === 'HEAD' ? null : '<html>', { status: p === '/rota' && broken ? 404 : 200 }); });
+      e.batch.mockImplementation(async (list) => list.map(() => ({ results: before ? [before] : [] })));
+      const net = vi.spyOn(globalThis, 'fetch').mockImplementation(async (u) => new Response(String(u).endsWith('robots.txt') ? 'User-agent: *\nAllow: /' : '<html>'));
+      await worker.scheduled({}, e);
+      const told = net.mock.calls.filter(([u]) => String(u).includes('indexnow')).length;
+      net.mockRestore();
+      return { subjects: (e.CORREO.send.mock.calls as unknown as [{ subject: string }][]).map(([m]) => m.subject), told };
+    };
+    const ok = { dia: '2026-12-14', ok: 1, avisado: '' }, bad = { ...ok, ok: 0, avisado: '2026-12-16T00:00:00Z' };
+    expect((await run(true, ok)).subjects).toEqual(['Algo no va bien en una de tus webs']);
+    expect(await run(true, bad)).toEqual({ subjects: [], told: 0 });
+    expect((await run(false, bad)).subjects).toEqual(['Arreglado: tus webs vuelven a estar bien']);
+    expect(await run(false, ok)).toEqual({ subjects: [], told: 1 });
   });
 });

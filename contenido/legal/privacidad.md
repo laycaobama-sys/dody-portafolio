@@ -12,7 +12,7 @@ fecha: 2026-12-15
 | Pregunta | Respuesta |
 | --- | --- |
 | ¿Quién es el responsable? | Dody Ibraguimov (Ibraguimov Studio) |
-| ¿Para qué se usan tus datos? | Para responderte, prepararte un presupuesto y, si lo aceptas, hacer el trabajo |
+| ¿Para qué se usan tus datos? | Para responderte, prepararte un presupuesto y, si lo aceptas, hacer el trabajo. Si dejas una opinión, para comprobarla y publicarla |
 | ¿Con qué base legal? | Tu petición de presupuesto, tu consentimiento y, si contratas, el contrato y la ley |
 | ¿Se ceden a alguien? | No, salvo obligación legal. Intervienen Cloudflare, Google y WhatsApp como proveedores |
 | ¿Qué derechos tienes? | Acceso, rectificación, supresión, oposición, limitación y portabilidad |
@@ -23,11 +23,22 @@ Dody Ibraguimov (Ibraguimov Studio) · NIF {{nif}} · {{domicilio}} · [{{email}
 
 ## Qué datos se tratan
 
-Solo los que tú envías al contactar: tu nombre, tu teléfono o tu correo, la web de tu negocio si la indicas y lo que cuentes en el mensaje. Este sitio no tiene registro de usuarios y no recoge datos sensibles.
+Solo los que tú envías. Al contactar: tu nombre, tu teléfono o tu correo, la web de tu negocio si la indicas y lo que cuentes en el mensaje. Este sitio no tiene registro de usuarios y no recoge datos sensibles.
 
-## Cómo funciona el formulario
+## Cómo funciona el formulario de contacto
 
-El formulario no envía nada a ningún servidor de esta web. Al pulsar el botón se abre tu WhatsApp o tu programa de correo con el mensaje ya escrito, y eres tú quien decide enviarlo. La casilla de privacidad sirve para que sepas qué pasará con tu mensaje antes de mandarlo.
+El formulario de contacto no envía nada a ningún servidor de esta web. Al pulsar el botón se abre tu WhatsApp o tu programa de correo con el mensaje ya escrito, y eres tú quien decide enviarlo. La casilla de privacidad sirve para que sepas qué pasará con tu mensaje antes de mandarlo.
+
+## Opiniones de clientes
+
+Si dejas una [opinión](/opiniones), esta web guarda tu nombre, tu negocio si lo pones, tu correo, la nota, el texto, el idioma y la fecha.
+
+- **Se publica:** tu nombre, tu negocio, la nota, el texto y la fecha.
+- **No se publica:** tu correo. Solo lo ve Dody Ibraguimov, para comprobar que has sido cliente y responderte.
+- **Cómo se comprueba:** en persona, buscando tu nombre o tu correo en facturas, proyectos y conversaciones. No se usa ningún programa que decida por su cuenta.
+- **Cómo se quita:** escribe a [{{email}}](mailto:{{email}}) y se borra junto con tus datos.
+
+Al llegar una opinión, Dody Ibraguimov recibe un aviso en su correo con tu nombre, tu negocio y la nota.
 
 ## Recuento de visitas sin identificarte
 
@@ -60,6 +71,7 @@ No se toman decisiones automatizadas, no se elaboran perfiles y no se envía pub
 
 - **Consultas y presupuestos:** aplicación de medidas precontractuales a petición tuya (art. 6.1.b del RGPD) y tu consentimiento al escribir (art. 6.1.a).
 - **Proyecto contratado:** ejecución del contrato (art. 6.1.b).
+- **Opiniones:** tu consentimiento, que puedes retirar cuando quieras (art. 6.1.a).
 - **Facturación:** cumplimiento de obligaciones legales (art. 6.1.c).
 - **Seguridad de la web y recuento anónimo:** interés legítimo en que la web funcione y sea útil (art. 6.1.f).
 
@@ -67,13 +79,15 @@ No se toman decisiones automatizadas, no se elaboran perfiles y no se envía pub
 
 - **Consultas que no acaban en proyecto:** hasta 12 meses desde el último contacto, salvo que pidas antes que se borren.
 - **Clientes:** durante la relación y, después, los plazos que marca la ley (en general, hasta 6 años por obligaciones mercantiles y fiscales).
+- **Opiniones publicadas:** hasta que pidas quitarlas.
+- **Opiniones no publicadas:** tus datos se borran a los 30 días de la decisión y solo queda el recuento, sin nombre ni texto.
 
 ## Quién más interviene
 
 No se ceden datos a terceros salvo obligación legal. Estos proveedores intervienen para que la web y la comunicación funcionen:
 
-- **Cloudflare, Inc.:** aloja y protege la web y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
-- **Google Ireland Ltd. (Gmail):** si escribes por correo.
+- **Cloudflare, Inc.:** aloja y protege la web, guarda las opiniones y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
+- **Google Ireland Ltd. (Gmail):** si escribes por correo o dejas una opinión, porque el aviso llega a ese correo.
 - **WhatsApp Ireland Ltd. (Meta):** si escribes por WhatsApp. Al abrir el chat se aplican también [sus condiciones de privacidad](https://www.whatsapp.com/legal/privacy-policy-eea).
 
 Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.
@@ -86,6 +100,6 @@ Si crees que no se ha atendido bien tu petición, puedes reclamar ante la [Agenc
 
 ## Seguridad y menores
 
-La web usa conexión cifrada, no almacena los formularios y limita el acceso a la información de clientes. Los servicios se dirigen a empresas y profesionales; no se recogen a sabiendas datos de menores de 14 años.
+La web usa conexión cifrada, no almacena los mensajes del formulario de contacto y limita el acceso a la información de clientes. Los servicios se dirigen a empresas y profesionales; no se recogen a sabiendas datos de menores de 14 años.
 
 *Última actualización: 15 de diciembre de 2026.*

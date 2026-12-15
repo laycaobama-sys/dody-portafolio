@@ -15,3 +15,29 @@ CREATE TABLE IF NOT EXISTS dims (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (dia, dim, valor, pagina)
 ) WITHOUT ROWID;
+-- Opiniones de clientes. El correo sirve para comprobar quién escribe y nunca sale en la web.
+CREATE TABLE IF NOT EXISTS resenas (
+  id TEXT PRIMARY KEY,
+  creada TEXT NOT NULL,
+  estado TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'publicada', 'rechazada')),
+  idioma TEXT NOT NULL,
+  nota INTEGER NOT NULL CHECK (nota BETWEEN 1 AND 5),
+  nombre TEXT NOT NULL,
+  negocio TEXT NOT NULL DEFAULT '',
+  correo TEXT NOT NULL,
+  texto TEXT NOT NULL,
+  prueba TEXT,
+  motivo TEXT,
+  decidida TEXT,
+  respuesta TEXT
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS resenas_estado ON resenas (estado, creada);
+CREATE UNIQUE INDEX IF NOT EXISTS resenas_una ON resenas (correo, texto) WHERE correo <> '';
+-- Una fila por día con lo que encontró la revisión automática.
+CREATE TABLE IF NOT EXISTS revisiones (
+  dia TEXT PRIMARY KEY,
+  hora TEXT NOT NULL,
+  ok INTEGER NOT NULL,
+  detalle TEXT NOT NULL,
+  avisado TEXT NOT NULL DEFAULT ''
+) WITHOUT ROWID;

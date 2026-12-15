@@ -124,11 +124,12 @@ p{text-wrap:pretty}
 
 /* Lo que queda fuera de la pantalla se calcula al acercarse: la carga baja a menos de la mitad.
    «todo» lo desactiva antes de un salto dentro de la página, para caer en el sitio exacto. */
-html:not(.todo) :is(.pro,.srv,.how,.me,.preg,.con,.mas,.fin,.foot){content-visibility:auto;contain-intrinsic-size:auto var(--alto,900px)}
+html:not(.todo) :is(.pro,.srv,.pos,.how,.me,.preg,.con,.mas,.fin,.foot){content-visibility:auto;contain-intrinsic-size:auto var(--alto,900px)}
 .preg,.mas,.fin{--alto:560px}
 .how{--alto:1100px}
+.pos{--alto:1020px}
 .foot{--alto:660px}
-@media (max-width:900px){.pro{--alto:1080px}.con{--alto:1980px}.how{--alto:1400px}.me{--alto:1140px}.preg{--alto:840px}.foot{--alto:1330px}}
+@media (max-width:900px){.pro{--alto:1080px}.con{--alto:1980px}.how{--alto:1400px}.pos{--alto:2100px}.me{--alto:1140px}.preg{--alto:840px}.foot{--alto:1330px}}
 
 /* Brillo que recorre el botón principal */
 .btn--cop{position:relative;overflow:hidden}

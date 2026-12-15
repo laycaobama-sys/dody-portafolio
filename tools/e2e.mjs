@@ -11,7 +11,7 @@ const srv = process.env.E2E_URL ? null : await preview({ logLevel: 'error' });
 const URL_ = new URL('/', process.env.E2E_URL ?? 'http://localhost:4180/').href;
 const b = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 // Todas las páginas, tal como las anuncia el sitemap, más la tarjeta digital
-const PATHS = [...(await (await fetch(`${URL_}sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]), HIDDEN = ['/hola', '/opinion'], ALL = [...PATHS, ...HIDDEN];
+const PATHS = [...(await (await fetch(`${URL_}sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]), HIDDEN = ['/hola'], ALL = [...PATHS, ...HIDDEN];
 const LEGAL = /\/legal\/|datenschutz$|confidentialite$|\/it\/privacy$|privacidade$/, langOf = (path) => /^\/(en|fr|de|it|pt)(?=\/|$)/.exec(path)?.[1] ?? 'es';
 // El NIF y la calle, que solo pueden salir en los textos legales
 const PRIV = new RegExp(Object.values(JSON.parse(fs.readFileSync('datos-legales.json', 'utf8'))).map((v) => String(v).split(',')[0].replace(/[^\p{L}\d ]/gu, '.')).join('|'));
@@ -24,6 +24,9 @@ const test = async (name, { path = '', ...opt }, fn) => {
   p.on('pageerror', (e) => logs.push(`error: ${e.message}`));
   p.on('console', (m) => m.type() === 'error' && logs.push(`consola: ${m.text()}`));
   p.on('response', (r) => r.status() >= 400 && logs.push(`${r.status()} ${r.url()}`));
+  // Ninguna prueba deja opiniones en la web de verdad: el envío siempre se contesta aquí
+  await c.route('**/opiniones/enviar', (r) => { p.sent = r.request().postDataJSON(); return r.fulfill({ json: { ok: true } }); });
+  if (srv) await c.route('**/opiniones/lista*', (r) => r.fulfill({ body: '' }));
   await c.addInitScript(() => { window.__open = []; window.open = (u) => { window.__open.push(String(u)); return null; }; });
   try {
     await p.goto(URL_ + path, { waitUntil: 'load' });
@@ -46,7 +49,7 @@ const jump = async (p, sel, off = 0) => {
 for (const [w, h] of [[320, 640], [360, 740], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 589], [1440, 900], [1920, 1080]]) {
   const touch = w < 900;
   await test(`${w}×${h}: nada se sale de la pantalla y los botones tienen buen tamaño`, { viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch }, async (p, _, logs) => {
-    for (const url of ['', 'servicios', 'servicios/diseno-web', 'portfolio', 'portfolio/dni-gym', 'precios', 'sobre-mi', 'contacto', 'blog', 'blog/directo-24-horas-youtube', 'herramientas/enlace-whatsapp', 'legal/privacidad', 'hola', 'opinion', 'video', 'sectores/gimnasios-y-entrenadores', 'blog/precios-diseno-web-espana-2026', 'en', 'fr', 'de', 'it', 'pt', 'en/pricing', 'en/work/dni-gym', 'de/datenschutz', 'fr/prix-site-web-espagne-2026', 'no-existe'].map((x) => URL_ + x)) {
+    for (const url of ['', 'servicios', 'servicios/diseno-web', 'portfolio', 'portfolio/dni-gym', 'precios', 'sobre-mi', 'contacto', 'blog', 'blog/directo-24-horas-youtube', 'herramientas/enlace-whatsapp', 'legal/privacidad', 'hola', 'opiniones', 'blog/seo-geo-aeo', 'video', 'sectores/gimnasios-y-entrenadores', 'blog/precios-diseno-web-espana-2026', 'en', 'fr', 'de', 'it', 'pt', 'en/pricing', 'en/work/dni-gym', 'en/reviews', 'de/datenschutz', 'fr/prix-site-web-espagne-2026', 'no-existe'].map((x) => URL_ + x)) {
       if (url.endsWith('no-existe')) { await p.goto(url); logs.length = 0; }
       await p.goto(url, { waitUntil: 'load' });
       await p.addStyleTag({ content: '[data-r],.fab,.avi{transform:none!important;transition:none!important}' });
@@ -162,7 +165,7 @@ await test('formulario: avisa de lo que falta y prepara el WhatsApp y el correo'
   const [u] = await p.evaluate(() => window.__open), url = new URL(u);
   assert.equal(url.host + url.pathname, 'wa.me/34677467134');
   assert.equal(url.searchParams.get('text'), 'Hola Dody, soy Ana.\nMotivo: Quiero una aplicación\nMi web: https://tunegocio.es\n\nQuiero más reservas & menos llamadas');
-  assert.match(await p.locator('.form__ok').textContent(), /Solo falta que pulses enviar/);
+  assert.match(await p.locator('#contacto .form__ok').textContent(), /Solo falta que pulses enviar/);
 });
 
 await test('copiar el teléfono y el correo, y guardar el contacto', {}, async (p) => {
@@ -226,14 +229,36 @@ await test('idiomas: el selector lleva a la misma página y el aviso propone el 
   await p.waitForURL('**/precios');
 });
 
-await test('opinión de clientes: pide permiso y prepara el mensaje', { path: 'opinion' }, async (p) => {
-  await p.fill('#o-name', 'Ana');
-  await p.fill('#o-text', 'La web quedó lista a tiempo y se ve muy bien.');
-  await p.locator('[data-opinion] button[value=wa]').click();
-  assert.deepEqual(await p.evaluate(() => window.__open), [], 'sin permiso no se envía');
-  await p.locator('[data-opinion] [name=ok]').check();
-  await p.locator('[data-opinion] button[value=wa]').click();
-  assert.match(decodeURIComponent((await p.evaluate(() => window.__open))[0]), /Ana[\s\S]*Te doy permiso/);
+const review = async (p, box) => {
+  await p.locator(`${box} [type=submit]`).click();
+  assert.equal(p.sent, undefined, 'vacía no se envía');
+  assert.deepEqual(await p.locator(`${box} .form__err, ${box} [id^=oe-]`).evaluateAll((l) => l.filter((e) => !e.textContent).map((e) => e.id)), ['oe-negocio'], 'cada campo obligatorio explica qué falta');
+  await p.locator(`${box} [name=nota][value="4"]`).focus();
+  await p.keyboard.press('Space');
+  for (const [k, v] of [['nombre', 'Ana'], ['correo', 'ana@ejemplo.es'], ['texto', 'La web quedó lista a tiempo y se ve muy bien.']]) await p.fill(`${box} [name=${k}]`, v);
+  await p.locator(`${box} [type=submit]`).click();
+  assert.equal(p.sent, undefined, 'sin permiso no se envía');
+  await p.locator(`${box} [name=acepto]`).check();
+  await p.locator(`${box} [type=submit]`).click();
+  await p.waitForFunction((q) => /Gracias|Thank you/.test(document.querySelector(`${q} .form__ok`).textContent), box);
+  assert.deepEqual([p.sent.nota, p.sent.nombre, p.sent.correo, p.sent.acepto, p.sent.web], [4, 'Ana', 'ana@ejemplo.es', true, '']);
+};
+await test('opiniones en la portada: se escribe una sin salir de la página', {}, async (p) => {
+  await p.mouse.wheel(0, 300);
+  await jump(p, '#opiniones');
+  await p.locator('[data-opi-abre]').click();
+  await review(p, '[data-opi-d]');
+  await p.keyboard.press('Escape');
+  assert.ok(!await p.locator('[data-opi-d]').isVisible());
+});
+await test('opiniones: el enlace que se envía a un cliente abre el formulario listo', { path: 'opiniones#escribir', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, (p) => review(p, '#escribir'));
+await test('review page in English', { path: 'en/reviews' }, async (p) => { await review(p, '#escribir'); assert.equal(p.sent.idioma, 'en'); });
+
+await test('posicionamiento: SEO, AEO y GEO explicados y con su página', {}, async (p) => {
+  await jump(p, '#posicionamiento');
+  assert.match(await p.locator('#posicionamiento h2').textContent(), /posicionar tu web en Google y en la IA/);
+  assert.deepEqual(await p.locator('.pos__l h3').evaluateAll((l) => l.map((e) => e.firstChild.textContent.trim())), ['SEO', 'AEO', 'GEO']);
+  assert.ok(await p.locator('#posicionamiento a[href="/servicios/posicionamiento-seo"]').isVisible());
 });
 
 await test('vídeo de presentación: se carga y se reproduce', { path: 'video' }, async (p) => {
@@ -381,10 +406,16 @@ await test('tarjeta digital: WhatsApp a la vista y contacto descargable', { path
 // Solo con el servidor de Cloudflare (E2E_URL): redirecciones, página perdida y contador
 if (process.env.E2E_URL) await test('redirecciones permanentes, página perdida y contador protegido', {}, async () => {
   const go = async (u) => { const r = await fetch(URL_ + u, { redirect: 'manual' }); return [r.status, new URL(r.headers.get('location') ?? '/', URL_).pathname]; };
-  for (const [a, z] of [['guias', '/blog'], ['rss.xml', '/feed.xml'], ['en/', '/en'], ['privacidad', '/legal/privacidad'], ['privacidad.html', '/legal/privacidad'], ['cookies', '/legal/cookies'], ['servicios/', '/servicios'], ['servicios/diseno-web.html', '/servicios/diseno-web'], ['proyectos/dni-gym', '/portfolio/dni-gym'], ['como-trabajo', '/proceso']]) assert.deepEqual(await go(a), [301, z], a);
+  for (const [a, z] of [['guias', '/blog'], ['rss.xml', '/feed.xml'], ['en/', '/en'], ['privacidad', '/legal/privacidad'], ['privacidad.html', '/legal/privacidad'], ['cookies', '/legal/cookies'], ['servicios/', '/servicios'], ['servicios/diseno-web.html', '/servicios/diseno-web'], ['proyectos/dni-gym', '/portfolio/dni-gym'], ['como-trabajo', '/proceso'], ['opinion', '/opiniones'], ['resenas', '/opiniones'], ['reviews', '/en/reviews']]) assert.deepEqual(await go(a), [301, z], a);
   assert.equal((await go('esto-no-existe'))[0], 404);
   assert.equal((await fetch(`${URL_}e`, { method: 'POST', body: '{}' })).status, 403);
   assert.equal((await fetch(`${URL_}panel/datos`)).status, 401, 'el panel no puede enseñar datos sin clave');
+  assert.equal((await fetch(`${URL_}panel/opiniones`)).status, 401, 'las opiniones sin publicar son privadas');
+  assert.equal((await fetch(`${URL_}panel/revisar`, { method: 'POST' })).status, 401);
+  assert.equal((await fetch(`${URL_}opiniones/enviar`, { method: 'POST', body: '{}' })).status, 403, 'solo se opina desde la web');
+  const said = await fetch(`${URL_}opiniones/lista?l=es`);
+  assert.equal(said.status, 200);
+  assert.doesNotMatch(await said.text(), /@/);
   assert.match((await fetch(`${URL_}panel`)).headers.get('x-robots-tag') ?? '', /noindex/);
   const v = await fetch(`${URL_}video/dni-directos.mp4`, { headers: { Range: 'bytes=0-99' } });
   assert.deepEqual([v.status, (await v.arrayBuffer()).byteLength], [206, 100]);

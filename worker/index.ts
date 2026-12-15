@@ -1,19 +1,26 @@
 /**
- * La web son archivos fijos. Este programa solo añade cuatro cosas: el recuento anónimo de visitas (/e), qué robots
- * leen cada página, los vídeos por trozos que necesita el iPhone y el panel privado. Si algo falla, la página sale igual.
+ * La web son archivos fijos. Este programa añade el recuento anónimo de visitas (/e), qué robots leen cada página, los vídeos
+ * por trozos que necesita el iPhone, las opiniones de clientes, la revisión diaria y el panel privado. Si algo falla, la página sale igual.
  */
 import { counts, robot, today, Visit, type Place } from './visita';
 import { inside, panel } from './panel';
+import { clean, langOf, published, reviews } from './resenas';
+import { review } from './revision';
 
 interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<unknown> }
+interface Limit { limit(o: { key: string }): Promise<{ success: boolean }> }
 export interface Env {
   ASSETS: { fetch(r: Request): Promise<Response> };
   DB: { prepare(q: string): Stmt; batch(s: Stmt[]): Promise<{ results?: Record<string, unknown>[] }[]> };
-  LIMITE: { limit(o: { key: string }): Promise<{ success: boolean }> };
+  LIMITE: Limit;
+  LIMITE_OPINION: Limit;
   OTROS?: { resumen(days: number): Promise<unknown> };
+  CORREO?: { send(m: { from: { email: string; name: string }; to: string; subject: string; text: string }): Promise<unknown> };
   PANEL_CLAVE?: string;
+  AVISO_A?: string;
 }
 interface Ctx { waitUntil(p: Promise<unknown>): void }
+declare class HTMLRewriter { on(s: string, h: { element(e: { setInnerContent(c: string, o: { html: boolean }): void }): void }): this; transform(r: Response): Response }
 
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor/i;
 const none = (status = 204) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -64,8 +71,21 @@ async function video(req: Request, env: Env): Promise<Response> {
   return new Response(all.slice(a, b + 1), { status: 206, headers: head });
 }
 
+/** Las páginas de opiniones salen con ellas ya escritas, para que también las lean los buscadores. */
+const WITH_REVIEWS = /^\/(?:opiniones|en\/reviews)$/;
+async function filled(req: Request, env: Env, url: URL): Promise<Response> {
+  const res = await env.ASSETS.fetch(new Request(url, { method: req.method }));
+  if (res.status !== 200 || req.method !== 'GET') return res;
+  const html = await published(env, langOf(url.pathname.split('/')[1])).catch(() => '');
+  if (!html) return res;
+  const head = new Headers(res.headers);
+  // La lista cambia sin que cambie el archivo: la versión guardada en el navegador no vale
+  head.delete('ETag');
+  return new HTMLRewriter().on('[data-opis]', { element: (e) => e.setInnerContent(html, { html: true }) }).transform(new Response(res.body, { status: 200, headers: head }));
+}
+
 async function page(req: Request, env: Env, ctx: Ctx, url: URL): Promise<Response> {
-  const res = await env.ASSETS.fetch(req), who = req.method === 'GET' && res.status === 200 ? robot(req.headers.get('User-Agent') ?? '') : undefined;
+  const res = await (WITH_REVIEWS.test(url.pathname) ? filled(req, env, url) : env.ASSETS.fetch(req)), who = req.method === 'GET' && res.status === 200 ? robot(req.headers.get('User-Agent') ?? '') : undefined;
   if (who && /^\/[a-z0-9/.-]{0,79}$/.test(url.pathname) && /html|markdown|plain|xml/.test(res.headers.get('Content-Type') ?? '')) ctx.waitUntil((async () => {
     if ((await env.LIMITE.limit({ key: `${who}:${ip(req)}` })).success) await env.DB.prepare(SUM).bind(today(), 'robot', who, url.pathname).run();
   })().catch(() => {}));
@@ -77,13 +97,15 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/e') return count(req, env, url);
     if (url.pathname.startsWith('/panel/')) return panel(req, env, url);
+    if (url.pathname === '/opiniones/lista' || url.pathname === '/opiniones/enviar') return reviews(req, env, url, (p) => ctx.waitUntil(p)).catch(() => none(500));
     if (url.pathname.startsWith('/video/') && url.pathname.endsWith('.mp4')) return video(req, env);
     return page(req, env, ctx, url);
   },
-  /** Una vez por semana se borra lo que tiene más de 25 meses. */
+  /** Cada madrugada: borra lo que ya no hace falta y revisa que todo funcione. */
   async scheduled(_: unknown, env: Env): Promise<void> {
     const d = new Date();
     d.setUTCMonth(d.getUTCMonth() - 25);
-    await env.DB.batch(['eventos', 'dims'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))));
+    await env.DB.batch([...['eventos', 'dims', 'revisiones'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))), clean(env)]);
+    await review(env);
   },
 };

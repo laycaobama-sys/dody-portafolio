@@ -10,7 +10,7 @@ import { CONTACT, waLink } from './scripts/contact.ts';
 
 export const SITE = (process.env.SITE_URL ?? 'https://ibraguimovstudio.com').replace(/\/$/, '');
 /** La misma frase en la web, los datos para buscadores y los perfiles: así Google y las IA reconocen la marca. */
-export const ENTITY = 'Ibraguimov Studio es el estudio de Dody Ibraguimov, con base en Madrid, que crea páginas web, aplicaciones a medida, soluciones de inteligencia artificial, posicionamiento, vídeo y directos 24 horas para empresas y negocios. Trabaja con precio y plazo por escrito y enseña el avance en un enlace durante el desarrollo.';
+export const ENTITY = 'Ibraguimov Studio es el estudio de Dody Ibraguimov, con base en Madrid, que crea páginas web, aplicaciones a medida, soluciones de inteligencia artificial, posicionamiento SEO, GEO y AEO, vídeo y directos 24 horas para empresas y negocios. Trabaja con precio y plazo por escrito y enseña el avance en un enlace durante el desarrollo.';
 
 export type Kind = 'servicio' | 'caso' | 'guia' | 'legal' | 'pagina' | 'indice' | 'contacto' | 'persona' | 'hola' | 'opinion' | 'video';
 export interface Faq { q: string; a: string }
@@ -154,7 +154,7 @@ export function footer(p?: Page): string {
       <div class="foot__id"><p>${t('Páginas web, aplicaciones, vídeo e inteligencia artificial para empresas y negocios. Desde Madrid, para España y para el resto del mundo.')}</p><p class="foot__c"><a href="tel:${CONTACT.tel}">${icon('phone')}${CONTACT.phone}</a><a href="mailto:${CONTACT.email}">${icon('mail')}${CONTACT.email}</a><a href="${esc(waLink(t(HELLO)))}"${ext}>${icon('whatsapp')}WhatsApp</a></p></div>
       ${col('Servicios', servicePages().map(flat))}
       ${col('Proyectos', [...casePages().map(flat), ...own('/blog', '/glosario', '/herramientas/enlace-whatsapp')])}
-      ${col('El estudio', own('/sobre-mi', '/proceso', '/precios', '/blog/precios-diseno-web-espana-2026', '/faq', '/video', '/prensa', '/contacto'))}
+      ${col('El estudio', own('/sobre-mi', '/proceso', '/precios', '/blog/precios-diseno-web-espana-2026', '/faq', '/opiniones', '/video', '/prensa', '/contacto'))}
     </div>
     <p class="foot__big" aria-hidden="true">Ibraguimov <em>Studio</em></p>
     ${tongues(p, 'div class="foot__len" role="group"')}
@@ -259,34 +259,47 @@ function relatedCase(id: string): string {
 const gallery = (q: Project) => `<section class="fun" style="--ac:${q.accent};--tint:${q.tint}"><div class="wrap"><h2>${t('Pantalla a pantalla')}: ${q.name}</h2><p class="fun__n">${t(q.note)}</p><ul class="fun__l">${q.fns.map((f) => `<li>${shot(f.img, `${q.name}: ${t(f.name)}`, '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw')}<h3>${t(f.name)}</h3><p>${t(f.text)}</p></li>`).join('')}</ul></div></section>`;
 
 // ——— Opiniones de clientes ———
-export interface Review { nombre: string; negocio?: string; texto: string; fecha: string; proyecto?: string; enlace?: string }
-/** Solo opiniones reales, con permiso de quien las escribe. Mientras el archivo esté vacío no aparece nada en la web. */
-export const REVIEWS: Review[] = JSON.parse(readFileSync('contenido/opiniones.json', 'utf8')).opiniones;
-export function reviews(id?: string): string {
-  const list = REVIEWS.filter((r) => !id || r.proyecto === id);
-  return list.length ? `<section class="opi" id="opiniones"><div class="wrap"><h2>${t('Lo que dicen mis clientes')}</h2><ul class="opi__l">${list.map((r) => `<li><blockquote${lang() === 'es' ? '' : ' lang="es"'}><p>${esc(r.texto)}</p></blockquote><p class="opi__q"><b>${esc(r.nombre)}</b>${r.negocio ? `<span>${r.enlace ? `<a href="${esc(r.enlace)}"${ext}>${esc(r.negocio)}</a>` : esc(r.negocio)}</span>` : ''}<time datetime="${r.fecha}">${dateText(morning(r.fecha))}</time></p></li>`).join('')}</ul></div></section>` : '';
-}
-const opinion = () => `<section class="cuerpo"><div class="wrap cuerpo__1"><form class="form form--opi" novalidate data-opinion>
-  <div class="form__2"><div class="field"><label for="o-name">Tu nombre</label><input id="o-name" name="name" autocomplete="name" required aria-describedby="oe-name"><p class="err" id="oe-name"></p></div>
-  <div class="field"><label for="o-biz">Tu negocio <span>(si quieres que salga)</span></label><input id="o-biz" name="biz" autocomplete="organization"></div></div>
-  <div class="field"><label for="o-text">¿Qué necesitabas y cómo ha ido?</label><textarea id="o-text" name="text" rows="6" required aria-describedby="oe-text"></textarea><p class="err" id="oe-text"></p></div>
-  <div class="acepto"><label><input type="checkbox" name="ok" required aria-describedby="oe-ok"><span>Permito que mi nombre, mi negocio y esta opinión se publiquen en ibraguimovstudio.com. Puedo pedir que se quite cuando quiera. <a href="/legal/privacidad" target="_blank" rel="noopener">Privacidad</a>.</span></label><p class="err" id="oe-ok"></p></div>
-  <div class="form__go"><button class="btn btn--cop" type="submit" value="wa">${icon('whatsapp')}Enviar por WhatsApp</button><button class="btn btn--line" type="submit" value="mail">${icon('mail')}Enviar por correo</button></div>
-  <p class="form__legal">Escribe lo que pienses, también lo que se pueda mejorar. No se ofrece nada a cambio. Tu mensaje se abre en tu WhatsApp o en tu correo y lo envías tú.</p>
-</form></div></section>`;
+/** Las opiniones viven en el servidor (worker/resenas.ts) y solo salen las que Dody ha comprobado. Aquí está el hueco y el formulario. */
+const opinions = () => best('/opiniones').path;
+const waiting = () => `<div class="opi__s" data-opis><p><b>${t('Todavía no hay opiniones publicadas.')}</b> ${t('Este apartado se abrió el 15 de diciembre de 2026 y no voy a rellenarlo con opiniones inventadas. Si has trabajado conmigo, la tuya puede ser la primera.')}</p></div>`;
+const RULES: [string, string, string][] = [
+  ['badge-check', 'Solo opinan clientes', 'Compruebo cada una antes de publicarla.'],
+  ['scale', 'Las malas también salen', 'Ninguna se descarta por su nota.'],
+  ['lock-keyhole', 'No se cambia ni una palabra', 'Sale como la escribiste. Yo solo puedo responder debajo.'],
+  ['gift', 'Nada a cambio', 'Ni regalos ni descuentos por opinar.'],
+];
+const rules = () => `<ul class="opi__g">${RULES.map(([i, a, b]) => `<li>${icon(i)}<p><b>${t(a)}</b>${t(b)}</p></li>`).join('')}</ul>`;
+const field = (id: string, label: string, more: string, input: string) => `<div class="field"><label for="o-${id}">${t(label)}${more ? ` <span>(${t(more)})</span>` : ''}</label>${input}<p class="err" id="oe-${id}"></p></div>`;
+const opinionForm = () => `<form class="form form--opi" novalidate data-opinion>
+  <fieldset class="nota"><legend>${t('¿Qué nota me pones?')}</legend><div class="nota__e">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="nota" value="${n}" aria-describedby="oe-nota"><span class="sr">${n} ${t('de')} 5</span>${icon('star')}</label>`).join('')}</div><p class="err" id="oe-nota"></p></fieldset>
+  <div class="form__2">${field('nombre', 'Tu nombre', '', '<input id="o-nombre" name="nombre" autocomplete="name" maxlength="60" required aria-describedby="oe-nombre">')}${field('negocio', 'Tu negocio', 'opcional', '<input id="o-negocio" name="negocio" autocomplete="organization" maxlength="80">')}</div>
+  ${field('correo', 'Tu correo', 'no se publica, es para comprobar que eres cliente', '<input id="o-correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="oe-correo">')}
+  ${field('texto', '¿Qué necesitabas y cómo ha ido?', '', '<textarea id="o-texto" name="texto" rows="5" maxlength="1500" required aria-describedby="oe-texto"></textarea>')}
+  <div class="trampa" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
+  <div class="acepto"><label><input type="checkbox" name="acepto" required aria-describedby="oe-acepto"><span>${t('He recibido o usado un trabajo de Ibraguimov Studio en los últimos 30 días y acepto que se publiquen mi nombre, mi negocio, la nota y el texto.')} <a href="${best('/legal/privacidad').path}" target="_blank" rel="noopener">${t('Privacidad')}</a></span></label><p class="err" id="oe-acepto"></p></div>
+  <div class="form__go"><button class="btn btn--cop" type="submit">${t('Enviar mi opinión')}</button></div>
+  <p class="form__ok" role="status" aria-live="polite" tabindex="-1"></p>
+  <p class="form__legal">${t('Escribe lo que pienses, también lo que se pueda mejorar. Puedes pedir que se quite cuando quieras.')} <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p>
+</form>`;
+/** La sección de la portada: lo que se ha publicado, las reglas y el formulario en una ventana. */
+export const reviews = () => `<section class="opi" id="opiniones"><div class="wrap opi__in">
+  <div class="opi__a"><h2 data-r>${t('Opiniones de clientes')}</h2><p class="opi__p" data-r>${t('Las escribe quien ha trabajado conmigo, y aquí ves cómo se comprueban.')}</p>${rules()}<p class="opi__b"><a class="btn btn--dark" href="${opinions()}#escribir" data-opi-abre>${icon('message-square-plus')}${t('Dejar mi opinión')}</a><a class="link" href="${opinions()}">${t('Cómo funcionan')}${icon('arrow-right')}</a></p></div>
+  ${waiting()}
+</div>
+<dialog class="opi__d" data-opi-d aria-labelledby="opi-t"><div class="opi__x"><h3 id="opi-t" tabindex="-1" autofocus>${t('Tu opinión')}</h3><button type="button" data-opi-x aria-label="${t('Cerrar')}">${icon('x')}</button></div>${opinionForm()}</dialog></section>`;
 
 const links = (p: Page) => (p.related.length ? `<section class="mas"><div class="wrap"><h2>${t('Sigue por aquí')}</h2><ul>${p.related.map(must).map((r) => `<li><a href="${r.path}"><b>${r.kind === 'guia' ? r.h1 : r.name}</b><span>${r.desc}</span>${icon('arrow-right')}</a></li>`).join('')}</ul></div></section>` : '');
 
 export function render(p: Page): string {
   if (p.kind === 'hola') return hola();
-  if (p.kind === 'opinion') return `${head(p)}${opinion()}`;
   const { html, toc } = markdown(p.body), body = blocks(html);
   const faq = p.faqs.length ? `<section class="preg" id="preguntas-frecuentes"><div class="wrap preg__in"><h2>${t('Preguntas frecuentes')}</h2>${faqList(p.faqs)}</div></section>` : '';
+  if (p.kind === 'opinion') return `${head(p)}<section class="opi opi--pag"><div class="wrap"><h2>${t('Lo que dicen mis clientes')}</h2>${waiting()}</div></section><section class="cuerpo opi__f" id="escribir"><div class="wrap"><h2>${t('Deja tu opinión')}</h2>${rules()}${opinionForm()}</div></section><section class="cuerpo"><div class="wrap cuerpo__1"><div class="prosa">${body}</div></div></section>${faq}${links(p)}${closing(p)}`;
   if (p.kind === 'contacto') return `${head(p)}{{formulario}}${faq}`;
   const wide = p.kind === 'indice' || /class="(obras|lista3d|guias)"/.test(body);
   const index = !wide && toc.length > 2 ? `<nav class="indice" aria-label="${t('En esta página')}"><p>${t('En esta página')}</p><ol>${toc.map((t) => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}${faq ? `<li><a href="#preguntas-frecuentes">${t('Preguntas frecuentes')}</a></li>` : ''}</ol></nav>` : '';
   const main = body ? `<section class="cuerpo"><div class="wrap ${wide ? 'cuerpo__w' : index ? 'cuerpo__2' : 'cuerpo__1'}">${index}<div class="prosa">${body}</div></div></section>` : '';
-  const q = p.project && p.kind === 'caso' ? gallery(project(p.project)) + reviews(p.project) : '';
+  const q = p.project && p.kind === 'caso' ? gallery(project(p.project)) : '';
   const rel = p.project && p.kind !== 'caso' ? relatedCase(p.project) : '';
   return `${head(p)}${main}${q}${rel}${faq}${links(p)}${p.kind === 'legal' ? '' : closing(p)}`;
 }

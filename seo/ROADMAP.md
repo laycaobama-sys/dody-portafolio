@@ -7,6 +7,7 @@
 - [x] Velocidad, datos para buscadores y recuento de visitas
 - [x] Google Search Console y Bing Webmaster Tools, con el mapa del sitio enviado
 - [ ] Ficha de Google verificada (Dody)
+- [x] Sistema de opiniones en la web
 - [ ] Primera reseña real (Dody)
 - [ ] Perfiles en Malt, LinkedIn y GitHub con los mismos datos (Dody)
 - [ ] Revisar en Search Console qué páginas faltan por indexar

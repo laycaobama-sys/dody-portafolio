@@ -24,7 +24,7 @@ function fillPage(html: string, p?: Page): string {
   const parts = (s: string) => { let x = s; for (let i = 0; i < 3; i++) x = x.replace(/\{\{i:([\w-]+)\}\}/g, (_, n: string) => icon(n)).replace(/\{\{(\w+)\}\}/g, (m, k: string) => PARTS[k]?.() ?? m); return tr(x); };
   const extra: Record<string, () => string> = {
     header: () => header(p), footer: () => footer(p), formulario: () => parts(form.exec(readFileSync('index.html', 'utf8'))![1]!), faq: () => faqList(HOME_FAQ()), opiniones: () => reviews(),
-    main: () => render(p!), meta: () => meta(p!), clase: () => `pag pag--${p!.kind}`, contactar: () => (['legal', 'opinion', 'hola'].includes(p!.kind) ? inLang('/contacto')?.path ?? `${homePath(p!.lang)}#contacto` : '#contacto'),
+    main: () => render(p!), meta: () => meta(p!), clase: () => `pag pag--${p!.kind}`, contactar: () => (['legal', 'hola'].includes(p!.kind) ? inLang('/contacto')?.path ?? `${homePath(p!.lang)}#contacto` : '#contacto'),
   };
   let out = parts(html).replace('<html lang="es">', `<html lang="${LANG[p?.lang ?? langNow()].tag.slice(0, 2)}">`);
   for (let i = 0; i < 3; i++) out = out.replace(/\{\{(\w+)\}\}/g, (m, k: string) => extra[k]?.() ?? m);
@@ -71,6 +71,9 @@ const MOVED = `/privacidad /legal/privacidad 301
 /como-trabajo /proceso 301
 /preguntas-frecuentes /faq 301
 /guias /blog 301
+/opinion /opiniones#escribir 301
+/resenas /opiniones 301
+/reviews /en/reviews 301
 /rss /feed.xml 301
 /rss.xml /feed.xml 301
 /es / 301

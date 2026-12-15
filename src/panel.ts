@@ -1,4 +1,7 @@
 /** Panel privado de visitas. Pide los datos ya sumados y los dibuja; no guarda nada en el navegador. */
+import { checks, reviews, type Daily } from './panel-opiniones';
+import { $, day, empty, fmt, h, one, pct, s, sum, type Kid } from './panel-piezas';
+
 interface Row { [k: string]: string | number | null }
 interface Data {
   dias: number; desde: string; hoy: string; antes: string; leido: string; inicio: string | null; inicioDetalle: string | null;
@@ -6,26 +9,7 @@ interface Data {
   paginas: { pagina: string; vistas: number; entradas: number; contactos: number }[]; dims: { dim: string; valor: string; n: number }[];
   retencion: { pagina: string; dim: string; valor: string; n: number }[]; robots: { robot: string; n: number; paginas: number; ultimo: string }[];
   otros: { directos: Row[] | null; gym: Row[] | null; gymAltas: number | null; growth: Row[] | null } | null;
-}
-
-const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
-const fmt = new Intl.NumberFormat('es-ES'), one = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
-const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)} %` : '0 %');
-const day = (d: string, long = false) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-ES', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' });
-const sum = <T>(a: T[], f: (x: T) => number) => a.reduce((t, x) => t + f(x), 0);
-
-type Kid = Node | string | null | false;
-function h(tag: string, props: Record<string, string> = {}, ...kids: Kid[]): HTMLElement {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) e.setAttribute(k, v);
-  e.append(...kids.filter((k): k is Node | string => k !== null && k !== false));
-  return e;
-}
-function s(tag: string, props: Record<string, string | number> = {}, ...kids: (SVGElement | string)[]): SVGElement {
-  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [k, v] of Object.entries(props)) e.setAttribute(k, String(v));
-  e.append(...kids);
-  return e;
+  revisiones: Daily[];
 }
 
 // ——— Etiqueta que sigue al puntero ———
@@ -107,7 +91,6 @@ function bars(items: { name: string; n: number }[], total: number, limit = 8): H
   const max = Math.max(1, ...shown.map((i) => i.n));
   return h('ol', { class: 'bar' }, ...shown.map((i, k) => h('li', { title: i.name }, h('b', {}, i.name), h('span', {}, fmt.format(i.n), h('small', {}, pct(i.n, total))), h('i', { style: `--w:${(i.n / max) * 100}%;--n:${k}` }))));
 }
-const empty = (t: string) => h('p', { class: 'vacio' }, t);
 function table(head: [string, boolean?][], rows: Kid[][]): HTMLElement {
   return h('table', {}, h('thead', {}, h('tr', {}, ...head.map(([t, num]) => h('th', { scope: 'col', ...(num ? { class: 'num' } : {}) }, t)))), h('tbody', {}, ...rows.map((r) => h('tr', {}, ...r.map((c, i) => h('td', head[i]![1] ? { class: 'num' } : {}, c))))));
 }
@@ -192,6 +175,7 @@ function paint(d: Data) {
   $('[data-actions]').replaceChildren(did.length ? h('div', {}, bars(did, w), h('p', { class: 'pie' }, 'El porcentaje es sobre las páginas vistas.')) : empty('Aquí verás cuántas personas pulsan WhatsApp, el teléfono o el formulario.'), ...(loads ? [h('h3', { style: 'margin-top:28px' }, 'Velocidad'), h('p', {}, `El ${pct(of('carga-rapida'), loads)} de las veces la página aparece en menos de 2,5 segundos.`)] : []));
 
   others(d, span(d.desde));
+  checks(d.revisiones);
   stamp(d);
   const note = (b: string, t: string) => h('li', {}, h('b', {}, `${b} `), t);
   $('[data-notes]').replaceChildren(
@@ -239,6 +223,7 @@ async function load(quiet = false) {
     const d = await r.json() as Data;
     if (d.dias !== days) return;
     door.hidden = true;
+    if (panel.hidden) void reviews();
     panel.hidden = false;
     const bare = (x: Data) => JSON.stringify({ ...x, leido: 0 });
     // Si no ha cambiado nada, no se vuelve a dibujar: las gráficas no parpadean

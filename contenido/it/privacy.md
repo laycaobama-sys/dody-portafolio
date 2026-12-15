@@ -24,7 +24,11 @@ Dody Ibraguimov (Ibraguimov Studio) · codice fiscale spagnolo {{nif}} · {{domi
 
 ## Il modulo
 
-Il modulo non invia nulla a un server di questo sito. Si apre il tuo WhatsApp o la tua email con il messaggio già scritto e decidi tu se inviarlo.
+Il modulo di contatto non invia nulla a un server di questo sito. Si apre il tuo WhatsApp o la tua email con il messaggio già scritto e decidi tu se inviarlo.
+
+## Recensioni dei clienti
+
+Se lasci una recensione, il sito salva il tuo nome, la tua attività se la indichi, la tua email, il voto, il testo, la lingua e la data. Viene pubblicato tutto tranne l'email, che serve solo a verificare che sei stato cliente e a risponderti. Dody Ibraguimov controlla ogni recensione di persona e riceve un'email con il tuo nome, la tua attività e il voto.
 
 ## Conteggio delle visite senza identificarti
 
@@ -42,11 +46,12 @@ Se il tuo browser invia «Do Not Track» o «Global Privacy Control», la tua vi
 
 - **Richieste e preventivi:** misure precontrattuali (art. 6.1.b del GDPR) e consenso (art. 6.1.a). Durata: al massimo 12 mesi dall'ultimo contatto.
 - **Clienti:** contratto (art. 6.1.b) e obblighi di legge (art. 6.1.c). Durata: il rapporto e poi i termini di legge, in genere fino a 6 anni.
+- **Recensioni:** consenso (art. 6.1.a). Durata: finché non chiedi di toglierla. Se non viene pubblicata, i tuoi dati si cancellano 30 giorni dopo la decisione.
 - **Sicurezza e conteggio anonimo:** legittimo interesse (art. 6.1.f).
 
 ## Fornitori
 
-Cloudflare, Inc. ospita e protegge il sito; Google Ireland Ltd. interviene se scrivi per email; WhatsApp Ireland Ltd. se scrivi su WhatsApp. Alcuni possono trattare dati fuori dallo Spazio economico europeo con garanzie adeguate, come il quadro UE-USA per la protezione dei dati o le clausole contrattuali tipo.
+Cloudflare, Inc. ospita e protegge il sito; Google Ireland Ltd. interviene se scrivi per email o lasci una recensione; WhatsApp Ireland Ltd. se scrivi su WhatsApp. Alcuni possono trattare dati fuori dallo Spazio economico europeo con garanzie adeguate, come il quadro UE-USA per la protezione dei dati o le clausole contrattuali tipo.
 
 ## I tuoi diritti
 

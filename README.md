@@ -22,7 +22,9 @@ Se abre en http://localhost:5180
 | Qué | Dónde |
 | --- | --- |
 | Proyectos, funciones, servicios, pasos | `src/content.ts` |
-| Páginas de servicios, proyectos, precios, guías y textos legales | `contenido/` (un archivo de texto por página) |
+| Páginas de servicios, proyectos, precios, guías y textos legales | `contenido/` (un archivo de texto por página; los otros idiomas, en `contenido/en`, `fr`, `de`, `it` y `pt`) |
+| Textos de la portada y los botones en otros idiomas | `traducciones/`. Si falta alguno, `npm run build` se para y dice cuál |
+| Perfiles en otras webs (LinkedIn, YouTube…) | `contenido/perfiles.json` |
 | NIF y domicilio de los textos legales | `datos-legales.json`. No está en GitHub: copia `datos-legales.ejemplo.json` con ese nombre y rellénalo |
 | Teléfono, correo y WhatsApp | `src/scripts/contact.ts` |
 | Titulares de la portada, «Sobre mí» y contacto | `index.html` |
@@ -34,13 +36,17 @@ Se abre en http://localhost:5180
 | Orden | Qué hace |
 | --- | --- |
 | `npm run check` | Revisa el código, pasa las pruebas y compila en `dist/` |
-| `npm run e2e` | Abre la web compilada en Chrome y prueba las 34 páginas: enlaces, botones, formulario, vídeo, menú y 9 tamaños de pantalla |
+| `npm run e2e` | Abre la web compilada en Chrome y prueba todas las páginas: enlaces, botones, formularios, opiniones, vídeo, menú y 9 tamaños de pantalla |
 | `npm run cards` | Genera las tarjetas en `tarjetas/` y comprueba que el QR se lee |
 | `npm run render:3d` | Vuelve a crear el monograma y los objetos 3D |
 | `npm run share` | Regenera la imagen para compartir de cada página y los fondos (con `npm run dev` en marcha) |
 | `npm run images` | Crea las versiones ligeras de las capturas |
 | `npm run deploy` | Comprueba todo y publica en Cloudflare |
-| `npm run avisar` | Avisa a Bing y otros buscadores de que hay cambios. Después de cada publicación |
+| `npm run deploy:otros` | Publica el programa que sirve los archivos para las otras webs |
+| `npm run clave` | Crea una clave nueva para el panel y el archivo `panel-acceso.html`. La anterior deja de servir |
+| `npm run video` | Vuelve a crear el vídeo de presentación |
+| `npm run perfil` | Crea las imágenes para la ficha de Google en `perfil-google/` |
+| `npm run avisar` | Avisa a Bing al momento. No hace falta: la revisión diaria lo hace sola |
 | `npm run informe` | Visitas, origen y contactos de los últimos 28 días |
 | `npm run ia` | Hoja mensual para ver si ChatGPT, Gemini y otros te mencionan |
 
@@ -48,13 +54,24 @@ Para probar la web ya publicada: `E2E_URL=https://ibraguimovstudio.com npm run e
 
 El plan para conseguir visitas está en [seo/](seo/STRATEGY.md), y lo que solo puede hacer Dody, en [seo/HUMAN-TASKS.md](seo/HUMAN-TASKS.md).
 
+## Panel privado
+
+En https://ibraguimovstudio.com/panel están las visitas, las opiniones por comprobar y la revisión automática. Se entra abriendo `panel-acceso.html` en este ordenador, o con el móvil leyendo su código QR. Ese archivo es la llave: no está en GitHub y no se debe enviar a nadie.
+
+## Qué funciona solo
+
+- **Cada madrugada** se comprueba que se abren todas las páginas, que los buscadores pueden leerlas y que las otras cuatro webs responden. Las páginas que han cambiado se comunican a Bing.
+- **Correo a Dody** solo si algo falla, cuando se arregla y cuando llega una opinión nueva.
+- **Opiniones** que no se publican: se borran sus datos a los 30 días.
+
 ## Cómo está hecha
 
 - Vite y TypeScript. Las páginas se generan al compilar y se sirven ya hechas desde Cloudflare: sin cookies y sin programas de terceros.
-- El único programa en el servidor (`worker/`) suma visitas de forma anónima. `redireccion/` lleva `www` y la dirección antigua al dominio.
+- El programa del servidor (`worker/`) suma visitas de forma anónima, guarda las opiniones, sirve el panel y hace la revisión diaria. Los datos están en Cloudflare D1; las tablas, en `worker/esquema.sql`. `redireccion/` lleva `www` y la dirección antigua al dominio.
 - En la portada, las alas se dibujan en 3D en directo al mover el ratón; hasta entonces se ve una imagen idéntica, para que cargue al momento. El resto de objetos 3D son secuencias ya calculadas, para que la página vaya fluida también en móviles y ordenadores modestos.
 - Si no hay 3D o la persona prefiere menos movimiento, se muestra una versión fija con todo el contenido.
-- El formulario no guarda nada: prepara el mensaje en WhatsApp o en el correo de quien escribe.
+- El formulario de contacto no guarda nada: prepara el mensaje en WhatsApp o en el correo de quien escribe.
+- Las opiniones se guardan como pendientes y solo se publican desde el panel. El texto de un cliente no se puede editar.
 
 El estado de cada parte está en [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
 

@@ -1,5 +1,7 @@
 /** Panel privado: entrada con clave y datos resumidos. Sin la clave no se responde nada. */
 import type { Env } from './index';
+import { manage } from './resenas';
+import { review } from './revision';
 
 const NAME = '__Host-panel', DAYS = 180;
 const text = new TextEncoder();
@@ -34,8 +36,14 @@ export async function panel(req: Request, env: Env, url: URL): Promise<Response>
     const until = String(Date.now() + DAYS * 864e5);
     return json({ ok: true }, 200, { 'Set-Cookie': `${NAME}=${until}.${await sign(env.PANEL_CLAVE, until)}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Strict` });
   }
-  if (url.pathname !== '/panel/datos') return json({ error: 'no' }, 404);
+  if (!['/panel/datos', '/panel/opiniones', '/panel/revisar'].includes(url.pathname)) return json({ error: 'no' }, 404);
   if (!(await inside(req, env))) return json({ error: 'clave' }, 401);
+  if (url.pathname === '/panel/opiniones') return manage(req, env, url);
+  if (url.pathname === '/panel/revisar') {
+    if (req.method !== 'POST' || req.headers.get('Origin') !== url.origin) return json({ error: 'no' }, 403);
+    if (!(await env.LIMITE_OPINION.limit({ key: 'revisar' })).success) return json({ error: 'espera' }, 429);
+    return json({ revision: await review(env) });
+  }
   const days = ([1, 7, 30, 90, 365] as const).find((d) => String(d) === url.searchParams.get('dias')) ?? 30;
   const from = back(days - 1), before = back(days * 2 - 1);
   const q = (sql: string, ...v: unknown[]) => env.DB.prepare(sql).bind(...v);
@@ -48,9 +56,10 @@ export async function panel(req: Request, env: Env, url: URL): Promise<Response>
     q("SELECT valor AS robot, SUM(n) AS n, COUNT(DISTINCT pagina) AS paginas, MAX(dia) AS ultimo FROM dims WHERE dia >= ? AND dim = 'robot' GROUP BY 1 ORDER BY 2 DESC", from),
     q('SELECT MIN(dia) AS desde FROM eventos'),
     q('SELECT MIN(dia) AS desde FROM dims'),
+    q('SELECT dia, hora, ok, detalle FROM revisiones ORDER BY dia DESC LIMIT 30'),
   ]);
   const rows = (i: number) => r[i]?.results ?? [];
   let others: unknown = null;
   try { others = await env.OTROS?.resumen(days); } catch (err) { console.error('No se pudieron leer los otros proyectos', err instanceof Error ? err.message : ''); }
-  return json({ dias: days, desde: from, hoy: back(0), antes: before, leido: new Date().toISOString(), porDia: rows(0), origenes: rows(1), paginas: rows(2), dims: rows(3), retencion: rows(4), robots: rows(5), inicio: rows(6)[0]?.desde ?? null, inicioDetalle: rows(7)[0]?.desde ?? null, otros: others });
+  return json({ dias: days, desde: from, hoy: back(0), antes: before, leido: new Date().toISOString(), porDia: rows(0), origenes: rows(1), paginas: rows(2), dims: rows(3), retencion: rows(4), robots: rows(5), inicio: rows(6)[0]?.desde ?? null, inicioDetalle: rows(7)[0]?.desde ?? null, otros: others, revisiones: rows(8).map((x, i) => ({ dia: x.dia, hora: x.hora, ok: x.ok === 1, detalle: i ? [] : JSON.parse(String(x.detalle)) })) });
 }

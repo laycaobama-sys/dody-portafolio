@@ -45,5 +45,6 @@ for (const start of [nav, reveals, heading, index, cursor, touches, hint, metric
 if ($('[data-form]')) void import('./scripts/contact-form').then((m) => m.contactForm());
 if ($('[data-card]')) void import('./scripts/business-card').then((m) => m.businessCard());
 if ($('[data-enlace]')) void import('./scripts/enlace').then((m) => m.enlace());
-if ($('[data-opinion]')) void import('./scripts/opinion').then((m) => m.opinion());
+// En su página, el formulario tiene que estar listo desde el principio
+if ($('[data-opis]')) void import('./scripts/opinion').then((m) => m.opinion());
 if ($('.hola [data-vcard]')) void import('./scripts/contact-form').then((m) => m.saveContact());

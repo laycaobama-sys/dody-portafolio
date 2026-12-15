@@ -24,7 +24,11 @@ Dody Ibraguimov (Ibraguimov Studio) · número fiscal espanhol {{nif}} · {{domi
 
 ## O formulário
 
-O formulário não envia nada a nenhum servidor deste site. Abre-se o seu WhatsApp ou o seu email com a mensagem já escrita e a decisão de a enviar é sua.
+O formulário de contacto não envia nada a nenhum servidor deste site. Abre-se o seu WhatsApp ou o seu email com a mensagem já escrita e a decisão de a enviar é sua.
+
+## Opiniões de clientes
+
+Se deixar uma opinião, o site guarda o seu nome, o seu negócio se o indicar, o seu email, a nota, o texto, a língua e a data. Tudo é publicado exceto o email, que serve apenas para verificar que foi cliente e para lhe responder. Dody Ibraguimov verifica cada opinião em pessoa e recebe um email com o seu nome, o seu negócio e a nota.
 
 ## Contagem de visitas sem o identificar
 
@@ -42,11 +46,12 @@ Se o seu navegador enviar «Do Not Track» ou «Global Privacy Control», a sua 
 
 - **Pedidos e orçamentos:** medidas pré-contratuais (art. 6.1.b do RGPD) e consentimento (art. 6.1.a). Prazo: no máximo 12 meses após o último contacto.
 - **Clientes:** contrato (art. 6.1.b) e obrigações legais (art. 6.1.c). Prazo: durante a relação e depois os prazos da lei, em geral até 6 anos.
+- **Opiniões:** consentimento (art. 6.1.a). Prazo: até pedir que seja retirada. Se não for publicada, os seus dados são apagados 30 dias após a decisão.
 - **Segurança e contagem anónima:** interesse legítimo (art. 6.1.f).
 
 ## Fornecedores
 
-A Cloudflare, Inc. aloja e protege o site; a Google Ireland Ltd. intervém se escrever por email; a WhatsApp Ireland Ltd. se escrever por WhatsApp. Alguns podem tratar dados fora do Espaço Económico Europeu com garantias adequadas, como o Quadro de Privacidade de Dados UE-EUA ou as cláusulas contratuais-tipo.
+A Cloudflare, Inc. aloja e protege o site; a Google Ireland Ltd. intervém se escrever por email ou deixar uma opinião; a WhatsApp Ireland Ltd. se escrever por WhatsApp. Alguns podem tratar dados fora do Espaço Económico Europeu com garantias adequadas, como o Quadro de Privacidade de Dados UE-EUA ou as cláusulas contratuais-tipo.
 
 ## Os seus direitos
 

@@ -1,5 +1,21 @@
 # Cambios
 
+## 15 de diciembre de 2026 · versión 4
+
+- Sección nueva en la portada sobre SEO, AEO y GEO, con su página de servicio reescrita y la guía «SEO, GEO y AEO: qué son y en qué se diferencian», también en inglés.
+- Título, descripción y frase de la portada: ahora dicen que las webs también se posicionan en Google y en la IA.
+- Opiniones de clientes: se escriben en la portada o en `/opiniones`, Dody las comprueba en el panel y se publican tal cual, buenas y malas, con las cuentas a la vista. `/opinion` redirige ahí.
+- No llevan estrellas en los datos para Google: sus normas no las admiten cuando es la propia empresa quien recoge opiniones sobre sí misma.
+- Revisión automática cada madrugada de las cinco webs, con correo solo si algo cambia, y aviso a Bing de las páginas nuevas.
+- Textos de privacidad actualizados en los seis idiomas.
+- Ficha de Google nueva, completa. Verificación enviada.
+
+## 15 de diciembre de 2026 · versión 3
+
+- Web en seis idiomas, vídeo de presentación, sectores, estudio de 31 precios, RSS y `llms-full.txt`.
+- Panel privado en `/panel` y medición corregida.
+- Corregida la fecha de `/sobre-mi` que Google marcó como error; validación pedida.
+
 ## 14 de diciembre de 2026 · versión 2
 
 - Dominio ibraguimovstudio.com. La dirección antigua y `www` redirigen con 301 y conservan la ruta.

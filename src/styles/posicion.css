@@ -1,0 +1,47 @@
+/* SEO, AEO y GEO: las tres formas de que te encuentren */
+.pos{background:radial-gradient(70% 60% at 12% 0,#22357F 0,transparent 70%),radial-gradient(60% 50% at 96% 100%,#3A2416 0,transparent 70%),#080D20;padding-block:clamp(76px,13vh,150px);overflow:clip}
+.pos__h{display:grid;grid-template-columns:1.25fr .75fr;gap:18px clamp(30px,6vw,110px);align-items:end}
+.pos__h p{color:var(--tx2);font-size:1.12rem;max-width:46ch}
+.pos__l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,72px);margin-top:clamp(36px,7vh,72px)}
+.pos__l>li{display:flex;flex-direction:column}
+.pos h3{font:400 clamp(2.6rem,4.4vw,4.2rem)/1 var(--dis);letter-spacing:-.02em;margin-top:26px}
+.pos__k{font-weight:650;font-size:1.16rem;margin-top:8px}
+.pos__t{color:var(--tx2);margin-top:8px;line-height:1.55}
+.pos__l ul{display:grid;gap:7px;margin-top:16px}
+.pos__l ul li{display:flex;gap:10px;align-items:baseline;line-height:1.42}
+.pos__l ul .i{color:var(--cobre);translate:0 .18em;stroke-width:2.2}
+
+/* Lo que pregunta la gente y dónde sales tú. Es un dibujo, no una captura */
+.busca{display:flex;flex-direction:column;gap:12px;height:264px;padding:16px;border-radius:22px;background:linear-gradient(165deg,#18244F,#0C1330);box-shadow:inset 0 0 0 1px rgba(143,161,240,.2),0 30px 60px -30px rgba(0,0,0,.8)}
+.busca__q{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:99px;background:rgba(5,6,13,.62);font-size:.98rem;line-height:1.25;color:var(--tx)}
+.busca__q .i{color:var(--pluma-c)}
+.busca__r{display:grid;gap:10px;align-content:center;flex:1}
+.busca__f{display:grid;gap:7px;padding:10px 12px;border-radius:12px}
+.busca__f i,.busca__c i{display:block;height:7px;border-radius:9px;background:rgba(185,188,203,.2)}
+.busca__f i:first-child{width:46%;background:rgba(143,161,240,.36)}
+.busca__f i:last-child{width:88%}
+.busca .tu{background:rgba(217,170,128,.15);box-shadow:inset 0 0 0 1px rgba(217,170,128,.55)}
+.busca .tu b{font-weight:650;color:#F0CBA8;line-height:1.2}
+.busca__c{display:grid;gap:9px;padding:16px;border-radius:16px;background:rgba(255,245,234,.06)}
+.busca__c p{font-size:1rem;line-height:1.45}
+.busca__c b{color:#F0CBA8}
+.busca__c i:nth-of-type(2){width:72%}
+.busca__u{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:6px 12px;border-radius:99px;font-size:.92rem;font-weight:600;color:#F0CBA8}
+.pos__e{display:grid;grid-template-columns:1fr auto;gap:22px 40px;align-items:center;margin-top:clamp(38px,7vh,72px);padding-top:28px;border-top:1px solid var(--linea)}
+.pos__e>p{max-width:62ch;color:var(--tx2)}
+.pos__e>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+@media (max-width:1080px){.pos__e{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pos__e .btn{flex:1 1 100%;white-space:normal;text-align:center}}
+@media (max-width:900px){
+  .pos__h{grid-template-columns:1fr}
+  .pos__l{grid-template-columns:1fr;gap:54px}
+  .busca{height:auto;min-height:232px}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .busca{animation:gira linear backwards;animation-timeline:view();animation-range:entry 0% cover 34%}
+    .busca .tu,.busca__c{animation:llega linear backwards;animation-timeline:view();animation-range:entry 40% cover 40%}
+  }
+}
+@keyframes gira{from{opacity:.2;transform:perspective(1000px) translateY(70px) rotateX(-14deg) scale(.95)}}
+@keyframes llega{from{opacity:0;transform:translateX(-26px)}}

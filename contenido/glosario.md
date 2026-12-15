@@ -2,11 +2,11 @@
 tipo: pagina
 nombre: Glosario
 titulo: Glosario web para negocios, sin tecnicismos
-descripcion: Dominio, alojamiento, SEO, página de captación, chatbot, QR dinámico y más, explicados en una frase para quien tiene un negocio.
+descripcion: Dominio, alojamiento, SEO, GEO, AEO, página de captación, chatbot, QR y más, explicados en una frase para quien tiene un negocio.
 h1: Palabras que oirás al encargar una web
 entrada: Cada término explicado en una frase, para que nadie te líe en una reunión.
 fecha: 2026-12-14
-relacionados: /faq, /precios, /blog
+relacionados: /blog/seo-geo-aeo, /faq, /precios
 ---
 ## Dominio
 
@@ -27,6 +27,10 @@ El trabajo para que tu web aparezca en los resultados de Google sin pagar anunci
 ## GEO
 
 El trabajo para que los asistentes con inteligencia artificial, como ChatGPT o Gemini, entiendan tu negocio y puedan mencionarlo en sus respuestas.
+
+## AEO
+
+El trabajo para que un buscador use un texto de tu web como respuesta directa a una pregunta. Son las siglas en inglés de «optimización para motores de respuesta».
 
 ## Ficha de Google
 

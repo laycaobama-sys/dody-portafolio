@@ -20,13 +20,17 @@ Actualizado el 15 de diciembre de 2026.
 | Recuento anónimo de visitas | Real | `npm test` (13 casos) y `npm run informe` sobre la base de datos publicada |
 | Creador de enlaces de WhatsApp | Real | `npm run e2e` lee el QR descargado |
 | Vídeo en iPhone | Parcial | Corregido para funcionar sin envío por trozos. Sin probar en un iPhone real |
-| Web en seis idiomas, 77 páginas | Real | `npm run e2e` sobre la web publicada: 35 de 35. Search Console: mapa «Correcto», 77 páginas (15/12/2026) |
-| Panel privado de métricas `/panel` | Real | Responde 200; sin la clave, los datos dan 401 |
+| Web en seis idiomas, 81 páginas | Real | `npm run e2e` sobre la web publicada: 38 de 38 (15/12/2026) |
+| Opiniones de clientes en la portada y en `/opiniones` | Real | `npm test` (envío, permisos, textos peligrosos, límite) y recorrido completo con servidor local: enviar, aprobar, responder y retirar. En la web publicada se envió una de prueba, se comprobó que no se veía y se borró |
+| Aviso por correo a Dody | Real | Envío desde la web publicada sin errores (15/12/2026). Que entre en la bandeja principal solo lo ve Dody |
+| Revisión automática diaria | Real | Ejecutada cinco veces seguidas en el servidor publicado el 15/12/2026: 81 páginas y las cinco webs bien. Usa unos 20 ms de procesador, el doble de lo que anuncia el plan gratuito; no se ha cortado ninguna vez y el panel avisa si dejara de hacerse |
+| SEO, GEO y AEO explicados en la portada, en su servicio y en una guía | Real | `npm run e2e`. Que suban las visitas no está demostrado: se medirá en el panel |
+| Panel privado `/panel`: visitas, opiniones y revisión | Real | Responde 200; sin la clave, los datos y las opiniones dan 401 |
 | Aviso de Google por la fecha de `/sobre-mi` | Parcial | Corregido; validación en Search Console iniciada el 15/12/2026, sin resultado todavía |
-| Lectura de páginas nuevas por Google | Parcial | Pedida para /en, /fr, /de y el estudio de precios. Faltan /it, /pt, /video y sectores |
-| Ficha de Google | Bloqueado | Completa, sin local y con la calle oculta. Falta el vídeo que debe grabar Dody: `seo/VERIFICAR-GOOGLE.md` |
+| Lectura de páginas nuevas por Google | Parcial | Pedida el 15/12/2026 para /en, /fr, /de, el estudio de precios y posicionamiento; tope diario alcanzado. Mapa con 81 páginas reenviado a Google y Bing: el resto lo leerán solos |
+| Ficha de Google | Parcial | Completa: descripción, 12 servicios, logo, portada, 8 fotos y vídeo. Verificación enviada por Dody el 15/12/2026; Google tarda hasta 5 días en contestar |
 | Enlaces desde los otros cuatro proyectos | Pendiente | Sin empezar |
-| Reseñas y otros perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
+| Primera reseña y otros perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
 
 ## Origen de las capturas
 

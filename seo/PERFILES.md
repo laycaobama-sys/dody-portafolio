@@ -23,7 +23,7 @@ Nada de esto está publicado. Crear las cuentas y aceptar sus condiciones es cos
 
 > ¿Tienes un bar, una tienda o un gimnasio? Prepara gratis tu enlace de WhatsApp con el mensaje ya escrito y su código QR para el mostrador. Botón «Más información»: https://ibraguimovstudio.com/herramientas/enlace-whatsapp?utm_source=ficha-google
 
-**Para pedir reseñas:** en el perfil, «Pedir reseñas» da un enlace. Mándalo solo a clientes de verdad, sin regalo a cambio.
+**Para pedir reseñas:** en el perfil, «Pedir reseñas» da un enlace. Mándalo solo a clientes de verdad, sin regalo a cambio. Es distinto del enlace de la web (`/opiniones`): cada cliente puede usar los dos.
 
 ## Bing Places y Apple
 
