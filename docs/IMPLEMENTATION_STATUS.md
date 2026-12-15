@@ -16,7 +16,7 @@ Actualizado el 15 de diciembre de 2026.
 | 33 páginas para buscadores y tarjeta digital `/hola` | Real | `npm run e2e` revisa título, descripción, datos, enlaces e imágenes de todas |
 | Alta en Google y Bing | Real | Dominio verificado en los dos. Google leyó el mapa: 33 páginas, «Correcto». Salir en los resultados tarda de días a semanas |
 | Textos legales | Parcial | Publicados con los datos de Dody. Falta la revisión de un gestor |
-| Velocidad | Real | 100 en PageSpeed Insights (14/12/2026); LCP 1,7 s en móvil y 0,4 s en ordenador |
+| Velocidad | Real | 100 en las cuatro notas de PageSpeed Insights en móvil (15/12/2026, con las secciones nuevas); LCP 1,7 s en móvil y 0,4 s en ordenador |
 | Recuento anónimo de visitas | Real | `npm test` (13 casos) y `npm run informe` sobre la base de datos publicada |
 | Creador de enlaces de WhatsApp | Real | `npm run e2e` lee el QR descargado |
 | Vídeo en iPhone | Parcial | Corregido para funcionar sin envío por trozos. Sin probar en un iPhone real |
@@ -29,7 +29,7 @@ Actualizado el 15 de diciembre de 2026.
 | Aviso de Google por la fecha de `/sobre-mi` | Parcial | Corregido; validación en Search Console iniciada el 15/12/2026, sin resultado todavía |
 | Lectura de páginas nuevas por Google | Parcial | Pedida el 15/12/2026 para /en, /fr, /de, el estudio de precios y posicionamiento; tope diario alcanzado. Mapa con 81 páginas reenviado a Google y Bing: el resto lo leerán solos |
 | Ficha de Google | Parcial | Completa: descripción, 12 servicios, logo, portada, 8 fotos y vídeo. Verificación enviada por Dody el 15/12/2026; Google tarda hasta 5 días en contestar |
-| Enlaces desde los otros cuatro proyectos | Pendiente | Sin empezar |
+| Enlaces desde los otros cuatro proyectos | Real | Publicado el 15/12/2026 en el pie y en los datos para buscadores de dnigrowth.com, dnigym.com, dnidirectos.com y correderamadrid.com |
 | Primera reseña y otros perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
 
 ## Origen de las capturas

@@ -9,6 +9,8 @@
 - Revisión automática cada madrugada de las cinco webs, con correo solo si algo cambia, y aviso a Bing de las páginas nuevas.
 - Textos de privacidad actualizados en los seis idiomas.
 - Ficha de Google nueva, completa. Verificación enviada.
+- DNI Growth, DNI Gym, DNI Directos y Corredera Gourmet enlazan con el estudio desde el pie y desde sus datos para buscadores.
+- Mapa del sitio con 81 páginas reenviado a Google y a Bing.
 
 ## 15 de diciembre de 2026 · versión 3
 
