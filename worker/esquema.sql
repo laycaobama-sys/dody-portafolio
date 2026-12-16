@@ -46,3 +46,47 @@ CREATE TABLE IF NOT EXISTS intentos (
   dia TEXT PRIMARY KEY,
   n INTEGER NOT NULL
 ) WITHOUT ROWID;
+-- Documentos del negocio: presupuestos, facturas, recibos y contratos. Solo se ven y se tocan desde el panel.
+CREATE TABLE IF NOT EXISTS ajustes (
+  clave TEXT PRIMARY KEY,
+  valor TEXT NOT NULL,
+  cambiado TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS clientes (
+  id TEXT PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  nif TEXT NOT NULL DEFAULT '',
+  datos TEXT NOT NULL,
+  cambiado TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS documentos (
+  id TEXT PRIMARY KEY,
+  tipo TEXT NOT NULL,
+  numero TEXT UNIQUE,
+  estado TEXT NOT NULL DEFAULT 'borrador',
+  cuando TEXT,
+  origen TEXT,
+  nombre TEXT NOT NULL DEFAULT '',
+  titulo TEXT NOT NULL DEFAULT '',
+  fecha TEXT NOT NULL DEFAULT '',
+  vence TEXT NOT NULL DEFAULT '',
+  importe INTEGER,
+  sello INTEGER NOT NULL DEFAULT 0,
+  datos TEXT NOT NULL,
+  rev INTEGER NOT NULL DEFAULT 1,
+  creado TEXT NOT NULL,
+  cambiado TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS documentos_creado ON documentos (creado);
+-- Último número usado de cada serie y año: F2026, P2026, R2026, C2026.
+CREATE TABLE IF NOT EXISTS series (
+  serie TEXT PRIMARY KEY,
+  n INTEGER NOT NULL
+) WITHOUT ROWID;
+-- Una factura terminada no se cambia ni se borra, ni siquiera por un fallo del programa. Se corrige con una rectificativa.
+CREATE TRIGGER IF NOT EXISTS facturas_fijas BEFORE UPDATE OF tipo, numero, nombre, titulo, fecha, vence, importe, datos ON documentos
+WHEN OLD.numero IS NOT NULL AND OLD.tipo IN ('factura', 'rectificativa')
+BEGIN SELECT RAISE(ABORT, 'factura terminada'); END;
+CREATE TRIGGER IF NOT EXISTS facturas_se_quedan BEFORE DELETE ON documentos
+WHEN OLD.numero IS NOT NULL AND OLD.tipo IN ('factura', 'rectificativa')
+BEGIN SELECT RAISE(ABORT, 'factura terminada'); END;

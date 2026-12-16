@@ -138,7 +138,9 @@ function site(): Plugin {
       save('llms.txt', llms());
       save('llms-full.txt', llmsFull());
       rmSync(join(out, 'interior.html'));
-      for (const f of readdirSync(join(out, 'assets'))) if (f.endsWith('.css')) rmSync(join(out, 'assets', f));
+      // Los estilos ya van dentro de cada página. Solo se queda el archivo que pide algún programa al abrir una sección
+      const files = readdirSync(join(out, 'assets')), js = files.filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(out, 'assets', f), 'utf8')).join('\n');
+      for (const f of files) if (f.endsWith('.css') && !js.includes(f)) rmSync(join(out, 'assets', f));
     },
   };
 }

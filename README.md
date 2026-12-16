@@ -57,12 +57,21 @@ El plan para conseguir visitas está en [seo/](seo/STRATEGY.md), y lo que solo p
 
 ## Panel privado
 
-En https://ibraguimovstudio.com/panel están las visitas, las opiniones por comprobar y la revisión automática. Se entra abriendo `panel-acceso.html` en este ordenador, o con el móvil leyendo su código QR. Ese archivo es la llave: no está en GitHub y no se debe enviar a nadie.
+En https://ibraguimovstudio.com/panel están las visitas, las opiniones por comprobar, la revisión automática y los documentos del negocio. Se entra abriendo `panel-acceso.html` en este ordenador, o con el móvil leyendo su código QR. Ese archivo es la llave: no está en GitHub y no se debe enviar a nadie.
+
+### Documentos
+
+Presupuestos, facturas, recibos, contratos y clientes, en `/panel#documentos`. Se guardan solos mientras se escriben y salen en PDF con el logotipo, con o sin sello y con o sin IVA.
+
+- El número lo pone el servidor al terminar: `F2026-001`, `P2026-001`, `C2026-001` y `R2026-001`. Una factura terminada no se puede cambiar ni borrar, tampoco directamente en la base de datos: se corrige con una rectificativa.
+- Los datos de Dody y de sus clientes solo están en la base de datos. En este repositorio no hay ninguno.
+- El panel y el servidor usan las mismas cuentas (`src/negocio/cuentas.ts`). Las plantillas están en `src/negocio/textos.ts`.
+- No es un programa Verifactu. Para autónomos es obligatorio desde el 6 de octubre de 2028: hay que adaptarlo antes.
 
 ## Qué funciona solo
 
 - **Cada madrugada** se comprueba que se abren todas las páginas, que los buscadores pueden leerlas y que las otras cuatro webs responden. Las páginas que han cambiado se comunican a Bing.
-- **Correo a Dody** solo si algo falla, cuando se arregla y cuando llega una opinión nueva.
+- **Correo a Dody** solo si algo falla, cuando se arregla cuando llega una opinión nueva, cuando alguien entra en el panel con la clave corta y cuando cambia la cuenta bancaria de las facturas.
 - **Opiniones** que no se publican: se borran sus datos a los 30 días.
 
 ## Cómo está hecha

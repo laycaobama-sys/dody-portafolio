@@ -1,6 +1,7 @@
 /** Panel privado: entrada con clave y datos resumidos. Sin la clave no se responde nada. */
 import type { Env } from './index';
 import { notify } from './aviso';
+import { negocio } from './negocio';
 import { manage } from './resenas';
 import { review } from './revision';
 
@@ -29,6 +30,8 @@ const json = (body: unknown, status = 200, more: Record<string, string> = {}) =>
 
 const back = (days: number) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date(Date.now() - days * 864e5));
 
+const device = (req: Request) => { const a = req.headers.get('User-Agent') ?? '', c = (req as Request & { cf?: { city?: string; country?: string } }).cf; return `${/iPhone|iPad/.test(a) ? 'un iPhone o iPad' : /Android/.test(a) ? 'un Android' : /Windows/.test(a) ? 'un ordenador con Windows' : /Macintosh/.test(a) ? 'un Mac' : 'un aparato sin identificar'}${c?.city ? `, cerca de ${c.city}${c.country ? ` (${c.country})` : ''}` : ''}`; };
+
 /** La clave corta se puede adivinar probando: cada intento se apunta antes de mirarla y al octavo se cierra hasta el día siguiente. */
 async function short(key: string, env: Env): Promise<'si' | 'no' | 'cerrada'> {
   if (!env.PANEL_CORTA) return 'no';
@@ -50,13 +53,16 @@ export async function panel(req: Request, env: Env, url: URL): Promise<Response>
     if (!(await same(key, env.PANEL_CLAVE))) {
       const r = await short(key, env);
       if (r !== 'si') return json({ error: r === 'no' ? 'clave' : 'cerrada' }, r === 'no' ? 401 : 423);
+      // Detrás hay datos de clientes: cada entrada nueva con la clave corta se cuenta por correo
+      await notify(env, 'Han entrado en tu panel desde un aparato nuevo', [`Con la clave corta, el ${new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'long', timeStyle: 'short' })}, desde ${device(req)}.`, 'Si eras tú, no tienes que hacer nada. Si no eras tú, hay que cambiar las claves del panel hoy mismo: al hacerlo se cierran todas las sesiones.']);
     }
     const until = String(Date.now() + DAYS * 864e5);
     return json({ ok: true }, 200, { 'Set-Cookie': `${NAME}=${until}.${await sign(env.PANEL_CLAVE, until)}; Path=/; Max-Age=${DAYS * 86400}; HttpOnly; Secure; SameSite=Strict` });
   }
-  if (!['/panel/datos', '/panel/opiniones', '/panel/revisar'].includes(url.pathname)) return json({ error: 'no' }, 404);
+  if (!['/panel/datos', '/panel/opiniones', '/panel/revisar', '/panel/negocio'].includes(url.pathname)) return json({ error: 'no' }, 404);
   if (!(await inside(req, env))) return json({ error: 'clave' }, 401);
   if (url.pathname === '/panel/opiniones') return manage(req, env, url);
+  if (url.pathname === '/panel/negocio') return negocio(req, env, url).catch((err: unknown) => { console.error('Documentos', err instanceof Error ? err.message : ''); return json({ error: 'fallo' }, 500); });
   if (url.pathname === '/panel/revisar') {
     if (req.method !== 'POST' || req.headers.get('Origin') !== url.origin) return json({ error: 'no' }, 403);
     if (!(await env.LIMITE_OPINION.limit({ key: 'revisar' })).success) return json({ error: 'espera' }, 429);

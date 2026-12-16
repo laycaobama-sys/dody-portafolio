@@ -169,7 +169,8 @@ describe('panel privado', () => {
     const seen: number[] = [];
     for (let i = 0; i < 10; i++) seen.push((await post(`mala-${i}`, e)).status);
     expect(seen).toEqual([...Array<number>(8).fill(401), 423, 423]);
-    expect(base.CORREO.send).toHaveBeenCalledTimes(1);
+    // Un aviso por entrar con la clave corta y otro por los ocho fallos
+    expect((base.CORREO.send.mock.calls as unknown as [{ subject: string }][]).map(([m]) => m.subject)).toEqual([expect.stringContaining('Han entrado'), expect.stringContaining('8 veces')]);
     expect((await post(CORTA, e)).status).toBe(423);
     expect((await post(KEY, e)).status).toBe(200);
     expect((await post('', { ...e, PANEL_CORTA: '' })).status).toBe(401);

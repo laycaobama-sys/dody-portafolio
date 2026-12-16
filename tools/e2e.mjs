@@ -412,6 +412,8 @@ if (process.env.E2E_URL) await test('redirecciones permanentes, página perdida 
   assert.equal((await fetch(`${URL_}panel/datos`)).status, 401, 'el panel no puede enseñar datos sin clave');
   assert.equal((await fetch(`${URL_}panel/opiniones`)).status, 401, 'las opiniones sin publicar son privadas');
   assert.equal((await fetch(`${URL_}panel/revisar`, { method: 'POST' })).status, 401);
+  for (const q of ['', '?copia=1']) assert.equal((await fetch(`${URL_}panel/negocio${q}`)).status, 401, 'los documentos de clientes son privados');
+  assert.equal((await fetch(`${URL_}panel/negocio`, { method: 'POST', body: '{}' })).status, 401);
   assert.equal((await fetch(`${URL_}opiniones/enviar`, { method: 'POST', body: '{}' })).status, 403, 'solo se opina desde la web');
   const said = await fetch(`${URL_}opiniones/lista?l=es`);
   assert.equal(said.status, 200);

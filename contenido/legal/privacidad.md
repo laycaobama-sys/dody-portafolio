@@ -5,7 +5,7 @@ titulo: Política de privacidad · Ibraguimov Studio
 descripcion: Qué datos trata Ibraguimov Studio cuando le escribes, para qué, durante cuánto tiempo y cómo ejercer tus derechos.
 h1: Política de privacidad
 entrada: Qué pasa con tus datos cuando visitas la web o me escribes, explicado con claridad.
-fecha: 2026-12-15
+fecha: 2026-12-16
 ---
 ## Resumen rápido
 
@@ -23,7 +23,7 @@ Dody Ibraguimov (Ibraguimov Studio) · NIF {{nif}} · {{domicilio}} · [{{email}
 
 ## Qué datos se tratan
 
-Solo los que tú envías. Al contactar: tu nombre, tu teléfono o tu correo, la web de tu negocio si la indicas y lo que cuentes en el mensaje. Este sitio no tiene registro de usuarios y no recoge datos sensibles.
+Solo los que tú envías. Al contactar: tu nombre, tu teléfono o tu correo, la web de tu negocio si la indicas y lo que cuentes en el mensaje. Si pides un presupuesto o contratas, también los datos necesarios para el contrato y la factura: nombre o empresa, NIF y dirección. Este sitio no tiene registro de usuarios y no recoge datos sensibles.
 
 ## Cómo funciona el formulario de contacto
 
@@ -86,7 +86,7 @@ No se toman decisiones automatizadas, no se elaboran perfiles y no se envía pub
 
 No se ceden datos a terceros salvo obligación legal. Estos proveedores intervienen para que la web y la comunicación funcionen:
 
-- **Cloudflare, Inc.:** aloja y protege la web, guarda las opiniones y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
+- **Cloudflare, Inc.:** aloja y protege la web, guarda las opiniones y los presupuestos, contratos y facturas de los clientes en una zona privada, y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
 - **Google Ireland Ltd. (Gmail):** si escribes por correo o dejas una opinión, porque el aviso llega a ese correo.
 - **WhatsApp Ireland Ltd. (Meta):** si escribes por WhatsApp. Al abrir el chat se aplican también [sus condiciones de privacidad](https://www.whatsapp.com/legal/privacy-policy-eea).
 
@@ -102,4 +102,4 @@ Si crees que no se ha atendido bien tu petición, puedes reclamar ante la [Agenc
 
 La web usa conexión cifrada, no almacena los mensajes del formulario de contacto y limita el acceso a la información de clientes. Los servicios se dirigen a empresas y profesionales; no se recogen a sabiendas datos de menores de 14 años.
 
-*Última actualización: 15 de diciembre de 2026.*
+*Última actualización: 16 de diciembre de 2026.*

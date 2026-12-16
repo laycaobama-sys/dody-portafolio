@@ -27,6 +27,11 @@ button{background:none;border:0;cursor:pointer}
 .pan__m{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 1.2rem/1 Bodoni,serif;white-space:nowrap}
 .pan__m img{width:40px;height:auto}
 .pan__m em{color:var(--cobre)}
+.pan__t{display:flex;gap:4px;margin-left:8px}
+.pan__t a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--tx2);font-weight:650;text-decoration:none}
+.pan__t a:hover{color:var(--crema)}
+.pan__t a[aria-current=true]{background:#1B2547;color:var(--crema)}
+.pan__h:has([data-range][hidden]) .pan__s{margin-left:auto}
 .rango{display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(20,28,54,.9)}
 .rango button{min-height:40px;padding:0 16px;border-radius:99px;color:var(--tx2);font-weight:600;white-space:nowrap;transition:background-color .25s,color .25s}
 .rango button:hover:not([aria-pressed=true]){color:var(--crema)}

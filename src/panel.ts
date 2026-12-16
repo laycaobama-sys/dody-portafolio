@@ -223,13 +223,15 @@ async function load(quiet = false) {
     const d = await r.json() as Data;
     if (d.dias !== days) return;
     door.hidden = true;
-    if (panel.hidden) void reviews();
+    const primera = panel.hidden;
+    if (primera) void reviews();
     panel.hidden = false;
     const bare = (x: Data) => JSON.stringify({ ...x, leido: 0 });
     // Si no ha cambiado nada, no se vuelve a dibujar: las gráficas no parpadean
     if (last && bare(last) === bare(d)) stamp(d);
     else paint(d);
     last = d;
+    if (primera) void ruta();
   } catch {
     if (panel.hidden) { door.hidden = false; notice.textContent = 'No hay conexión con el panel. Prueba otra vez en un momento.'; }
     else { $('[data-when]').textContent = 'Sin conexión. Se reintenta solo.'; $('[data-dot]').className = 'no'; }
@@ -259,6 +261,21 @@ let width = innerWidth, wait = 0;
 addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(wait); wait = window.setTimeout(() => { if (last) paint(last); }, 200); });
 
 if (/^(localhost|127\.)/.test(location.hostname)) $('.cima h1').textContent = 'Visitas (datos de prueba)';
+
+// ——— Visitas o documentos, según la dirección ———
+const negocio = $('[data-negocio]'), tabs = $('[data-tabs]');
+let lista: Promise<typeof import('./negocio/app')> | null = null;
+async function ruta() {
+  if (panel.hidden) return;
+  const doc = /^#(documentos|clientes|mis-datos|guia)\b/.test(location.hash);
+  negocio.hidden = !doc; body.hidden = doc; range.hidden = doc; $('.pan__a').hidden = doc;
+  if (!doc) document.body.classList.remove('con-hojas', 'con-editor');
+  for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', String((a.getAttribute('href') === '#documentos') === doc));
+  if (!doc) { if (last) paint(last); return; }
+  lista ??= import('./negocio/app').then((m) => { m.monta(negocio, () => { panel.hidden = true; door.hidden = false; }); return m; });
+  try { await (await lista).muestra(location.hash); } catch { lista = null; negocio.textContent = 'No se ha podido abrir. Recarga la página.'; }
+}
+addEventListener('hashchange', () => void ruta());
 
 // El enlace del archivo de acceso trae la clave detrás de «#», que el navegador nunca envía en la dirección
 const given = /^#k=([\w-]{32,})$/.exec(location.hash)?.[1];

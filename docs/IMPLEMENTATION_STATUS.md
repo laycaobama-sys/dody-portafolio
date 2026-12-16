@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado el 15 de diciembre de 2026.
+Actualizado el 16 de diciembre de 2026.
 
 | Parte | Estado | Prueba |
 | --- | --- | --- |
@@ -26,6 +26,8 @@ Actualizado el 15 de diciembre de 2026.
 | Revisión automática diaria | Real | Ejecutada cinco veces seguidas en el servidor publicado el 15/12/2026: 81 páginas y las cinco webs bien. Usa unos 20 ms de procesador, el doble de lo que anuncia el plan gratuito; no se ha cortado ninguna vez y el panel avisa si dejara de hacerse |
 | SEO, GEO y AEO explicados en la portada, en su servicio y en una guía | Real | `npm run e2e`. Que suban las visitas no está demostrado: se medirá en el panel |
 | Panel privado `/panel`: visitas, opiniones y revisión | Real | Responde 200; sin la clave, los datos y las opiniones dan 401 |
+| Documentos en el panel: presupuestos, facturas, recibos, contratos, clientes, sello e IVA | Real | `tests/negocio.test.ts`: cuentas al céntimo, numeración sin saltos con pulsaciones a la vez, facturas cerradas y acceso con clave, sobre SQLite con las mismas tablas. Recorrido completo en Chrome a 1366 × 633 y 390 × 844, con los PDF revisados |
+| Facturas con Verifactu | No hecho | Obligatorio para autónomos desde el 6/10/2028 |
 | Aviso de Google por la fecha de `/sobre-mi` | Parcial | Corregido; validación en Search Console iniciada el 15/12/2026, sin resultado todavía |
 | Lectura de páginas nuevas por Google | Parcial | Pedida el 15/12/2026 para /en, /fr, /de, el estudio de precios y posicionamiento; tope diario alcanzado. Mapa con 81 páginas reenviado a Google y Bing: el resto lo leerán solos |
 | Ficha de Google | Parcial | Completa: descripción, 12 servicios, logo, portada, 8 fotos y vídeo. Verificación enviada por Dody el 15/12/2026; Google tarda hasta 5 días en contestar |
