@@ -6,7 +6,7 @@
 | **Sin Google Analytics ni aviso de cookies** | La web no usa cookies: el recuento propio es anónimo. Un aviso espanta visitas y no hace falta si no hay nada que aceptar | Pedirlo. Obliga a añadir el aviso y a cambiar los textos legales |
 | **Sin calle** fuera de los textos legales | Se trabaja sin atender al público en el domicilio | Decirlo si se abre un local |
 | **Precios de mercado**, no tarifas propias | No hay tarifas confirmadas | Enviar los precios «desde» |
-| **Sin perfiles sociales** en los datos para buscadores | No hay ninguno confirmado | Enviar los enlaces |
+| **Solo Instagram** (@ibraguimovstudio) en los datos para buscadores | Es el único perfil confirmado | Enviar los enlaces de los demás |
 | **Sin opiniones publicadas** | Todavía no ha llegado ninguna | Enviar `/opiniones` a los clientes y aprobarlas en el panel |
 | **Sin años de experiencia ni número de clientes** | No están confirmados | Enviarlos |
 | **Se permite leer la web a los robots que entrenan modelos** (GPTBot, ClaudeBot, Google-Extended…) | Interesa que las IA conozcan la marca. A cambio, pueden usar los textos | Editar `robots` en `src/paginas.ts` |

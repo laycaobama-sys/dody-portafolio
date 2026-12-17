@@ -5,7 +5,7 @@ import numpy as np
 J = json.load(open(sys.argv[2], encoding='utf-8'))
 SR, D, KEY, CUTS = 48000, J['dur'], J['tono'], J['cortes']
 N = int(SR * D); t = np.arange(N) / SR; B = .525
-rng = np.random.default_rng(KEY); out = np.zeros((2, N)); wet = np.zeros((2, N))
+rng = np.random.default_rng(KEY + 100); out = np.zeros((2, N)); wet = np.zeros((2, N))
 f = lambda m: 440 * 2 ** ((m + KEY - 69) / 12)
 def put(x, at, pan=0., send=.3, g=1.):
     i = int(at * SR); n = min(len(x), N - i)

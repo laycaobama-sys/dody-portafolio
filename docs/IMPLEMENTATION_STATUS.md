@@ -32,6 +32,7 @@ Actualizado el 16 de diciembre de 2026.
 | Lectura de páginas nuevas por Google | Parcial | Pedida el 15/12/2026 para /en, /fr, /de, el estudio de precios y posicionamiento; tope diario alcanzado. Mapa con 81 páginas reenviado a Google y Bing: el resto lo leerán solos |
 | Ficha de Google | Parcial | Completa: descripción, 12 servicios, logo, portada, 8 fotos y vídeo. Verificación enviada por Dody el 15/12/2026; Google tarda hasta 5 días en contestar |
 | Enlaces desde los otros cuatro proyectos | Real | Publicado el 15/12/2026 en el pie y en los datos para buscadores de dnigrowth.com, dnigym.com, dnidirectos.com y correderamadrid.com |
+| Instagram: publicación automática | Parcial | 17/12/2026: carrusel, vídeo y seis historias publicados y leídos de vuelta en @ibraguimovstudio. La tarea de la nube se probó ese día y no repitió nada; su primera publicación sola es la del 18/12 |
 | Primera reseña y otros perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
 
 ## Origen de las capturas

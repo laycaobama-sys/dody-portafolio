@@ -82,10 +82,10 @@ El calendario, los textos y las imágenes salen de `contenido/instagram.json`.
 | --- | --- |
 | `npm run cola` | Enseña el calendario con su día y su hora |
 | `npm run instagram` | Dibuja las imágenes en `public/ig/` |
-| `npm run reels` | Graba los vídeos, unos siete minutos cada uno. `npm run reels whatsapp` graba solo ese |
+| `npm run reels` | Graba los vídeos, unos cuatro minutos cada uno. `npm run reels whatsapp` graba solo ese |
 | `npm run cola archivos` | Comprueba que no falta ninguno. Se ejecuta solo antes de publicar la web |
 
-Para cambiar un texto o una fecha: se edita el archivo, `npm test`, se sube a GitHub y se publica la web. Una tarea en la nube lee la cola desde GitHub, publica lo que toca a las 20:00 y comprueba que ha salido. No publica nada que no esté en el archivo y nunca repite una pieza.
+Para cambiar un texto o una fecha: se edita el archivo, `npm test`, se sube a GitHub y se publica la web. Una tarea en la nube lee la cola desde GitHub, entra cada día a las 20:05, publica como mucho una pieza y comprueba que ha salido. No publica nada que no esté en el archivo ni repite una que ya esté en la cuenta. Si un día falla, lo intenta los tres siguientes. Se para o se cambia en https://claude.ai/code/routines
 
 Los vídeos no están en GitHub porque pesan. Las tomas reales de las aplicaciones están en `pack-instagram/tomas`, solo en el ordenador de Dody.
 

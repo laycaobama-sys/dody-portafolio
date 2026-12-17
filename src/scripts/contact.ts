@@ -8,6 +8,7 @@ export const CONTACT = {
   tel: '+34677467134',
   wa: '34677467134',
   email: 'hola@ibraguimovstudio.com',
+  instagram: 'https://www.instagram.com/ibraguimovstudio/',
 } as const;
 
 export interface Lead { reason: string; name: string; web?: string; message: string; accept: boolean }

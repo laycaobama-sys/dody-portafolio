@@ -34,7 +34,7 @@ for (const x of list) {
   await Promise.all(manos.map((m) => m.cierra()));
   const hechos = fs.readdirSync(dir).length;
   if (hechos !== total) throw new Error(`${x.reel}: faltan fotogramas (${hechos} de ${total})`);
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', `${dir}/%05d.jpg`, '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-ar', '48000', '-b:a', '160k', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '9M', '-bufsize', '18M', '-g', String(FPS), '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv', '-movflags', '+faststart', '-shortest', file], { stdio: 'inherit' });
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', `${dir}/%05d.jpg`, '-i', wav, '-af', 'loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.75:level=false', '-c:a', 'aac', '-ar', '48000', '-b:a', '160k', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '9M', '-bufsize', '18M', '-g', String(FPS), '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p', '-color_range', 'tv', '-movflags', '+faststart', '-shortest', file], { stdio: 'inherit' });
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(file, execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration,size', '-of', 'csv=p=0', file]).toString().trim(), `${Math.round((Date.now() - start) / 1000)} s`);
 }
