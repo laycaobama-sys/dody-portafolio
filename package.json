@@ -19,7 +19,7 @@
     "render:3d": "node tools/render-3d.mjs",
     "share": "node tools/share.mjs",
     "cards": "node tools/cards.mjs",
-    "deploy": "npm run check && wrangler deploy",
+    "deploy": "npm run check && npm run cola archivos && wrangler deploy",
     "images": "node tools/images.mjs",
     "deploy:otros": "wrangler deploy -c worker/otros/wrangler.jsonc",
     "deploy:redireccion": "wrangler deploy -c redireccion/wrangler.jsonc",
@@ -28,7 +28,10 @@
     "informe": "node tools/informe.mjs",
     "ia": "node tools/ia.mjs",
     "avisar": "node tools/avisar.mjs",
-    "perfil": "node tools/perfil.mjs"
+    "perfil": "node tools/perfil.mjs",
+    "instagram": "node tools/instagram.mjs",
+    "reels": "node tools/reels.mjs",
+    "cola": "node tools/cola.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^5.3.1",

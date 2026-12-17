@@ -74,6 +74,21 @@ Presupuestos, facturas, recibos, contratos y clientes, en `/panel#documentos`. S
 - **Correo a Dody** solo si algo falla, cuando se arregla cuando llega una opinión nueva, cuando alguien entra en el panel con la clave corta y cuando cambia la cuenta bancaria de las facturas.
 - **Opiniones** que no se publican: se borran sus datos a los 30 días.
 
+## Instagram
+
+El calendario, los textos y las imágenes salen de `contenido/instagram.json`.
+
+| Orden | Qué hace |
+| --- | --- |
+| `npm run cola` | Enseña el calendario con su día y su hora |
+| `npm run instagram` | Dibuja las imágenes en `public/ig/` |
+| `npm run reels` | Graba los vídeos, unos siete minutos cada uno. `npm run reels whatsapp` graba solo ese |
+| `npm run cola archivos` | Comprueba que no falta ninguno. Se ejecuta solo antes de publicar la web |
+
+Para cambiar un texto o una fecha: se edita el archivo, `npm test`, se sube a GitHub y se publica la web. Una tarea en la nube lee la cola desde GitHub, publica lo que toca a las 20:00 y comprueba que ha salido. No publica nada que no esté en el archivo y nunca repite una pieza.
+
+Los vídeos no están en GitHub porque pesan. Las tomas reales de las aplicaciones están en `pack-instagram/tomas`, solo en el ordenador de Dody.
+
 ## Cómo está hecha
 
 - Vite y TypeScript. Las páginas se generan al compilar y se sirven ya hechas desde Cloudflare: sin cookies y sin programas de terceros.

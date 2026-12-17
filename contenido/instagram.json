@@ -1,0 +1,1030 @@
+{
+ "leeme": "Todo lo que se publica en Instagram, con su día y su hora. Se dibuja con «npm run instagram» y «npm run reels», se comprueba con «npm run cola» y lo publica solo una tarea en la nube, en este orden. Cada dato sale de la web. Como mucho 5 etiquetas por texto.",
+ "perfil": {
+  "usuario": "ibraguimovstudio",
+  "alternativas": [
+   "ibraguimov.studio",
+   "ibraguimovstudio.es",
+   "ibraguimov_studio"
+  ],
+  "nombre": "Ibraguimov Studio, diseño web",
+  "categoria": "Diseñador web",
+  "biografia": "Webs, aplicaciones e IA para negocios\nPara que te encuentren en Google y ChatGPT\nPrecio cerrado por escrito\nMadrid y online. Cuéntame tu proyecto",
+  "correo": "hola@ibraguimovstudio.com",
+  "telefono": "+34 677 467 134",
+  "enlaces": [
+   [
+    "Cuéntame tu proyecto",
+    "https://ibraguimovstudio.com/?utm_source=instagram"
+   ],
+   [
+    "Escríbeme por WhatsApp",
+    "https://wa.me/34677467134?text=Hola%20Dody%2C%20vengo%20de%20Instagram.%20Necesito%3A"
+   ],
+   [
+    "Cuánto cuesta una web",
+    "https://ibraguimovstudio.com/blog/precios-diseno-web-espana-2026?utm_source=instagram"
+   ],
+   [
+    "Enlace de WhatsApp gratis",
+    "https://ibraguimovstudio.com/herramientas/enlace-whatsapp?utm_source=instagram"
+   ]
+  ]
+ },
+ "ritmo": {
+  "dias": "lunes, miércoles, viernes y domingo",
+  "hora": "20:00, hora de Madrid",
+  "sin_publicar": [
+   "2026-12-25",
+   "2027-01-06"
+  ]
+ },
+ "publicaciones": [
+  {
+   "id": "01-hola",
+   "fecha": "2026-12-17T19:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "persona",
+     "tema": "noche",
+     "titulo": "Hago webs y aplicaciones para <em>negocios</em>",
+     "texto": "Soy Dody. Así trabajo.",
+     "alt": "Dody Ibraguimov con traje azul. Texto: Hago webs y aplicaciones para negocios. Soy Dody. Así trabajo."
+    },
+    {
+     "t": "lista",
+     "tema": "noche",
+     "titulo": "Qué puedo hacer por ti",
+     "lista": [
+      "Páginas web y tiendas",
+      "Aplicaciones a medida",
+      "Inteligencia artificial y chatbots",
+      "Que te encuentren en Google y en ChatGPT",
+      "Vídeos y reels",
+      "Canales en directo las 24 horas"
+     ],
+     "alt": "Lista de servicios: páginas web y tiendas, aplicaciones a medida, inteligencia artificial y chatbots, posicionamiento en Google y ChatGPT, vídeos y reels, canales en directo las 24 horas."
+    },
+    {
+     "t": "proyectos",
+     "tema": "noche",
+     "titulo": "Puedes abrirlos hoy",
+     "nota": "Los paneles llevan datos de ejemplo",
+     "alt": "Capturas de cuatro proyectos publicados: DNI Growth, DNI Gym, DNI Directos y Corredera Gourmet."
+    },
+    {
+     "t": "pasos",
+     "tema": "crema",
+     "titulo": "Cómo trabajo",
+     "lista": [
+      "Me cuentas qué necesitas",
+      "Recibes el precio y el plazo por escrito",
+      "Ves el avance en un enlace",
+      "Se publica en tu dominio"
+     ],
+     "alt": "Cuatro pasos: me cuentas qué necesitas, recibes precio y plazo por escrito, ves el avance en un enlace y se publica en tu dominio."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "Cuéntame a qué te <em>dedicas</em>",
+     "texto": "Escríbeme por aquí o entra en",
+     "alt": "Texto: Cuéntame a qué te dedicas. Escríbeme por aquí o entra en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "Hola, soy Dody y esto es Ibraguimov Studio.\n\nHago páginas web, aplicaciones e inteligencia artificial para negocios, y me encargo de que te encuentren en Google y en ChatGPT.\n\nTrabajo solo. Hablas conmigo desde el primer mensaje hasta la entrega, y antes de empezar tienes el precio y el plazo por escrito.\n\n¿Tienes un negocio? Cuéntame en los comentarios a qué te dedicas.\n\n#diseñoweb #paginasweb #desarrolloweb #negocioslocales #madrid"
+  },
+  {
+   "id": "02-proyectos",
+   "fecha": "2026-12-17T19:30:00+01:00",
+   "tipo": "reel",
+   "reel": "proyectos",
+   "portada": 1.9,
+   "texto": "Cuatro proyectos que puedes abrir ahora mismo desde tu móvil:\n\nDNI Growth revisa una web y dice qué corregir primero. dnigrowth.com\nDNI Gym lleva la rutina, la comida y el progreso. dnigym.com\nDNI Directos mantiene canales emitiendo las 24 horas. dnidirectos.com\nCorredera Gourmet, la web y la tienda de un negocio de Madrid. correderamadrid.com\n\nLos tres primeros son míos. El cuarto, de un cliente. Los paneles que ves llevan datos de ejemplo.\n\n¿Cuál te gustaría ver por dentro?\n\n#diseñoweb #aplicaciones #desarrolloweb #madrid #negocios"
+  },
+  {
+   "id": "03-precios",
+   "fecha": "2026-12-18T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "crema",
+     "titulo": "La misma web puede costar <em>99 €</em> o <em>2.400 €</em>",
+     "texto": "He comparado 31 tarifas publicadas en España",
+     "alt": "Texto: La misma web puede costar 99 euros o 2.400 euros. He comparado 31 tarifas publicadas en España."
+    },
+    {
+     "t": "precios",
+     "tema": "crema",
+     "titulo": "Precio de partida",
+     "filas": [
+      [
+       "Página única",
+       149,
+       250,
+       950
+      ],
+      [
+       "Web de empresa",
+       99,
+       574,
+       2400
+      ],
+      [
+       "Tienda online",
+       249,
+       1588,
+       5445
+      ]
+     ],
+     "nota": "31 tarifas de 16 proveedores, consultadas el 15 de diciembre de 2026. El número grande es la mediana: la mitad cobra menos y la otra mitad, más.",
+     "alt": "Precios de partida. Página única: de 149 a 950 euros, mediana 250. Web de empresa: de 99 a 2.400, mediana 574. Tienda online: de 249 a 5.445, mediana 1.588. 31 tarifas de 16 proveedores españoles, 15 de diciembre de 2026."
+    },
+    {
+     "t": "lista",
+     "tema": "crema",
+     "titulo": "Pregunta esto antes de pagar",
+     "lista": [
+      "¿Quién escribe los textos?",
+      "¿A nombre de quién está el dominio?",
+      "¿Cuánto pago cada año?",
+      "¿El IVA está incluido?",
+      "¿Qué me llevo si me voy?"
+     ],
+     "alt": "Cinco preguntas antes de pagar una web: quién escribe los textos, a nombre de quién está el dominio, cuánto pago cada año, si el IVA está incluido y qué me llevo si me voy."
+    },
+    {
+     "t": "cifra",
+     "tema": "noche",
+     "cifra": "936 €",
+     "titulo": "Es lo que pagas en dos años por una cuota de 39 € al mes",
+     "texto": "Haz siempre la cuenta a dos años antes de firmar.",
+     "alt": "936 euros es lo que pagas en dos años por una cuota de 39 euros al mes."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "El estudio completo es <em>gratis</em>",
+     "texto": "Con la fuente de cada precio, en",
+     "alt": "Texto: El estudio completo es gratis, con la fuente de cada precio, en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "¿Cuánto cuesta una página web? Abrí una a una las tarifas que publican 16 proveedores españoles y apunté 31 precios.\n\nPara una web de empresa, la más barata empieza en 99 € y la más cara en 2.400 €. La mitad está por debajo de 574 €.\n\nEl nombre es el mismo, pero dentro no hay lo mismo. Por eso, antes de comparar precios, haz las cinco preguntas de la tercera imagen.\n\nEs una muestra pequeña y son precios «desde», consultados el 15 de diciembre de 2026. El estudio entero, con la fuente de cada precio, está en el enlace de mi perfil.\n\nGuárdalo para cuando te pasen un presupuesto.\n\n#preciosweb #diseñoweb #paginasweb #autonomos #pymes"
+  },
+  {
+   "id": "04-navidad",
+   "fecha": "2026-12-20T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "navidad",
+   "portada": 1.9,
+   "texto": "Tres cosas que se quedan sin hacer en diciembre y que tus clientes notan:\n\nEl horario de fiestas en tu ficha de Google. Si no lo pones, hay quien viene y encuentra la puerta cerrada.\nEl mensaje de ausencia de WhatsApp Business. Dice cuándo vuelves y nadie se queda esperando.\nEl teléfono y el horario en la parte de arriba de tu web, mirados desde un móvil.\n\nSon quince minutos y lo puedes hacer hoy. El horario y el mensaje del vídeo son de ejemplo.\n\n¿Cuál te faltaba?\n\n#navidad #negocioslocales #comerciolocal #googlemaps #whatsappbusiness"
+  },
+  {
+   "id": "05-corredera",
+   "fecha": "2026-12-21T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "movil",
+     "tema": "granate",
+     "titulo": "El pedido llega ya <em>escrito</em>",
+     "texto": "La tienda de Corredera Gourmet, en Madrid",
+     "img": "tomas/co/002",
+     "nota": "Pedido de ejemplo",
+     "alt": "Tienda de Corredera Gourmet en un móvil, con un jamón añadido al pedido. Texto: El pedido llega ya escrito."
+    },
+    {
+     "t": "movil",
+     "tema": "granate",
+     "titulo": "El cliente <em>elige</em>",
+     "texto": "Ve el precio y cómo lo quiere",
+     "img": "tomas/co/004",
+     "nota": "Pedido de ejemplo",
+     "alt": "Pedido de un jamón entero de 625 euros, con la opción de cortarlo a cuchillo y envasarlo al vacío."
+    },
+    {
+     "t": "movil",
+     "tema": "granate",
+     "titulo": "Dice cuándo lo <em>recoge</em>",
+     "texto": "Nombre, teléfono y fecha, en una pantalla",
+     "img": "tomas/co/009",
+     "nota": "Datos de ejemplo. La tienda cobra en el mostrador o en la entrega",
+     "alt": "Formulario del pedido con nombre, teléfono y fecha de recogida, y el botón Enviar pedido por WhatsApp. Datos de ejemplo."
+    },
+    {
+     "t": "chat",
+     "tema": "verde",
+     "titulo": "Y al negocio le <em>llega esto</em>",
+     "chat": [
+      "Quiero realizar la siguiente solicitud de encargo:",
+      "• 1x Jamón 5 Jotas, pieza entera",
+      "Importe orientativo: 625,00 €",
+      "Recogida en el establecimiento",
+      "Nombre: Marta (ejemplo)",
+      "Fecha: martes 23 por la tarde"
+     ],
+     "nota": "Mensaje de ejemplo, resumido",
+     "alt": "Mensaje de WhatsApp de ejemplo con el producto, el importe, la recogida, el nombre y la fecha."
+    },
+    {
+     "t": "cierre",
+     "tema": "granate",
+     "titulo": "¿Te llegan pedidos por <em>WhatsApp?</em>",
+     "texto": "Cuéntame cómo lo haces ahora o entra en",
+     "alt": "Texto: ¿Te llegan pedidos por WhatsApp? Cuéntame cómo lo haces ahora o entra en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "En Corredera Gourmet, el cliente elige en la web y el pedido sale hacia WhatsApp ya ordenado: qué quiere, cuánto suma, quién es y cuándo lo recoge.\n\nEl negocio solo tiene que confirmar. Nadie copia una lista a mano y nadie pregunta «¿cuánto era?».\n\nEs la web de un cliente y está publicada en correderamadrid.com. El pedido de las imágenes es de ejemplo.\n\n¿En tu negocio llegan los pedidos por WhatsApp? Cuéntame cómo lo haces ahora.\n\n#tiendaonline #whatsappbusiness #hosteleria #comerciolocal #madrid"
+  },
+  {
+   "id": "06-whatsapp",
+   "fecha": "2026-12-23T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "whatsapp",
+   "portada": 1.9,
+   "texto": "Cuando tu botón de WhatsApp abre un chat vacío, el cliente no sabe qué poner.\n\nCon esta herramienta escribes tu número y el mensaje, y te llevas dos cosas: un enlace para tu web y un código QR para el mostrador.\n\nEs gratis y no pide registro. Está en el enlace de mi perfil, en «Enlace de WhatsApp gratis».\n\n¿Qué mensaje pondrías en el tuyo?\n\n#whatsappbusiness #restaurantes #comerciolocal #autonomos #herramientasgratis"
+  },
+  {
+   "id": "07-musculos",
+   "fecha": "2026-12-27T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "musculos",
+   "portada": 1.2,
+   "texto": "Sentadilla, press de banca, dominadas y peso muerto. ¿Sabes qué trabaja cada uno?\n\nEn DNI Gym cada ejercicio tiene una figura en 3D que se mueve y enciende los músculos. La giras con el dedo para verla por detrás.\n\nHay 866 ejercicios. Es gratis, sin anuncios y se abre en el navegador: dnigym.com\n\nEs una aplicación mía. ¿Qué ejercicio quieres que enseñe en el próximo vídeo?\n\n#gimnasio #ejercicios #entrenamiento #fitness #rutinagym"
+  },
+  {
+   "id": "08-chatgpt",
+   "fecha": "2026-12-28T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "noche",
+     "titulo": "¿ChatGPT recomienda tu <em>negocio?</em>",
+     "texto": "SEO, GEO y AEO explicados con un ejemplo",
+     "obj": "3d/ia/04",
+     "alt": "Objeto 3D de cobre y azul. Texto: ¿ChatGPT recomienda tu negocio? SEO, GEO y AEO explicados con un ejemplo."
+    },
+    {
+     "t": "sigla",
+     "tema": "noche",
+     "titulo": "SEO",
+     "texto": "Que salgas en Google",
+     "busca": "fisioterapeuta en Chamberí",
+     "pie": "Y tu clínica sale en el mapa y entre los resultados.",
+     "alt": "SEO: que salgas en Google. Ejemplo: alguien busca fisioterapeuta en Chamberí y tu clínica sale en el mapa y entre los resultados."
+    },
+    {
+     "t": "sigla",
+     "tema": "noche",
+     "titulo": "AEO",
+     "texto": "Que tu web sea la respuesta",
+     "busca": "¿cuánto dura una sesión de fisioterapia?",
+     "pie": "Y Google enseña arriba una frase de tu página.",
+     "alt": "AEO: que tu web sea la respuesta. Ejemplo: alguien pregunta cuánto dura una sesión de fisioterapia y Google enseña arriba una frase de tu página."
+    },
+    {
+     "t": "sigla",
+     "tema": "noche",
+     "titulo": "GEO",
+     "texto": "Que la IA te nombre",
+     "busca": "recomiéndame un fisio para una lesión de corredor en Madrid",
+     "pie": "Y ChatGPT te incluye entre los que nombra, con un enlace.",
+     "alt": "GEO: que la IA te nombre. Ejemplo: alguien pide a ChatGPT un fisioterapeuta en Madrid y te incluye entre los que nombra."
+    },
+    {
+     "t": "pasos",
+     "tema": "crema",
+     "titulo": "Empieza hoy, gratis",
+     "lista": [
+      "Busca en Google site:tudominio.es y mira si faltan páginas",
+      "Completa tu ficha de Google",
+      "Contesta en tu web las diez preguntas que más te hacen",
+      "Pide una reseña a tus últimos clientes"
+     ],
+     "alt": "Cuatro pasos gratis: busca site:tudominio.es, completa tu ficha de Google, contesta en tu web las diez preguntas que más te hacen y pide una reseña a tus últimos clientes."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "¿Reviso la <em>tuya?</em>",
+     "texto": "Mándame tu web por mensaje o entra en",
+     "alt": "Texto: ¿Reviso la tuya? Mándame tu web por mensaje o entra en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "Tres siglas que suenan raras y significan algo sencillo:\n\nSEO: que salgas en Google.\nAEO: que Google use tu texto como respuesta.\nGEO: que ChatGPT y otros asistentes te puedan nombrar.\n\nComparten la base, así que casi todo el trabajo sirve para los tres. Y desconfía de quien te garantice el primer puesto: eso no lo decide nadie más que el buscador.\n\nEmpieza por los cuatro pasos de la quinta imagen. Son gratis.\n\n¿Has preguntado alguna vez a ChatGPT por lo que vendes? ¿Saliste?\n\n#seo #geo #aeo #posicionamientoweb #chatgpt"
+  },
+  {
+   "id": "09-rutina",
+   "fecha": "2026-12-30T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "figura",
+     "tema": "naranja",
+     "titulo": "Tu primera rutina de <em>gimnasio</em>",
+     "texto": "Tres días a la semana, unos 40 minutos",
+     "img": "tomas/f-sentadilla/112",
+     "alt": "Figura en 3D haciendo una sentadilla con los cuádriceps encendidos. Texto: Tu primera rutina de gimnasio. Tres días a la semana, unos 40 minutos."
+    },
+    {
+     "t": "tabla",
+     "tema": "naranja",
+     "titulo": "Día <em>A</em>",
+     "filas": [
+      [
+       "Sentadilla goblet",
+       "3 × 10-12"
+      ],
+      [
+       "Press de banca con mancuernas",
+       "3 × 8-12"
+      ],
+      [
+       "Jalón al pecho",
+       "3 × 10-12"
+      ],
+      [
+       "Puente de glúteo",
+       "3 × 15"
+      ],
+      [
+       "Elevaciones laterales",
+       "2 × 12-15"
+      ],
+      [
+       "Plancha",
+       "3 × 30 s"
+      ]
+     ],
+     "nota": "Descansa 90 segundos entre series; 60 en las elevaciones y 45 en la plancha",
+     "alt": "Día A: sentadilla goblet, 3 series de 10 a 12. Press de banca con mancuernas, 3 de 8 a 12. Jalón al pecho, 3 de 10 a 12. Puente de glúteo, 3 de 15. Elevaciones laterales, 2 de 12 a 15. Plancha, 3 de 30 segundos."
+    },
+    {
+     "t": "tabla",
+     "tema": "naranja",
+     "titulo": "Día <em>B</em>",
+     "filas": [
+      [
+       "Prensa de piernas",
+       "3 × 10-12"
+      ],
+      [
+       "Peso muerto rumano",
+       "3 × 10"
+      ],
+      [
+       "Press de hombro con mancuernas",
+       "3 × 10"
+      ],
+      [
+       "Remo sentado en polea",
+       "3 × 10-12"
+      ],
+      [
+       "Curl con mancuernas",
+       "2 × 12"
+      ],
+      [
+       "Tríceps en polea",
+       "2 × 12"
+      ],
+      [
+       "Dead bug",
+       "3 × 10 por lado"
+      ]
+     ],
+     "nota": "Descansa 90 segundos en los cuatro primeros, 60 en los brazos y 45 en el último",
+     "alt": "Día B: prensa de piernas, 3 series de 10 a 12. Peso muerto rumano, 3 de 10. Press de hombro con mancuernas, 3 de 10. Remo sentado en polea, 3 de 10 a 12. Curl con mancuernas, 2 de 12. Tríceps en polea, 2 de 12. Dead bug, 3 de 10 por lado."
+    },
+    {
+     "t": "lista",
+     "tema": "naranja",
+     "titulo": "Cómo <em>avanzar</em>",
+     "lista": [
+      "Alterna los días: A, B, A. La semana siguiente, B, A, B",
+      "Termina cada serie con una a tres repeticiones en reserva",
+      "Cuando llegues al tope en todas las series, sube el peso entre un 2,5 y un 5 %",
+      "Duerme de siete a nueve horas"
+     ],
+     "alt": "Cómo avanzar: alterna los días A y B, termina cada serie con una a tres repeticiones en reserva, sube el peso entre un 2,5 y un 5 por ciento cuando llegues al tope y duerme de siete a nueve horas."
+    },
+    {
+     "t": "movil",
+     "tema": "naranja",
+     "titulo": "Llévala en el <em>móvil</em>",
+     "texto": "Cada ejercicio, con su técnica y su descanso",
+     "img": "tomas/gy-rutina",
+     "alt": "La rutina Full Body para principiantes abierta en un móvil, en dnigym.com."
+    },
+    {
+     "t": "cierre",
+     "tema": "naranja",
+     "titulo": "Es <em>gratis</em>",
+     "texto": "Sin tarjeta y sin anuncios, en",
+     "dir": "dnigym.com",
+     "alt": "Texto: Es gratis, sin tarjeta y sin anuncios, en dnigym.com."
+    }
+   ],
+   "texto": "Si en enero vas a pisar un gimnasio por primera vez, empieza por algo sencillo: tres días, todo el cuerpo y unos 40 minutos.\n\nEs la rutina «Full Body para principiantes» de DNI Gym, una aplicación mía. Allí tienes la técnica de cada ejercicio y puedes apuntar los pesos. Gratis, en dnigym.com\n\nSi tienes una lesión o alguna enfermedad, consulta antes con un profesional.\n\nGuárdala para el primer día. ¿Cuál es el ejercicio que más respeto te da?\n\n#rutinagym #fullbody #principiantes #gimnasio #entrenamiento"
+  },
+  {
+   "id": "10-enero",
+   "fecha": "2027-01-01T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "enero",
+   "portada": 1.2,
+   "texto": "Feliz año. Si uno de tus propósitos es entrenar, empieza con algo que puedas cumplir.\n\nEn DNI Gym eliges un reto de 30 días, para hacer en casa y sin material, o una rutina con las series y los descansos ya puestos.\n\nEs gratis, sin tarjeta y sin anuncios: dnigym.com\n\nLa he creado yo. Si la pruebas, cuéntame qué le falta.\n\n#propositos2027 #retofitness #entrenarencasa #gimnasio #fitness"
+  },
+  {
+   "id": "11-pruebas",
+   "fecha": "2027-01-03T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "pruebas",
+   "portada": 1.9,
+   "texto": "Tres pruebas para tu web. Tardas un minuto y no necesitas saber de informática:\n\nÁbrela en el móvil sin wifi. ¿Tarda?\nBusca en Google site:tudominio.es. ¿Faltan páginas?\nPulsa tu botón de WhatsApp. ¿El mensaje ya está escrito?\n\nSi falla alguna, ya sabes por dónde empezar. Y si quieres, mándamela por mensaje y la miramos.\n\n¿Cuántas ha pasado la tuya?\n\n#paginasweb #seo #negocioslocales #autonomos #diseñoweb"
+  },
+  {
+   "id": "12-mensajes",
+   "fecha": "2027-01-04T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "verde",
+     "titulo": "Tu WhatsApp, con el mensaje <em>ya escrito</em>",
+     "texto": "Gratis y en un minuto",
+     "obj": "3d/hosteleria/04",
+     "alt": "Campana de camarero en 3D. Texto: Tu WhatsApp, con el mensaje ya escrito. Gratis y en un minuto."
+    },
+    {
+     "t": "chat",
+     "tema": "verde",
+     "titulo": "El cliente solo completa",
+     "chat": [
+      "Hola, quiero reservar una mesa.",
+      "Día:",
+      "Hora:",
+      "Personas:",
+      "Nombre:"
+     ],
+     "nota": "Ejemplo para un restaurante",
+     "alt": "Ejemplo de mensaje para un restaurante: Hola, quiero reservar una mesa. Día, hora, personas y nombre."
+    },
+    {
+     "t": "lista",
+     "tema": "crema",
+     "titulo": "Ponlo donde te buscan",
+     "lista": [
+      "En tu biografía de Instagram",
+      "En el botón de tu web",
+      "En tu ficha de Google",
+      "En el mostrador, con un código QR",
+      "En tu tarjeta y en tu firma"
+     ],
+     "alt": "Dónde poner el enlace: biografía de Instagram, botón de la web, ficha de Google, mostrador con código QR, tarjeta y firma."
+    },
+    {
+     "t": "lista",
+     "tema": "crema",
+     "titulo": "Mensajes que puedes copiar",
+     "lista": [
+      "Peluquería: «Hola, quiero pedir cita para:»",
+      "Tienda: «Hola, ¿tenéis este producto?»",
+      "Taller: «Hola, quiero presupuesto para mi coche. Modelo y año:»",
+      "Clínica: «Hola, quiero pedir una primera cita.»"
+     ],
+     "alt": "Mensajes de ejemplo para peluquería, tienda, taller y clínica."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "Créalo <em>gratis</em>",
+     "texto": "Sin registro, en el enlace de mi perfil o en",
+     "alt": "Texto: Créalo gratis, sin registro, en el enlace de mi perfil o en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "Cuatro mensajes de WhatsApp para copiar en tu negocio: peluquería, tienda, taller y clínica.\n\nSi el mensaje ya viene escrito, el cliente solo completa y envía. Y tú recibes el día, la hora y el nombre a la primera.\n\nHe hecho una herramienta gratuita que crea ese enlace y su código QR para el mostrador. No pide registro y no guarda tu número. Está en el enlace de mi perfil.\n\nSi tu negocio no está en la lista, dime cuál es y te escribo uno.\n\n#whatsappbusiness #hosteleria #restaurantes #comerciolocal #autonomos"
+  },
+  {
+   "id": "13-auditoria",
+   "fecha": "2027-01-08T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "auditoria",
+   "portada": 1.9,
+   "texto": "Escribes la dirección de tu web y te dice qué nota saca y qué arreglar primero.\n\nLa auditoría de DNI Growth es gratis, no pide registro y revisa hasta cinco páginas. En el vídeo la paso a la web de mi propio estudio, porque no iba a pedirte que probaras algo que yo no he probado.\n\nEs una aplicación mía: dnigrowth.com\n\nPon tu nota en los comentarios. Si es baja, te digo por dónde empezaría.\n\n#auditoriaseo #seo #paginasweb #pymes #marketingdigital"
+  },
+  {
+   "id": "14-web-o-app",
+   "fecha": "2027-01-10T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "noche",
+     "titulo": "¿Web o <em>aplicación?</em>",
+     "texto": "Tres preguntas para saber cuál necesitas",
+     "obj": "3d/software/04",
+     "alt": "Capas en 3D de cobre y azul. Texto: ¿Web o aplicación? Tres preguntas para saber cuál necesitas."
+    },
+    {
+     "t": "compara",
+     "tema": "crema",
+     "titulo": "No sirven para lo mismo",
+     "cols": [
+      [
+       "Web",
+       [
+        "Te encuentran en Google",
+        "Te escriben o te llaman",
+        "Entra cualquiera"
+       ]
+      ],
+      [
+       "Aplicación",
+       [
+        "Cada persona entra con su cuenta",
+        "Guarda reservas, avances o pagos",
+        "Vuelven a menudo"
+       ]
+      ]
+     ],
+     "alt": "Web: te encuentran en Google, te escriben o te llaman, entra cualquiera. Aplicación: cada persona entra con su cuenta, guarda reservas, avances o pagos, vuelven a menudo."
+    },
+    {
+     "t": "pasos",
+     "tema": "crema",
+     "titulo": "Hazte estas preguntas",
+     "lista": [
+      "¿La misma persona va a entrar muchas veces?",
+      "¿Tiene que guardar algo suyo?",
+      "¿Ya existe un programa que lo haga? Si te sirve, contrátalo"
+     ],
+     "alt": "Tres preguntas: si la misma persona va a entrar muchas veces, si tiene que guardar algo suyo y si ya existe un programa que lo haga."
+    },
+    {
+     "t": "compara",
+     "tema": "noche",
+     "titulo": "Por ejemplo",
+     "cols": [
+      [
+       "Web",
+       [
+        "Una clínica que quiere que le pidan cita",
+        "Una tienda de barrio que recibe encargos"
+       ]
+      ],
+      [
+       "Aplicación",
+       [
+        "Un entrenador que sigue a cuarenta clientes",
+        "Una empresa con técnicos en la calle"
+       ]
+      ]
+     ],
+     "alt": "Ejemplos de web: una clínica que quiere que le pidan cita y una tienda que recibe encargos. Ejemplos de aplicación: un entrenador con cuarenta clientes y una empresa con técnicos en la calle."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "¿Sigues con <em>dudas?</em>",
+     "texto": "Cuéntame tu idea por mensaje o entra en",
+     "alt": "Texto: ¿Sigues con dudas? Cuéntame tu idea por mensaje o entra en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "«Quiero una app» muchas veces significa «quiero una web que funcione bien en el móvil». Y cuesta bastante menos.\n\nSi quieres que te encuentren y te escriban, necesitas una web.\nSi la misma persona entra a menudo y guarda cosas suyas, necesitas una aplicación.\n\nMuchos negocios empiezan por la web y añaden después una zona privada. Suele ser lo más sensato, porque para entonces ya sabes qué te piden tus clientes.\n\n¿Cuál crees que necesitas tú?\n\n#aplicaciones #desarrollodeapps #diseñoweb #emprendedores #pymes"
+  },
+  {
+   "id": "15-directos",
+   "fecha": "2027-01-11T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "directos",
+   "portada": 2.3,
+   "texto": "¿Has visto esos canales de YouTube que emiten música a cualquier hora? No hay nadie despierto detrás.\n\nCon DNI Directos subes tus vídeos, eliges el horario y el directo empieza y termina solo. Tu ordenador puede estar apagado, y si algo falla te avisa.\n\nTiene un plan gratis para probar: dnidirectos.com. Es una aplicación mía y el panel del vídeo lleva datos de ejemplo.\n\n¿Qué pondrías en un canal que nunca se apaga?\n\n#youtube #directo24horas #streaming #creadoresdecontenido #twitch"
+  },
+  {
+   "id": "16-que-arreglar",
+   "fecha": "2027-01-13T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "lima",
+     "titulo": "Tu web tiene fallos. ¿Cuál va <em>primero?</em>",
+     "texto": "El orden que sigo yo",
+     "obj": "3d/seo/04",
+     "alt": "Lupa en 3D sobre una gráfica. Texto: Tu web tiene fallos. ¿Cuál va primero? El orden que sigo yo."
+    },
+    {
+     "t": "pasos",
+     "tema": "lima",
+     "titulo": "Este <em>orden</em>",
+     "lista": [
+      "Que Google pueda leerla",
+      "Que se abra bien en el móvil",
+      "Que diga qué vendes y dónde",
+      "Que escribirte cueste un toque"
+     ],
+     "alt": "Orden para arreglar una web: que Google pueda leerla, que se abra bien en el móvil, que diga qué vendes y dónde y que escribirte cueste un toque."
+    },
+    {
+     "t": "lista",
+     "tema": "lima",
+     "titulo": "Esto puede <em>esperar</em>",
+     "lista": [
+      "Cambiar el logotipo",
+      "Los vídeos de fondo",
+      "Un blog, si todavía no tienes una página por servicio",
+      "Estar en todas las redes"
+     ],
+     "alt": "Lo que puede esperar: cambiar el logotipo, los vídeos de fondo, un blog si todavía no tienes una página por servicio y estar en todas las redes."
+    },
+    {
+     "t": "movil",
+     "tema": "lima",
+     "titulo": "Así sale una <em>auditoría</em>",
+     "texto": "Es la de la web de este estudio",
+     "img": "tomas/au/022",
+     "nota": "Auditoría real del 17 de diciembre de 2026, sobre cinco páginas",
+     "alt": "Resultado de la auditoría de ibraguimovstudio.com en DNI Growth: 100 sobre 100 en técnica, SEO y GEO. 17 de diciembre de 2026, cinco páginas."
+    },
+    {
+     "t": "cierre",
+     "tema": "lima",
+     "titulo": "Mira la <em>tuya</em>",
+     "texto": "Gratis y sin registro, en",
+     "dir": "dnigrowth.com",
+     "alt": "Texto: Mira la tuya. Gratis y sin registro, en dnigrowth.com."
+    }
+   ],
+   "texto": "Una lista de cien fallos no ayuda a nadie. Lo útil es saber cuál va primero.\n\nSi Google no puede leer tu web, da igual lo bonita que sea. Si no se abre bien en el móvil, da igual lo que diga. Por eso empiezo siempre por ahí y dejo el logotipo para el final.\n\nDNI Growth, una aplicación mía, hace esa revisión gratis y te dice qué pesa más. Está en dnigrowth.com\n\n¿Qué es lo que más te preocupa de tu web ahora mismo?\n\n#seo #posicionamientoweb #paginasweb #pymes #marketingdigital"
+  },
+  {
+   "id": "17-precio",
+   "fecha": "2027-01-15T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "precio",
+   "portada": 3.4,
+   "texto": "¿Cuánto cuesta una web? En diciembre abrí las tarifas de 16 proveedores españoles y apunté 31 precios.\n\nPara una web de empresa, el precio de partida va de 99 € a 2.400 €. La mitad está por debajo de 574 €.\n\nCambian las páginas, los textos, las fotos y lo que la web tiene que hacer. Por eso, antes de comparar, haz las cuatro preguntas del vídeo.\n\nEs una muestra pequeña, del 15 de diciembre de 2026. Está entera, con la fuente de cada precio, en el enlace de mi perfil.\n\n¿Qué te han pedido a ti?\n\n#preciosweb #paginasweb #diseñoweb #autonomos #pymes"
+  },
+  {
+   "id": "18-app-gimnasio",
+   "fecha": "2027-01-17T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "figura",
+     "tema": "naranja",
+     "titulo": "Una app con el nombre de tu <em>gimnasio</em>",
+     "texto": "Cuándo compensa y cuándo no",
+     "img": "tomas/f-banca/060",
+     "alt": "Figura en 3D haciendo press de banca. Texto: Una app con el nombre de tu gimnasio. Cuándo compensa y cuándo no."
+    },
+    {
+     "t": "compara",
+     "tema": "crema",
+     "titulo": "Primero la web, después la app",
+     "cols": [
+      [
+       "Web",
+       [
+        "Te encuentran y se apuntan",
+        "Cuotas, horarios y clase de prueba",
+        "Casi siempre se empieza por aquí"
+       ]
+      ],
+      [
+       "App",
+       [
+        "Tus clientes entrenan y vuelven",
+        "Rutinas, progreso, reservas y avisos",
+        "Cuando ya tienes clientes fijos"
+       ]
+      ]
+     ],
+     "alt": "Web: te encuentran y se apuntan, con cuotas, horarios y clase de prueba. App: tus clientes entrenan y vuelven, con rutinas, progreso, reservas y avisos, cuando ya tienes clientes fijos."
+    },
+    {
+     "t": "movil",
+     "tema": "naranja",
+     "titulo": "Puedes <em>tocar</em> un ejemplo",
+     "texto": "DNI Gym, hecha por este estudio",
+     "img": "tomas/gy-biblio",
+     "alt": "Biblioteca de 866 ejercicios de DNI Gym en un móvil."
+    },
+    {
+     "t": "lista",
+     "tema": "crema",
+     "titulo": "Decide esto antes de pedir precio",
+     "lista": [
+      "¿Qué harán tus clientes dentro cada semana?",
+      "¿Quién pone las rutinas?",
+      "¿Las cuotas se cobran ahí?",
+      "¿Tiene que hablar con el programa que ya usas?"
+     ],
+     "alt": "Antes de pedir precio decide qué harán tus clientes dentro cada semana, quién pone las rutinas, si las cuotas se cobran ahí y si tiene que conectarse con el programa que ya usas."
+    },
+    {
+     "t": "cierre",
+     "tema": "naranja",
+     "titulo": "¿Tienes un <em>gimnasio?</em>",
+     "texto": "Cuéntame qué le pedirías o entra en",
+     "alt": "Texto: ¿Tienes un gimnasio? Cuéntame qué le pedirías o entra en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "Una aplicación propia no llena un gimnasio. La web sí ayuda a que te encuentren y se apunten, así que casi siempre va primero.\n\nLa aplicación compensa cuando ya tienes clientes fijos y quieres que vuelvan: su rutina, su progreso, la reserva de la clase.\n\nSi quieres ver cómo se siente una, abre dnigym.com en tu móvil. La he hecho yo y piensa qué partes querrías para los tuyos.\n\n¿Tienes un gimnasio o entrenas a otras personas? ¿Qué le pedirías?\n\n#entrenadorpersonal #gimnasio #appgimnasio #negociofitness #boxcrossfit"
+  },
+  {
+   "id": "19-pedido",
+   "fecha": "2027-01-18T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "pedido",
+   "portada": 1.9,
+   "texto": "«¿Cuánto era?» «¿Para qué día lo quería?» «¿A nombre de quién?»\n\nEn la tienda de Corredera Gourmet, el cliente contesta a todo eso antes de escribir. Elige, pone cuándo lo recoge, y al negocio le llega un mensaje ordenado.\n\nLa web es de un cliente y está en correderamadrid.com. El pedido del vídeo es de ejemplo y no se llegó a enviar.\n\n¿Qué preguntas repites tú todos los días?\n\n#whatsappbusiness #tiendaonline #comerciolocal #hosteleria #pedidosonline"
+  },
+  {
+   "id": "20-ficha-google",
+   "fecha": "2027-01-20T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "noche",
+     "titulo": "Tu ficha de Google, <em>bien puesta</em>",
+     "texto": "Es gratis y se hace en una tarde",
+     "obj": "3d/seo/10",
+     "alt": "Lupa en 3D. Texto: Tu ficha de Google, bien puesta."
+    },
+    {
+     "t": "pasos",
+     "tema": "crema",
+     "titulo": "Complétala en este orden",
+     "lista": [
+      "La categoría: lo que eres, no todo lo que haces",
+      "El horario, y también el de los festivos",
+      "Los servicios, uno a uno",
+      "Fotos tuyas, del sitio y del trabajo",
+      "El enlace a tu web"
+     ],
+     "alt": "Orden para completar la ficha de Google: categoría, horario y festivos, servicios uno a uno, fotos reales y enlace a tu web."
+    },
+    {
+     "t": "lista",
+     "tema": "noche",
+     "titulo": "Las <em>reseñas</em>",
+     "lista": [
+      "Pídelas cuando el cliente está contento",
+      "Manda el enlace directo por WhatsApp",
+      "Contesta a todas, también a las malas",
+      "No las compres ni des nada a cambio: Google lo prohíbe"
+     ],
+     "alt": "Reseñas: pídelas cuando el cliente está contento, manda el enlace directo por WhatsApp, contesta a todas y no las compres ni des nada a cambio, porque Google lo prohíbe."
+    },
+    {
+     "t": "lista",
+     "tema": "crema",
+     "titulo": "Si no tienes local",
+     "lista": [
+      "También puedes tener ficha si visitas a tus clientes",
+      "Se esconde la dirección y se pone la zona",
+      "No inventes un local: pueden suspenderla"
+     ],
+     "alt": "Si no tienes local: puedes tener ficha si visitas a tus clientes, se esconde la dirección y se pone la zona, y no inventes un local porque pueden suspenderla."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "¿La miramos <em>juntos?</em>",
+     "texto": "Mándame el nombre de tu negocio o entra en",
+     "alt": "Texto: ¿La miramos juntos? Mándame el nombre de tu negocio o entra en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "Cuando alguien busca «cerca de mí», lo primero que ve es el mapa. Y ahí manda tu ficha de Google, que es gratis.\n\nLa categoría es lo que más se descuida. Pon lo que eres, no todo lo que haces. Después, el horario con los festivos, los servicios uno a uno y fotos tuyas.\n\nCon las reseñas, paciencia: pídelas a clientes reales y contesta a todas. Ni las compres ni regales nada a cambio, porque Google lo prohíbe.\n\nGuárdalo y repasa la tuya esta semana. ¿Qué te falta?\n\n#googlemaps #seolocal #negocioslocales #comerciolocal #autonomos"
+  },
+  {
+   "id": "21-ia",
+   "fecha": "2027-01-22T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "chatgpt",
+   "portada": 3.8,
+   "texto": "Haz la prueba hoy: pregúntale a ChatGPT por lo que vendes, en tu ciudad, como lo haría un cliente.\n\nSi no sales, mira cuatro cosas: que tu web diga qué haces y dónde, que conteste a las dudas de tus clientes, que tu ficha de Google esté completa y que tengas reseñas reales.\n\nNadie puede garantizarte que te nombre. Quien te lo prometa, te engaña. Pero sí puedes ponérselo fácil.\n\n¿Qué te ha contestado? Cuéntamelo.\n\n#chatgpt #geo #inteligenciaartificial #seo #negocioslocales"
+  },
+  {
+   "id": "22-canal",
+   "fecha": "2027-01-24T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "noche",
+     "titulo": "Monta un canal que emita <em>24 horas</em>",
+     "texto": "Lo que necesitas antes de empezar",
+     "obj": "3d/streaming/04",
+     "alt": "Antena en 3D. Texto: Monta un canal que emita 24 horas. Lo que necesitas antes de empezar."
+    },
+    {
+     "t": "lista",
+     "tema": "noche",
+     "titulo": "Qué <em>emitir</em>",
+     "lista": [
+      "Tu música, para estudiar o trabajar",
+      "Paisajes y sonidos grabados por ti",
+      "Tus clases o tus charlas, en bucle",
+      "La programación de una radio o una asociación"
+     ],
+     "alt": "Qué emitir: tu música para estudiar o trabajar, paisajes y sonidos grabados por ti, tus clases o charlas en bucle y la programación de una radio o una asociación."
+    },
+    {
+     "t": "pasos",
+     "tema": "crema",
+     "titulo": "Antes de empezar",
+     "lista": [
+      "Activa los directos en YouTube: la primera vez puede tardar hasta 24 horas",
+      "Usa solo música e imágenes tuyas o con licencia",
+      "Iguala el volumen de todos los vídeos",
+      "Haz una lista larga, para que no se repita enseguida"
+     ],
+     "alt": "Antes de empezar: activa los directos en YouTube, que puede tardar hasta 24 horas; usa solo música e imágenes tuyas o con licencia; iguala el volumen y haz una lista larga."
+    },
+    {
+     "t": "movil",
+     "tema": "noche",
+     "titulo": "Y que emita <em>sin ti</em>",
+     "texto": "Con el ordenador apagado",
+     "img": "tomas/di/146",
+     "nota": "Panel real de DNI Directos, con datos de ejemplo",
+     "alt": "Calendario de DNI Directos en un móvil, con un directo programado cada día. Datos de ejemplo."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "Prueba con el plan <em>gratis</em>",
+     "texto": "YouTube, Twitch y Kick, desde",
+     "dir": "dnidirectos.com",
+     "alt": "Texto: Prueba con el plan gratis. YouTube, Twitch y Kick, desde dnidirectos.com."
+    }
+   ],
+   "texto": "Un canal que emite a todas horas parece cosa de empresas grandes. Con vídeos propios y un poco de orden lo puede tener una academia, un músico o una radio de barrio.\n\nLo más importante es que todo lo que emitas sea tuyo o tenga licencia. Es la causa más rápida de perder un canal.\n\nPara no dejar el ordenador encendido hice DNI Directos: subes los vídeos, pones el horario y emite solo. Tiene plan gratis en dnidirectos.com\n\n¿Qué emitirías tú?\n\n#youtube #directo24horas #streaming #musicos #creadoresdecontenido"
+  },
+  {
+   "id": "23-contigo",
+   "fecha": "2027-01-25T20:00:00+01:00",
+   "tipo": "foto",
+   "laminas": [
+    {
+     "t": "persona",
+     "tema": "noche",
+     "titulo": "Hablas conmigo, <em>de principio a fin</em>",
+     "texto": "Sin intermediarios y con el precio por escrito",
+     "alt": "Dody Ibraguimov. Texto: Hablas conmigo, de principio a fin. Sin intermediarios y con el precio por escrito."
+    }
+   ],
+   "texto": "Quien te responde el primer mensaje es quien hace tu web. Soy yo.\n\nNo tienes que contar lo mismo a tres personas. Antes de empezar recibes un documento con lo que voy a hacer, lo que cuesta, cuándo lo tienes y también lo que no está incluido.\n\nMientras trabajo ves el avance en un enlace. Y cuando está listo, se publica en tu dominio.\n\n¿Qué es lo que más te ha molestado al encargar una web o un trabajo parecido?\n\n#diseñoweb #freelance #desarrolloweb #madrid #negocios"
+  },
+  {
+   "id": "24-proceso",
+   "fecha": "2027-01-27T20:00:00+01:00",
+   "tipo": "reel",
+   "reel": "proceso",
+   "portada": 1.9,
+   "texto": "Así trabajo cuando me encargas una web:\n\nMe cuentas a qué te dedicas y qué quieres conseguir.\nRecibes por escrito el precio, el plazo y lo que no está incluido.\nVes cómo crece en un enlace privado, desde tu móvil.\nSe publica en tu dominio, a tu nombre.\n\nNada se añade a la factura sin tu visto bueno. Y hablas siempre conmigo.\n\n¿Qué web tienes en la cabeza? Cuéntamela en un mensaje.\n\n#diseñoweb #paginasweb #desarrolloweb #emprendedores #autonomos"
+  },
+  {
+   "id": "25-tu-web",
+   "fecha": "2027-01-29T20:00:00+01:00",
+   "tipo": "carrusel",
+   "laminas": [
+    {
+     "t": "portada",
+     "tema": "crema",
+     "titulo": "Si dejas de pagar, ¿de quién es tu <em>web?</em>",
+     "texto": "Compruébalo antes de que haga falta",
+     "alt": "Texto: Si dejas de pagar, ¿de quién es tu web? Compruébalo antes de que haga falta."
+    },
+    {
+     "t": "lista",
+     "tema": "crema",
+     "titulo": "Cuatro cosas que tienen que ser <em>tuyas</em>",
+     "lista": [
+      "El dominio, a tu nombre",
+      "Los textos y las fotos",
+      "La ficha de Google y la de Analytics",
+      "Las claves, guardadas por ti"
+     ],
+     "alt": "Cuatro cosas que tienen que ser tuyas: el dominio a tu nombre, los textos y las fotos, la ficha de Google y la de Analytics, y las claves guardadas por ti."
+    },
+    {
+     "t": "pasos",
+     "tema": "noche",
+     "titulo": "Míralo <em>hoy</em>",
+     "lista": [
+      "Busca la factura del dominio: ¿quién sale como titular?",
+      "Entra en tu ficha de Google: ¿eres propietario o solo administrador?",
+      "Lee tu contrato: ¿qué te llevas si te vas?"
+     ],
+     "alt": "Míralo hoy: busca quién sale como titular en la factura del dominio, mira si eres propietario de tu ficha de Google y lee en tu contrato qué te llevas si te vas."
+    },
+    {
+     "t": "portada",
+     "tema": "noche",
+     "titulo": "El dominio es lo que no se puede <em>rehacer</em>",
+     "texto": "Una web se vuelve a hacer. Una dirección que ya conocen tus clientes, no.",
+     "alt": "Texto: El dominio es lo que no se puede rehacer. Una web se vuelve a hacer. Una dirección que ya conocen tus clientes, no."
+    },
+    {
+     "t": "cierre",
+     "tema": "noche",
+     "titulo": "A tu nombre, y <em>por escrito</em>",
+     "texto": "Así lo hago yo. Te lo cuento en",
+     "alt": "Texto: A tu nombre, y por escrito. Así lo hago yo. Te lo cuento en ibraguimovstudio.com."
+    }
+   ],
+   "texto": "Es una pregunta incómoda, pero mejor hacerla ahora: si mañana dejas de pagar a quien te lleva la web, ¿qué te queda?\n\nEl dominio debería estar a tu nombre. Es tu dirección, la que sale en tus tarjetas y la que conocen tus clientes. Una web se rehace; un dominio perdido, no.\n\nYo contrato el dominio a nombre del cliente y dejo por escrito qué se lleva si se va.\n\nGuárdalo y míralo hoy. ¿Sabes a nombre de quién está el tuyo?\n\n#paginasweb #dominios #autonomos #pymes #diseñoweb"
+  }
+ ],
+ "historias": [
+  {
+   "id": "h1-proyectos",
+   "destacada": "Proyectos",
+   "obj": "3d/web/04",
+   "tema": "noche",
+   "titulo": "Abre y <em>prueba</em>",
+   "lista": [
+    "dnigrowth.com",
+    "dnigym.com",
+    "dnidirectos.com",
+    "correderamadrid.com"
+   ],
+   "pie": "Cuatro proyectos publicados"
+  },
+  {
+   "id": "h2-servicios",
+   "destacada": "Servicios",
+   "obj": "3d/ia/04",
+   "tema": "noche",
+   "titulo": "Qué <em>hago</em>",
+   "lista": [
+    "Webs y tiendas",
+    "Aplicaciones a medida",
+    "IA y chatbots",
+    "SEO, GEO y AEO",
+    "Vídeo y directos"
+   ],
+   "pie": "Para negocios de toda España"
+  },
+  {
+   "id": "h3-precio",
+   "destacada": "Precio",
+   "obj": "3d/software/04",
+   "tema": "crema",
+   "titulo": "Precio <em>cerrado</em>",
+   "lista": [
+    "Lo recibes por escrito",
+    "Dice qué incluye y qué no",
+    "Nada se añade sin tu visto bueno"
+   ],
+   "pie": "Antes de empezar"
+  },
+  {
+   "id": "h4-como-trabajo",
+   "destacada": "Así trabajo",
+   "obj": "3d/video/04",
+   "tema": "noche",
+   "titulo": "Ves el <em>avance</em>",
+   "lista": [
+    "Me cuentas",
+    "Lo acordamos por escrito",
+    "Lo ves crecer en un enlace",
+    "Se publica en tu dominio"
+   ],
+   "pie": "Sin sorpresas"
+  },
+  {
+   "id": "h5-contacto",
+   "destacada": "Contacto",
+   "obj": "3d/streaming/04",
+   "tema": "noche",
+   "titulo": "<em>Escríbeme</em>",
+   "lista": [
+    "WhatsApp 677 467 134",
+    "hola@ibraguimovstudio.com",
+    "ibraguimovstudio.com"
+   ],
+   "pie": "Citas online, en español"
+  },
+  {
+   "id": "h6-opiniones",
+   "destacada": "Opiniones",
+   "obj": "3d/seo/04",
+   "tema": "crema",
+   "titulo": "¿Has trabajado <em>conmigo?</em>",
+   "lista": [
+    "Cuéntalo en",
+    "ibraguimovstudio.com/opiniones"
+   ],
+   "pie": "Se publican las buenas y las malas"
+  }
+ ]
+}

@@ -8,7 +8,7 @@
   "preview_urls": false,
   "routes": [{ "pattern": "ibraguimovstudio.com", "custom_domain": true }],
   // Las imágenes, letras y programas se sirven directamente. Las páginas pasan por el programa para saber qué robots las leen.
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/*", "!/assets/*", "!/media/*", "!/fonts/*", "!/og/*"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/*", "!/assets/*", "!/media/*", "!/fonts/*", "!/og/*", "!/ig/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "ibraguimov-metricas", "database_id": "e66f6192-29bf-4715-94e0-3caf68efb1bf" }],
   // Totales de los otros proyectos para el panel. Es otro programa, sin dirección pública (worker/otros)
   "services": [{ "binding": "OTROS", "service": "ibraguimov-otros" }],

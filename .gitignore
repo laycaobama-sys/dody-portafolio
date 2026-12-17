@@ -15,3 +15,5 @@ panel-acceso.html
 # Borradores de Instagram y documentos del negocio: llevan datos personales o se vuelven a generar
 pack-instagram
 kit-negocio
+# Los vídeos de Instagram pesan mucho: se suben a la web, no a GitHub. Se crean con npm run reels
+public/ig/*.mp4
