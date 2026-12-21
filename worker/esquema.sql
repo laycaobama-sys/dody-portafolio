@@ -90,3 +90,29 @@ BEGIN SELECT RAISE(ABORT, 'factura terminada'); END;
 CREATE TRIGGER IF NOT EXISTS facturas_se_quedan BEFORE DELETE ON documentos
 WHEN OLD.numero IS NOT NULL AND OLD.tipo IN ('factura', 'rectificativa')
 BEGIN SELECT RAISE(ABORT, 'factura terminada'); END;
+-- Código de un solo uso para entrar con la clave corta desde un aparato nuevo. Se guarda su huella, no el código.
+CREATE TABLE IF NOT EXISTS codigos (
+  id TEXT PRIMARY KEY,
+  huella TEXT NOT NULL,
+  hasta INTEGER NOT NULL,
+  fallos INTEGER NOT NULL DEFAULT 0
+) WITHOUT ROWID;
+-- Campañas de temporada (Black Friday, Navidad…). Esta es la copia que manda: se envía a cada aplicación al guardarla.
+CREATE TABLE IF NOT EXISTS campanas (
+  id TEXT PRIMARY KEY,
+  plantilla TEXT NOT NULL,
+  nombre TEXT NOT NULL,
+  titular TEXT NOT NULL,
+  empieza INTEGER NOT NULL,
+  termina INTEGER NOT NULL,
+  apps TEXT NOT NULL,
+  encendida INTEGER NOT NULL DEFAULT 0,
+  cambiada TEXT NOT NULL
+) WITHOUT ROWID;
+-- Qué se ha encendido, apagado o cambiado en las campañas, y cuándo. No se borra.
+CREATE TABLE IF NOT EXISTS registro (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  cuando TEXT NOT NULL,
+  que TEXT NOT NULL,
+  detalle TEXT NOT NULL
+);

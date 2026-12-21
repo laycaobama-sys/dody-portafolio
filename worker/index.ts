@@ -7,14 +7,18 @@ import { inside, panel } from './panel';
 import { clean, langOf, published, reviews } from './resenas';
 import { review } from './revision';
 
-interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<unknown>; first<T>(): Promise<T | null> }
+interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<unknown>; first<T>(): Promise<T | null>; all<T = Record<string, unknown>>(): Promise<{ results: T[] }> }
 interface Limit { limit(o: { key: string }): Promise<{ success: boolean }> }
 export interface Env {
   ASSETS: { fetch(r: Request): Promise<Response> };
   DB: { prepare(q: string): Stmt; batch(s: Stmt[]): Promise<{ results?: Record<string, unknown>[] }[]> };
   LIMITE: Limit;
   LIMITE_OPINION: Limit;
-  OTROS?: { resumen(days: number): Promise<unknown> };
+  OTROS?: {
+    resumen(days: number): Promise<unknown>; aplicaciones(days: number): Promise<unknown>; limites(): Promise<unknown>; campanas(): Promise<unknown>;
+    campana(c: { id: string; name: string; headline: string; theme: string; percent: number; starts_at: number; ends_at: number; enabled: boolean }, en: Record<string, number>): Promise<unknown>;
+    borraCampana(id: string): Promise<void>;
+  };
   CORREO?: { send(m: { from: { email: string; name: string }; to: string; subject: string; text: string }): Promise<unknown> };
   /** Clave larga del archivo de acceso. También firma las sesiones. */
   PANEL_CLAVE?: string;
@@ -108,7 +112,7 @@ export default {
   async scheduled(_: unknown, env: Env): Promise<void> {
     const d = new Date();
     d.setUTCMonth(d.getUTCMonth() - 25);
-    await env.DB.batch([...['eventos', 'dims', 'revisiones', 'intentos'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))), clean(env)]);
+    await env.DB.batch([...['eventos', 'dims', 'revisiones', 'intentos'].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE dia < ?`).bind(today(d))), env.DB.prepare('DELETE FROM codigos WHERE hasta < ?').bind(Date.now()), clean(env)]);
     await review(env);
   },
 };

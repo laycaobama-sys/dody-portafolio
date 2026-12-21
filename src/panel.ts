@@ -240,13 +240,32 @@ async function load(quiet = false) {
   }
   if (!panel.hidden) timer = window.setTimeout(() => void load(true), 60_000);
 }
+const keyForm = $('[data-key]'), codeForm = $('[data-code]');
+let codeId = '';
+function ask(id: string) {
+  codeId = id; keyForm.hidden = true; codeForm.hidden = false; door.hidden = false;
+  notice.textContent = 'Es la primera vez que entras desde este aparato. Te acabo de mandar un código al correo: escríbelo aquí. Dura 10 minutos.';
+  $<HTMLInputElement>('#codigo').focus();
+}
+function back2key(say = 'Escribe tu clave para entrar.') { codeId = ''; codeForm.hidden = true; keyForm.hidden = false; notice.textContent = say; }
 async function enter(secret: string) {
   const r = await fetch('/panel/entrar', { method: 'POST', body: secret, credentials: 'same-origin' }).catch(() => null);
+  if (r?.status === 202) return ask(((await r.json()) as { codigo: string }).codigo);
   if (r?.ok) return load();
   door.hidden = false;
-  notice.textContent = r?.status === 401 ? 'Esa clave no es correcta.' : r?.status === 423 ? 'Demasiados intentos por hoy. Entra con tu archivo de acceso, o prueba mañana.' : 'No se ha podido comprobar la clave. Espera un minuto y prueba otra vez.';
+  notice.textContent = r?.status === 401 ? 'Esa clave no es correcta.' : r?.status === 423 ? 'Demasiados intentos por hoy. Entra con tu archivo de acceso, o prueba mañana.' : r?.status === 503 ? 'No se ha podido mandar el código al correo. Entra con tu archivo de acceso.' : 'No se ha podido comprobar la clave. Espera un minuto y prueba otra vez.';
 }
-$('[data-key]').addEventListener('submit', (e) => { e.preventDefault(); const i = $<HTMLInputElement>('#clave'), k = i.value.trim(); i.value = ''; void enter(k); });
+keyForm.addEventListener('submit', (e) => { e.preventDefault(); const i = $<HTMLInputElement>('#clave'), k = i.value.trim(); i.value = ''; void enter(k); });
+codeForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const i = $<HTMLInputElement>('#codigo'), codigo = i.value.replace(/\D/g, ''); i.value = '';
+  void fetch('/panel/codigo', { method: 'POST', body: JSON.stringify({ id: codeId, codigo }), credentials: 'same-origin' }).then((r) => {
+    if (r.ok) { back2key(); return load(); }
+    if (r.status === 410) return back2key('Ese código ya no vale: ha caducado o se ha fallado demasiadas veces. Escribe la clave otra vez y te mando otro.');
+    notice.textContent = r.status === 401 || r.status === 400 ? 'Ese código no es correcto. Mira el último correo que te ha llegado.' : 'No se ha podido comprobar. Espera un minuto y prueba otra vez.';
+  }, () => { notice.textContent = 'Sin conexión. Prueba otra vez en un momento.'; });
+});
+$('[data-code-back]').addEventListener('click', () => back2key());
 $('[data-out]').addEventListener('click', () => void fetch('/panel/salir', { method: 'POST' }).then(() => { panel.hidden = true; door.hidden = false; last = null; clearTimeout(timer); }));
 range.addEventListener('click', (e) => {
   const b = (e.target as Element).closest('button');
@@ -255,6 +274,7 @@ range.addEventListener('click', (e) => {
   last = null;
   for (const x of range.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
   void load();
+  if (vista() === 'aplicaciones') void ruta();
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !panel.hidden) void load(true); });
 let width = innerWidth, wait = 0;
@@ -262,18 +282,26 @@ addEventListener('resize', () => { if (innerWidth === width) return; width = inn
 
 if (/^(localhost|127\.)/.test(location.hostname)) $('.cima h1').textContent = 'Visitas (datos de prueba)';
 
-// ——— Visitas o documentos, según la dirección ———
-const negocio = $('[data-negocio]'), tabs = $('[data-tabs]');
-let lista: Promise<typeof import('./negocio/app')> | null = null;
+// ——— Visitas, aplicaciones, campañas o documentos, según la dirección ———
+const negocio = $('[data-negocio]'), apps = $('[data-apps]'), campanas = $('[data-campanas]'), tabs = $('[data-tabs]');
+let lista: Promise<typeof import('./negocio/app')> | null = null, deApps: Promise<typeof import('./panel-apps')> | null = null, deCamp: Promise<typeof import('./panel-campanas')> | null = null;
+const fuera = () => { panel.hidden = true; door.hidden = false; };
+type Vista = 'visitas' | 'aplicaciones' | 'campanas' | 'documentos';
+const vista = (): Vista => (/^#(documentos|clientes|mis-datos|guia)\b/.test(location.hash) ? 'documentos' : /^#aplicaciones\b/.test(location.hash) ? 'aplicaciones' : /^#campanas\b/.test(location.hash) ? 'campanas' : 'visitas');
 async function ruta() {
   if (panel.hidden) return;
-  const doc = /^#(documentos|clientes|mis-datos|guia)\b/.test(location.hash);
-  negocio.hidden = !doc; body.hidden = doc; range.hidden = doc; $('.pan__a').hidden = doc;
-  if (!doc) document.body.classList.remove('con-hojas', 'con-editor');
-  for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', String((a.getAttribute('href') === '#documentos') === doc));
-  if (!doc) { if (last) paint(last); return; }
-  lista ??= import('./negocio/app').then((m) => { m.monta(negocio, () => { panel.hidden = true; door.hidden = false; }); return m; });
-  try { await (await lista).muestra(location.hash); } catch { lista = null; negocio.textContent = 'No se ha podido abrir. Recarga la página.'; }
+  const v = vista();
+  negocio.hidden = v !== 'documentos'; apps.hidden = v !== 'aplicaciones'; campanas.hidden = v !== 'campanas'; body.hidden = v !== 'visitas';
+  range.hidden = v === 'documentos' || v === 'campanas'; $('.pan__a').hidden = v !== 'visitas';
+  if (v !== 'documentos') document.body.classList.remove('con-hojas', 'con-editor');
+  for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', String(a.getAttribute('href') === `#${v}`));
+  try {
+    if (v === 'visitas') { if (last) paint(last); return; }
+    if (v === 'aplicaciones') { deApps ??= import('./panel-apps'); await (await deApps).muestra(apps, days, fuera); return; }
+    if (v === 'campanas') { deCamp ??= import('./panel-campanas'); await (await deCamp).muestra(campanas, fuera); return; }
+    lista ??= import('./negocio/app').then((m) => { m.monta(negocio, fuera); return m; });
+    await (await lista).muestra(location.hash);
+  } catch { lista = deApps = deCamp = null; (v === 'aplicaciones' ? apps : v === 'campanas' ? campanas : negocio).textContent = 'No se ha podido abrir. Recarga la página.'; }
 }
 addEventListener('hashchange', () => void ruta());
 

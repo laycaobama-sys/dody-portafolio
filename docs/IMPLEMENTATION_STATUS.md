@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado el 16 de diciembre de 2026.
+Actualizado el 21 de diciembre de 2026.
 
 | Parte | Estado | Prueba |
 | --- | --- | --- |
@@ -27,6 +27,11 @@ Actualizado el 16 de diciembre de 2026.
 | SEO, GEO y AEO explicados en la portada, en su servicio y en una guía | Real | `npm run e2e`. Que suban las visitas no está demostrado: se medirá en el panel |
 | Panel privado `/panel`: visitas, opiniones y revisión | Real | Responde 200; sin la clave, los datos y las opiniones dan 401 |
 | Documentos en el panel: presupuestos, facturas, recibos, contratos, clientes, sello e IVA | Real | `tests/negocio.test.ts`: cuentas al céntimo, numeración sin saltos con pulsaciones a la vez, facturas cerradas y acceso con clave, sobre SQLite con las mismas tablas. Recorrido completo en Chrome a 1366 × 633 y 390 × 844, con los PDF revisados |
+| Entrada al panel con código al correo en aparatos nuevos | Real | `tests/web.test.ts`: código de 6 cifras, un solo uso, caduca, aparato reconocido después; en la web publicada `/panel/codigo` falso da 410 y sin origen 403 |
+| Pestaña Aplicaciones: usuarios, pagos, ingresos y avisos de las tres apps | Real | Consultas probadas una a una contra las tres bases de datos publicadas (21/12/2026). Sin la clave da 401. Pantalla revisada con datos de prueba a 1009 px y 375 px |
+| Pestaña Campañas: plantillas, precio final y encender o apagar | Parcial | `tests/campanas.test.ts` (fechas, medianoche de Madrid, topes). Tablas creadas en las tres bases. Pantalla revisada con datos de prueba. Sin encender nunca una campaña real: lo decide Dody |
+| Campañas dentro de DNI Directos | Real | `tests/campaign.test.ts` y `plan-margins` en su repositorio; publicado el 21/12/2026, `/v1/campaign` responde sin campaña |
+| Campañas dentro de DNI Growth | Real | `apps/api/test/campaign.test.ts` y sus 711 pruebas; publicado el 21/12/2026, `/api/v1/public/campaign` responde sin campaña |
 | Facturas con Verifactu | No hecho | Obligatorio para autónomos desde el 6/10/2028 |
 | Aviso de Google por la fecha de `/sobre-mi` | Parcial | Corregido; validación en Search Console iniciada el 15/12/2026, sin resultado todavía |
 | Lectura de páginas nuevas por Google | Parcial | Pedida el 15/12/2026 para /en, /fr, /de, el estudio de precios y posicionamiento; tope diario alcanzado. Mapa con 81 páginas reenviado a Google y Bing: el resto lo leerán solos |

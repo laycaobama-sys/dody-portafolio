@@ -22,13 +22,19 @@
     <input id="clave" type="password" autocomplete="current-password" required>
     <button type="submit">Entrar</button>
   </form>
+  <form data-code hidden>
+    <label for="codigo">Código del correo</label>
+    <input id="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <button type="submit">Comprobar</button>
+    <button type="button" class="puerta__otra" data-code-back>Volver a la clave</button>
+  </form>
   <p class="puerta__v"><a href="/">Volver a la web</a></p>
 </main>
 
 <div class="pan" data-panel hidden>
   <header class="pan__h">
     <a class="pan__m" href="/" aria-label="Ir a la web"><img src="/media/marca-96.webp" alt="" width="96" height="77"><span>Ibraguimov <em>Studio</em></span></a>
-    <nav class="pan__t" data-tabs aria-label="Secciones del panel"><a href="#visitas">Visitas</a><a href="#documentos">Documentos</a></nav>
+    <nav class="pan__t" data-tabs aria-label="Secciones del panel"><a href="#visitas">Visitas</a><a href="#aplicaciones">Aplicaciones</a><a href="#campanas">Campañas</a><a href="#documentos">Documentos</a></nav>
     <div class="rango" role="group" aria-label="Periodo" data-range>
       <button type="button" value="1">Hoy</button><button type="button" value="7">7 días</button><button type="button" value="30" aria-pressed="true">30 días</button><button type="button" value="90">90 días</button><button type="button" value="365">1 año</button>
     </div>
@@ -36,6 +42,8 @@
     <button type="button" class="pan__s" data-out>Salir</button>
   </header>
   <main class="neg" data-negocio hidden></main>
+  <main data-apps hidden aria-live="polite"></main>
+  <main data-campanas hidden></main>
   <main data-body>
     <section class="cima">
       <div class="cima__n">

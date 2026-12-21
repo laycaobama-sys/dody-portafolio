@@ -57,7 +57,23 @@ El plan para conseguir visitas está en [seo/](seo/STRATEGY.md), y lo que solo p
 
 ## Panel privado
 
-En https://ibraguimovstudio.com/panel están las visitas, las opiniones por comprobar, la revisión automática y los documentos del negocio. Se entra abriendo `panel-acceso.html` en este ordenador, o con el móvil leyendo su código QR. Ese archivo es la llave: no está en GitHub y no se debe enviar a nadie.
+En https://ibraguimovstudio.com/panel están las visitas, las opiniones por comprobar, la revisión automática, tus aplicaciones, las campañas de temporada y los documentos del negocio. Se entra abriendo `panel-acceso.html` en este ordenador, o con el móvil leyendo su código QR. Ese archivo es la llave: no está en GitHub y no se debe enviar a nadie.
+
+Con la clave corta, la primera vez en cada aparato llega un código de 6 cifras al correo (vale 10 minutos y 5 intentos). Después ese aparato queda reconocido un año.
+
+### Aplicaciones
+
+`/panel#aplicaciones`: usuarios, altas, quién paga, ingresos, avisos y uso de DNI Growth, DNI Directos y DNI Gym, sumados y por separado. Los lee `worker/otros` (sin dirección en internet) y solo llegan totales: ni correos ni nombres. Bloquear, borrar o cambiar el plan de una persona se hace en el panel de dueño de cada aplicación, que tiene su propia doble verificación: el botón «Abrir su panel de dueño» lleva a él.
+
+### Campañas
+
+`/panel#campanas`: Rebajas de enero, Verano, Vuelta al trabajo, Black Friday y Navidad, con sus fechas recomendadas. Se prepara una campaña, se ve el precio final de cada plan y se guarda apagada; los precios solo cambian al pulsar «Encender», y la campaña empieza y termina sola por fecha.
+
+- El descuento es solo para el primer pago de clientes nuevos, con un cupón de Stripe que crea cada aplicación.
+- DNI Directos nunca baja del precio fundador anual (el más bajo que ya pasa su prueba de margen); DNI Growth, como mucho un 50 %. DNI Gym es gratis y no lleva descuento.
+- Cada web enseña al lado el precio más bajo de los 30 días anteriores (Ley 7/1996, art. 20). Apagar una campaña que ya ha empezado la termina en ese momento.
+- Encender, apagar, guardar y borrar quedan apuntados en la tabla `registro` y llega un correo.
+- Plantillas y cálculo: `src/campanas.ts` (las mismas reglas que aplican las apps al cobrar).
 
 ### Documentos
 
@@ -71,7 +87,7 @@ Presupuestos, facturas, recibos, contratos y clientes, en `/panel#documentos`. S
 ## Qué funciona solo
 
 - **Cada madrugada** se comprueba que se abren todas las páginas, que los buscadores pueden leerlas y que las otras cuatro webs responden. Las páginas que han cambiado se comunican a Bing.
-- **Correo a Dody** solo si algo falla, cuando se arregla cuando llega una opinión nueva, cuando alguien entra en el panel con la clave corta y cuando cambia la cuenta bancaria de las facturas.
+- **Correo a Dody** solo si algo falla, cuando se arregla cuando llega una opinión nueva, cuando hace falta el código para entrar desde un aparato nuevo, cuando se enciende o apaga una campaña y cuando cambia la cuenta bancaria de las facturas.
 - **Opiniones** que no se publican: se borran sus datos a los 30 días.
 
 ## Instagram
