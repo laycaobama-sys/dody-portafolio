@@ -102,7 +102,7 @@ export function calcula(d: Datos, yo: Campos = {}): Cuentas {
   });
   const uno = (k: string) => { const c = centimos(v[k]); return c === null ? null : imp(c); };
   const tot = imp(base), mes = uno('mes_imp'), cam = uno('cam_imp'), r = centimos(v.rec_imp), rec = r === null ? null : imp(-Math.abs(r));
-  const precio = (x: Importe | null, tras = '') => (!x ? '' : con ? `**${euros(x.base)}${tras} más IVA**, ${euros(x.total)} en total` : motivo === 'aparte' || !motivo ? `**${euros(x.base)}${tras}** más el IVA que corresponda` : `**${euros(x.base)}${tras}**, sin IVA`);
+  const precio = (x: Importe | null, tras = '') => (!x ? '' : con ? `**${euros(x.base)}${tras} más IVA**, ${euros(x.total)} en total` : motivo === 'aparte' || !motivo ? `**${euros(x.base)}${tras}**, sin IVA (el que corresponda por ley se suma en la factura)` : `**${euros(x.base)}${tras}**, sin IVA`);
 
   // Qué se cobra en esta factura: las líneas escritas, un pago del presupuesto, el mes o un cambio
   const que = v.fac_que || 'libre', ref = v.pre_num ? ` del presupuesto ${v.pre_num}` : '', de = v.titulo ? `: ${v.titulo}` : '', tramo = tramos[Number(que)];

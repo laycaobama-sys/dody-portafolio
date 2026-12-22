@@ -99,6 +99,7 @@ describe('cobrar a plazos y sin estar de alta', () => {
     expect(p).toContain('no tiene permanencia'); expect(p).not.toMatch(/recargo|permanencia de doce meses/);
     for (const t of ['condiciones', 'politica'] as const) { const h = hoja(t, datos({ cli_tipo: 'particular', hora: '40' }), YO, {}); expect(h, t).not.toMatch(/recargo|permanencia de doce meses|primer pago no se devuelve/); expect(hoja(t, datos({ hora: '40' }), YO, {}), t).toMatch(/recargo fijo de 50 €[\s\S]*|permanencia de doce meses/); }
   });
+  it('un contrato sin IVA lo dice y no deja el impuesto a cargo del estudio', () => expect(hoja('acuerdo', datos({ iva_modo: 'sin', iva_motivo: 'aparte' }), YO, {})).toContain('sin IVA (el que corresponda por ley se suma en la factura)'));
   it('una factura en borrador sin IVA enseña que falta elegirlo', () => expect(hoja('factura', datos({ iva_modo: 'sin' }), YO, {})).toContain('Por elegir'));
 });
 
