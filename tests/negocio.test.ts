@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../worker/index';
-import { calcula, centimos, falta, ibanBien, modoIva, MOTIVOS, nifBien, resumen, TIPOS, type Campos, type Datos, type Tipo } from '../src/negocio/cuentas';
+import { calcula, centimos, falta, ibanBien, limite, modoIva, MOTIVOS, nifBien, resumen, TIPOS, type Campos, type Datos, type Tipo } from '../src/negocio/cuentas';
 import { hoja, mensajes } from '../src/negocio/hojas';
 import { DOCS } from '../src/negocio/textos';
 import { sello } from '../src/negocio/sello';
@@ -70,6 +70,36 @@ describe('hojas', () => {
     expect(hoja('presupuesto', d, YO, { numero: 'P2026-001' })).not.toContain('class="hueco"');
     expect(hoja('recibo', d, YO, { numero: 'C2026-001' })).not.toContain('class="hueco"');
   });
+});
+
+describe('cobrar a plazos y sin estar de alta', () => {
+  it('todo vence dentro del plazo y nunca después del último día del mes', () => {
+    expect([['2026-12-22', 7], ['2026-12-22', 30], ['2026-12-31', 7], ['2027-02-10', 60], ['2028-02-10', 60], ['', 7]].map(([a, b]) => limite(a as string, b as number))).toEqual(['2026-12-29', '2026-12-31', '2026-12-31', '2027-02-28', '2028-02-29', '']);
+    expect(resumen('solicitud', datos({ fac_fecha: '2026-12-22', fac_dias: '30' })).vence).toBe('2026-12-31');
+  });
+  it('sin el alta en Hacienda no se termina una factura, pero sí un recibo o una solicitud', () => {
+    const yo = { ...YO, alta: 'no' };
+    expect(falta('factura', datos(), yo).map((x) => x[0])).toEqual(['yo_alta']);
+    expect(falta('factura', datos(), { ...YO, alta: 'si' })).toEqual([]);
+    for (const t of ['recibo', 'solicitud'] as const) expect(falta(t, datos({ iva_modo: 'sin', cli_nif: '' }), yo), t).toEqual([]);
+  });
+  it('la solicitud dice que no es una factura y no habla de IVA ni de retención', () => {
+    const h = hoja('solicitud', datos({ iva_modo: 'sin', ret: '15', fac_fecha: '2026-12-22', fac_dias: '30', fac_pago: 'Como siempre' }), YO, { numero: 'S2026-001' });
+    expect(h).toContain('no es una factura'); expect(h).toContain('1.000,00 €'); expect(h).toContain('31 de diciembre de 2026');
+    expect(h).not.toMatch(/IVA|IRPF|class="hueco"/);
+  });
+  it('un recibo puede decir el mes sin inventar el día', () => {
+    const h = hoja('recibo', datos({ iva_modo: 'sin', cob_f: '2026-12-22', cob_texto: 'noviembre de 2026', cob_nota: 'Quedan dos pagos.' }), YO, { numero: 'C2026-001', marca: 'pagado' });
+    expect(h).toMatch(/Fecha del pago<\/th><td>noviembre de 2026/); expect(h).toMatch(/Fecha del recibo<\/th><td>22 de diciembre de 2026/); expect(h).toContain('Quedan dos pagos.');
+    expect(h).not.toContain('22/12/2026'); expect(h).not.toContain('class="hueco"');
+  });
+  it('la permanencia y el recargo son solo para empresas', () => {
+    const v = { mes_imp: '60', mes_desde: '2026-11-01', con_fecha: '2026-12-22' }, e = hoja('contrato-mantenimiento', datos(v), YO, {}), p = hoja('contrato-mantenimiento', datos({ ...v, cli_tipo: 'particular' }), YO, {});
+    expect(e).toContain('permanencia de doce meses'); expect(e).toContain('31 de octubre de 2027'); expect(e).toContain('recargo fijo de 50 €');
+    expect(p).toContain('no tiene permanencia'); expect(p).not.toMatch(/recargo|permanencia de doce meses/);
+    for (const t of ['condiciones', 'politica'] as const) { const h = hoja(t, datos({ cli_tipo: 'particular', hora: '40' }), YO, {}); expect(h, t).not.toMatch(/recargo|permanencia de doce meses|primer pago no se devuelve/); expect(hoja(t, datos({ hora: '40' }), YO, {}), t).toMatch(/recargo fijo de 50 €[\s\S]*|permanencia de doce meses/); }
+  });
+  it('una factura en borrador sin IVA enseña que falta elegirlo', () => expect(hoja('factura', datos({ iva_modo: 'sin' }), YO, {})).toContain('Por elegir'));
 });
 
 /** D1 de verdad por debajo (SQLite), con las mismas tablas y los mismos cierres que en producción. */

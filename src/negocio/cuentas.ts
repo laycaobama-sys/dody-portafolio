@@ -24,7 +24,9 @@ export const TIPOS = {
   factura: { serie: 'F', num: 'fac_num', fecha: 'fac_fecha', fija: true },
   rectificativa: { serie: 'R', num: 'rec_num', fecha: 'rec_fecha', fija: true },
   recibo: { serie: 'C', num: 'cob_num', fecha: 'cob_f' },
-  'contrato-proyecto': { fecha: 'con_fecha' }, 'contrato-marco': { fecha: 'con_fecha' }, 'contrato-mantenimiento': { fecha: 'con_fecha' },
+  // Pide un pago sin ser factura: usa las mismas casillas de precio y fechas
+  solicitud: { serie: 'S', num: 'sol_num', fecha: 'fac_fecha' },
+  'contrato-proyecto': { fecha: 'con_fecha' }, 'contrato-marco': { fecha: 'con_fecha' }, 'contrato-mantenimiento': { fecha: 'con_fecha' }, acuerdo: { fecha: 'con_fecha' },
   condiciones: { fecha: '' }, politica: { fecha: '' }, particulares: { fecha: '' }, ficha: { fecha: '' },
   cambio: { fecha: 'cam_f' }, entrega: { fecha: 'ent_f' }, datos: { fecha: 'con_fecha' }, retencion: { fecha: 'con_fecha' },
 } as const satisfies Record<string, { serie?: string; num?: string; fecha: string; fija?: boolean }>;
@@ -66,6 +68,8 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 export const dia = (iso = '') => { if (!ISO.test(iso)) return ''; const [y, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m! - 1]} de ${y}`; };
 export const corta = (iso = '') => (ISO.test(iso) ? iso.split('-').reverse().join('/') : '');
 export const suma = (iso = '', n: string | number = 0) => { if (!ISO.test(iso) || !Number.isFinite(Number(n))) return ''; const t = new Date(`${iso}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + Number(n)); return t.toISOString().slice(0, 10); };
+/** Todo se paga dentro del plazo y, como muy tarde, el último día del mes en que se pide. */
+export const limite = (iso = '', dias: string | number = 0): string => { const f = suma(iso, dias); if (!f) return ''; const [y, m] = iso.split('-').map(Number), fin = new Date(Date.UTC(y!, m!, 0, 12)).toISOString().slice(0, 10); return f < fin ? f : fin; };
 const pct = (c: number, p: number) => Math.round((c * p) / 100);
 
 export const PLANES: Record<string, [number, string][]> = {
@@ -84,7 +88,7 @@ export const modoIva = (v: Campos): { con: boolean; motivo: string } => {
 
 export function calcula(d: Datos, yo: Campos = {}): Cuentas {
   const v: Campos = { ...yo, ...d.v }, tipo = v.cli_tipo ?? '', { con, motivo } = modoIva(v);
-  const ivaP = con ? Number(v.iva_tipo) || 21 : 0, retP = tipo === 'empresa' && motivo !== 'aparte' ? Number(v.ret) || 0 : 0;
+  const ivaP = con ? Number(v.iva_tipo) || 21 : 0, retP = tipo === 'empresa' && (con || (motivo && motivo !== 'aparte')) ? Number(v.ret) || 0 : 0;
   const imp = (b: number): Importe => { const iva = pct(b, ivaP), ret = pct(b, retP); return { base: b, iva, total: b + iva, ret, pagar: b + iva - ret }; };
   const filas = d.lineas.filter((x) => x.c.trim() || x.p.trim()).map((x): Fila => { const q = Number(x.q.replace(',', '.')) || 1, p = centimos(x.p); return { c: x.c.trim(), q, p, t: p === null ? null : Math.round(p * q) }; });
   const bruto = filas.reduce((a, x) => a + (x.t ?? 0), 0), dto = pct(bruto, Math.min(100, Math.max(0, Number((v.dto ?? '').replace(',', '.')) || 0))), hay = filas.some((x) => x.t !== null), base = bruto - dto;
@@ -112,17 +116,19 @@ export function calcula(d: Datos, yo: Campos = {}): Cuentas {
 
   const t: Campos = {
     ...v,
-    pre_fechaT: dia(v.pre_fecha), pre_valido: dia(suma(v.pre_fecha, v.pre_dias)), fecha_contrato: dia(v.con_fecha), mes_inicio: dia(v.mes_desde), cam_fechaT: dia(v.cam_f), ent_fechaT: dia(v.ent_f), ent_garantia: dia(suma(v.ent_f, v.garantia)),
+    pre_fechaT: dia(v.pre_fecha), pre_valido: dia(suma(v.pre_fecha, v.pre_dias)), fecha_contrato: dia(v.con_fecha), mes_inicio: dia(v.mes_desde), mes_fin: dia(doce(v.mes_desde)), cam_fechaT: dia(v.cam_f), ent_fechaT: dia(v.ent_f), ent_garantia: dia(suma(v.ent_f, v.garantia)),
     base_txt: hay ? euros(base) : '', total_txt: hay ? euros(tot.total) : '', precio: precio(hay ? tot : null), precio_mes: precio(mes, ' al mes'), precio_cambio: precio(cam),
     precio_corto: !hay ? '' : con ? `${euros(tot.total)}, IVA incluido` : motivo === 'aparte' ? `${euros(base)} más IVA` : euros(base),
     hora_txt: euroTexto(v.hora), mes_txt: mes ? euros(mes.base) : '', cam_base: cam ? euros(cam.base) : '', cam_dias: v.cam_dias ? (/^\d+$/.test(v.cam_dias) ? `${v.cam_dias} ${v.cam_dias === '1' ? 'día' : 'días'}` : v.cam_dias) : '',
-    fac_total: fac ? euros2(fac.pagar) : '', fac_fechaT: dia(v.fac_fecha), fac_vence: dia(suma(v.fac_fecha, v.fac_dias)), fac_opT: dia(v.fac_op), concepto: fac ? fac.l.map((x) => x.c).filter(Boolean).join(' · ') : '',
+    fac_total: fac ? euros2(fac.pagar) : '', fac_fechaT: dia(v.fac_fecha), fac_vence: dia(limite(v.fac_fecha, v.fac_dias)), fac_opT: dia(v.fac_op), concepto: fac ? fac.l.map((x) => x.c).filter(Boolean).join(' · ') : '',
     rec_fechaT: dia(v.rec_fecha), rec_de_fecha: dia(v.rec_de_f), rec_nota: rec ? `Importe que devuelvo al Cliente: **${euros2(-rec.pagar)}**.` : '',
-    cob_fecha: dia(v.cob_f), cob_pendiente: !fac || !tramo ? '' : faltan ? `Queda pendiente del presupuesto: ${euros2(faltan)}.` : 'Con este pago queda abonado todo el presupuesto.',
+    cob_fecha: v.cob_texto?.trim() || dia(v.cob_f), cob_fT: dia(v.cob_f), cob_pendiente: v.cob_nota?.trim() ? v.cob_nota : !fac || !tramo ? '' : faltan ? `Queda pendiente del presupuesto: ${euros2(faltan)}.` : 'Con este pago queda abonado todo el presupuesto.',
     trato: v.cli_trato || ((v.cli_contacto || (tipo === 'particular' ? v.cli_nombre : '')) ?? '').trim().split(' ')[0]!,
   };
   return { t, tipo, ivaP, retP, motivo, filas, bruto, dto, hay, tot, tramos, fac, rec, cam, mes };
 }
+/** El último día de una permanencia de doce meses. */
+const doce = (iso = '') => (ISO.test(iso) ? suma(`${Number(iso.slice(0, 4)) + 1}${iso.slice(4) === '-02-29' ? '-03-01' : iso.slice(4)}`, -1) : '');
 const euroTexto = (s?: string) => { const c = centimos(s); return c === null ? '' : euros(c); };
 
 /** Letra o cifra de control de un NIF, NIE o CIF español. No dice que exista, solo que está bien escrito. */
@@ -147,17 +153,18 @@ export function falta(tipo: Tipo, d: Datos, yo: Campos): [campo: string, que: st
   pide('cli_tipo', 'qué tipo de cliente es'); pide('cli_nombre', 'nombre del cliente');
   const fiscal = tipo === 'factura' || tipo === 'rectificativa';
   if (fiscal) {
+    if (v.alta === 'no') o.push(['yo_alta', 'darte de alta en Hacienda (cuando lo estés, cámbialo en Mis datos)']);
     pide('cli_nif', 'NIF del cliente'); pide('cli_domicilio', 'dirección del cliente');
     pide('yo_nombre', 'tu nombre (en Mis datos)'); pide('yo_nif', 'tu NIF (en Mis datos)'); pide('yo_domicilio', 'tu dirección (en Mis datos)');
     if (!c.ivaP && !MOTIVOS[c.motivo]?.factura) o.push(['iva_motivo', 'por qué va sin IVA']);
     if (c.motivo === 'otro') pide('iva_texto', 'el texto que explica por qué va sin IVA');
   }
   if (tipo === 'presupuesto') { pide('titulo', 'nombre del trabajo'); if (!c.hay || c.tot.base <= 0) o.push(['lineas', 'un precio']); }
-  if (tipo === 'factura' || tipo === 'recibo') {
+  if (tipo === 'factura' || tipo === 'recibo' || tipo === 'solicitud') {
     if (!c.fac || c.fac.base <= 0) o.push(['lineas', 'un precio']);
     else if (c.fac.l.some((x) => !x.c || x.t === null)) o.push(['lineas', 'el concepto y el precio de cada línea']);
   }
-  if (tipo === 'factura' && (v.fac_pago || 'Transferencia') === 'Transferencia' && !ibanBien(v.yo_iban ?? '')) o.push(['yo_iban', 'tu número de cuenta (en Mis datos)']);
+  if ((tipo === 'factura' || tipo === 'solicitud') && (v.fac_pago || 'Transferencia') === 'Transferencia' && !ibanBien(v.yo_iban ?? '')) o.push(['yo_iban', 'tu número de cuenta (en Mis datos)']);
   if (tipo === 'rectificativa') { pide('rec_de', 'qué factura corriges'); pide('rec_de_f', 'la fecha de esa factura'); pide('rec_motivo', 'el motivo'); if (!c.rec?.base) o.push(['rec_imp', 'el importe']); }
   return o;
 }
@@ -165,9 +172,9 @@ export function falta(tipo: Tipo, d: Datos, yo: Campos): [campo: string, que: st
 /** Lo que se enseña en la lista de documentos, sacado del propio documento. */
 export function resumen(tipo: Tipo, d: Datos, yo: Campos = {}) {
   const c = calcula(d, yo), v = d.v, f = regla(tipo).fecha;
-  const importe = tipo === 'rectificativa' ? c.rec?.pagar : tipo === 'factura' || tipo === 'recibo' ? c.fac?.pagar : tipo === 'cambio' ? c.cam?.total : tipo === 'contrato-mantenimiento' ? c.mes?.total : tipo === 'presupuesto' || tipo === 'contrato-proyecto' ? (c.hay ? c.tot.total : undefined) : undefined;
+  const importe = tipo === 'rectificativa' ? c.rec?.pagar : tipo === 'factura' || tipo === 'recibo' || tipo === 'solicitud' ? c.fac?.pagar : tipo === 'cambio' ? c.cam?.total : tipo === 'contrato-mantenimiento' ? c.mes?.total : tipo === 'presupuesto' || tipo === 'contrato-proyecto' || tipo === 'acuerdo' ? (c.hay ? c.tot.total : undefined) : undefined;
   return {
     nombre: (v.cli_nombre ?? '').trim(), titulo: (v.titulo || (c.fac?.l[0]?.c ?? '')).trim().slice(0, 200), fecha: (f && v[f]) || '',
-    vence: tipo === 'factura' ? suma(v.fac_fecha, v.fac_dias) : tipo === 'presupuesto' ? suma(v.pre_fecha, v.pre_dias) : '', importe: importe ?? null,
+    vence: tipo === 'factura' || tipo === 'solicitud' ? limite(v.fac_fecha, v.fac_dias) : tipo === 'presupuesto' ? suma(v.pre_fecha, v.pre_dias) : '', importe: importe ?? null,
   };
 }

@@ -30,11 +30,11 @@ const Orden = z.discriminatedUnion('accion', [
   z.object({ accion: z.literal('cliente'), id: id.optional(), datos: campos(CLIENTE) }),
   z.object({ accion: z.literal('borrar-cliente'), ids }),
   z.object({ accion: z.literal('ajustes'), datos: campos(AJUSTES) }),
-  z.object({ accion: z.literal('serie'), letra: z.enum(['P', 'F', 'R', 'C']), ultimo: z.number().int().min(0).max(99999) }),
+  z.object({ accion: z.literal('serie'), letra: z.enum(['P', 'F', 'R', 'C', 'S']), ultimo: z.number().int().min(0).max(99999) }),
 ]);
 
-const ESTADOS: Partial<Record<Tipo, string[]>> = { presupuesto: ['hecho', 'aceptado', 'rechazado'], factura: ['hecho', 'cobrada'], rectificativa: ['hecho'], recibo: ['hecho'] };
-const COLUMNAS = 'id, tipo, numero, estado, cuando, origen, nombre, titulo, fecha, vence, importe, sello, marca, borrado, rev, creado, cambiado';
+const ESTADOS: Partial<Record<Tipo, string[]>> = { presupuesto: ['hecho', 'aceptado', 'rechazado'], factura: ['hecho', 'cobrada'], rectificativa: ['hecho'], recibo: ['hecho'], solicitud: ['hecho', 'cobrada'] };
+const COLUMNAS = 'id, tipo, numero, estado, cuando, origen, nombre, titulo, fecha, vence, importe, sello, marca, borrado, rev, creado, cambiado, json_extract(datos, \'$.v.fac_num\') AS fac_num';
 interface Fila { id: string; tipo: Tipo; numero: string | null; estado: string; sello: number; marca: string; borrado: string | null; datos: string; rev: number }
 
 const leerAjustes = async (env: Env): Promise<Campos> => JSON.parse((await env.DB.prepare("SELECT valor FROM ajustes WHERE clave = 'yo'").first<{ valor: string }>())?.valor ?? '{}') as Campos;

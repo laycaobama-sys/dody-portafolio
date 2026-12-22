@@ -54,6 +54,7 @@
 .doc .suma tbody .fin>*{font-weight:700;font-size:13pt;line-height:1.2;color:#FFF5EA;border:0;padding:9pt 10pt;box-shadow:0 0 0 .4pt var(--t)}
 .doc .suma .fin{background:var(--t)}
 .doc .cierre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:22pt;align-items:start;margin-top:12pt;break-inside:avoid}
+.doc .cierre+p{margin-top:14pt}
 .doc .cierre .suma{width:100%;margin-top:0}
 .doc .cobro{border:.8pt solid var(--l);border-radius:5pt;padding:10pt 12pt 6pt}
 .doc .cobro table{margin:0;width:100%;min-width:0;font-size:9.2pt}

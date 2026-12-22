@@ -79,8 +79,11 @@ Con la clave corta, la primera vez en cada aparato llega un código de 6 cifras 
 
 Presupuestos, facturas, recibos, contratos y clientes, en `/panel#documentos`. Se guardan solos mientras se escriben y salen en PDF con el logotipo, con los sellos que elijas y con o sin IVA.
 
-- El número lo pone el servidor al terminar: `F2026-001`, `P2026-001`, `C2026-001` y `R2026-001`. Una factura terminada no se puede cambiar, tampoco directamente en la base de datos: se corrige con una rectificativa.
+- El número lo pone el servidor al terminar: `F2026-001`, `P2026-001`, `C2026-001`, `S2026-001` y `R2026-001`. Una factura terminada no se puede cambiar, tampoco directamente en la base de datos: se corrige con una rectificativa.
 - Sellos: el del estudio y un segundo con fecha (recibido, pagado, aceptado, entregado, copia o anulado). Se pone uno, los dos o ninguno, también en documentos ya terminados.
+- Solicitud de pago (`S`): pide un cobro sin ser factura, y lo dice. Cuenta en «Por cobrar» hasta que se cobra o tiene su factura. Acuerdo de pago en plazos: para un trabajo ya hecho que se paga por partes.
+- «Alta en Hacienda», en «Mis datos»: con «Todavía no», ni el panel ni el servidor dejan terminar facturas ni rectificativas.
+- Condiciones del 22 de diciembre de 2026: todo vence, como muy tarde, el último día del mes. A empresas, recargo de 50 € por pago tardío, primer pago sin devolución y un año de permanencia en los servicios mensuales. A particulares no se les aplica ninguna de las tres, porque la ley de consumidores no las permite o las anularía un juez.
 - Eliminar: cualquier documento va a la papelera y se puede recuperar. Para siempre se elimina todo menos las facturas terminadas; de esas, solo la última de su serie si no está cobrada ni tiene otros documentos detrás, y su número queda libre. Lo comprueban el servidor y la base de datos, y queda apuntado en `registro`.
 - Las bases que ya existían se ponen al día una vez con los archivos de `worker/migraciones/`.
 - Los datos de Dody y de sus clientes solo están en la base de datos. En este repositorio no hay ninguno.
