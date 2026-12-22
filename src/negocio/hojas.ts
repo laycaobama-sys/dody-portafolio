@@ -1,5 +1,5 @@
 /** Convierte las plantillas y las cuentas en hojas A4 listas para imprimir. Todo lo que escribe una persona pasa por `esc`. */
-import { calcula, corta, euros2, MOTIVOS, type Campos, type Cuentas, type Datos, type Fila, type Importe, type Tipo } from './cuentas';
+import { calcula, corta, euros2, MARCAS, MOTIVOS, parteMarca, type Campos, type Cuentas, type Datos, type Fila, type Importe, type Tipo } from './cuentas';
 import { sello } from './sello';
 import { C, DOCS, GUIA, MENSAJES, type Plantilla } from './textos';
 
@@ -17,7 +17,7 @@ export const HUECOS: Record<string, [string, string?]> = {
 const hueco = (k: string, n = HUECOS[k]?.[0] ?? k) => `<span class="hueco" data-k="${esc(HUECOS[k]?.[1] ?? k)}">${esc(n)}</span>`;
 
 /** Lo que cambia de una hoja a otra sin ser parte de las cuentas. */
-export interface Opciones { sello?: boolean; numero?: string | null }
+export interface Opciones { sello?: boolean; marca?: string; numero?: string | null }
 type V = Cuentas & { o: Opciones; doc: Plantilla };
 const val = (v: V, k: string) => (v.t[k]?.trim() ? esc(v.t[k]) : hueco(k));
 /** En un documento ya terminado, lo que no se rellenó desaparece. En un borrador se ve el hueco. */
@@ -35,7 +35,10 @@ function totales(v: V, x: Importe | null, bruto: number, dto: number, fin: strin
 }
 const cobro = (v: V) => { const p = v.t.fac_pago || 'Transferencia';
   return `<div class="cobro"><h3>Cómo pagar</h3>${filas([['Forma de pago', esc(p)], ...(p === 'Transferencia' ? [['Cuenta (IBAN)', `<b class="iban">${val(v, 'yo_iban')}</b>`], ['Titular', val(v, 'yo_nombre')]] as [string, string][] : p === 'Bizum' ? [['Teléfono', val(v, 'yo_tel')]] as [string, string][] : []), ['Concepto', v.o.numero ? esc(v.o.numero) : 'Número de esta factura']])}</div>`; };
-const marca = (v: V, banda = '') => (v.o.sello ? sello(v.t.yo_nif, banda) : '');
+/** El segundo sello de un documento, con su fecha. En un recibo, si no se dice otra, es la del pago. */
+export const segundoSello = (m = '', nif = '', porDefecto = '') => { const [k, f] = parteMarca(m), x = MARCAS[k]; return x ? sello(nif, x.n.toUpperCase(), corta(f || porDefecto), x.tinta) : ''; };
+/** Los sellos del documento: el del estudio, el segundo, los dos o ninguno. */
+const sellos = (v: V) => { const l = [v.o.sello ? sello(v.t.yo_nif) : '', segundoSello(v.o.marca, v.t.yo_nif, v.doc.id === 'recibo' ? v.t.cob_f : '')].filter(Boolean); return l.length ? `<span class="sellos${l.length > 1 ? ' sellos--dos' : ''}">${l.join('')}</span>` : ''; };
 const firma = (titulo: string, nombre: string, extra = '', dentro = '') => `<td>${titulo}<span class="sitio">${dentro}</span><b>${nombre}</b>${extra}</td>`;
 const firmaCliente = (v: V, t: string) => firma(t, v.tipo === 'particular' || (v.o.numero && !v.t.cli_contacto) ? val(v, 'cli_nombre') : val(v, 'cli_contacto'), v.tipo !== 'particular' && v.t.cli_nombre && (v.t.cli_contacto || !v.o.numero) ? `<br>${esc(v.t.cli_nombre)}` : '');
 const firmas = (...td: string[]) => `<table class="firmas"><tbody><tr>${td.join('')}</tr></tbody></table>`;
@@ -64,11 +67,11 @@ const BLOQUES: Record<string, (v: V) => string> = {
   menciones: (v) => { const m = v.ivaP ? '' : v.motivo === 'otro' ? esc(v.t.iva_texto ?? '') : enLinea(MOTIVOS[v.motivo]?.mencion ?? '', v); return m ? `<p class="mencion">${m}</p>` : ''; },
   ficha: () => rayas('Nombre y apellidos, o razón social', 'Nombre comercial, si tienes', 'NIF o CIF', 'Dirección con código postal y ciudad', 'Persona que firma y su cargo'),
   ficha2: () => rayas('Persona de contacto', 'Correo para el proyecto', 'Correo para las facturas', 'Teléfono o WhatsApp'),
-  firmas: (v) => firmas(firma('Por el Estudio', val(v, 'yo_nombre'), '', marca(v)), firmaCliente(v, 'Por el Cliente')),
-  'firmas-presupuesto': (v) => firmas(firma('Por el Estudio', val(v, 'yo_nombre'), '', marca(v)), firmaCliente(v, 'Acepto el presupuesto. Firma y fecha')),
+  firmas: (v) => firmas(firma('Por el Estudio', val(v, 'yo_nombre'), '', sellos(v)), firmaCliente(v, 'Por el Cliente')),
+  'firmas-presupuesto': (v) => firmas(firma('Por el Estudio', val(v, 'yo_nombre'), '', sellos(v)), firmaCliente(v, 'Acepto el presupuesto. Firma y fecha')),
   'firma-cliente': (v) => firmas(firmaCliente(v, 'Firma del Cliente'), firma('Fecha', '')),
-  'firma-estudio': (v) => firmas(firma('Firmado', val(v, 'yo_nombre'), '', marca(v, v.doc.id === 'recibo' ? 'PAGADO' : '')), '<td></td>'),
-  'solo-sello': (v) => (v.o.sello ? `<div class="solo-sello">${marca(v)}</div>` : ''),
+  'firma-estudio': (v) => firmas(firma('Firmado', val(v, 'yo_nombre'), '', sellos(v)), '<td></td>'),
+  'solo-sello': (v) => { const s = sellos(v); return s && `<div class="solo-sello">${s}</div>`; },
   'hueco-firma': () => '<div class="firmas"><span class="sitio"></span></div>',
 };
 
@@ -113,7 +116,7 @@ const filtro = (p: Plantilla | null, tipo: string): Filtro => (p?.emp ? { emp: t
 /** Una hoja completa. Mientras no tiene número, se ve que es un borrador. */
 export function hoja(id: Tipo, d: Datos, yo: Campos, o: Opciones): string {
   const doc = DOCS.find((x) => x.id === id)!, c = calcula(d, yo), v: V = { ...c, o, doc }, con = ['presupuesto', 'factura', 'rectificativa', 'recibo'].includes(id);
-  return `<article class="doc ${id}${doc.clausulas ? ' largo' : ''}">${cabecera(`ibraguimovstudio.com<br>${val(v, 'yo_email')}<br>${val(v, 'yo_tel')}`)}<h1>${esc(doc.t)}${con ? (o.numero ? ` <span class="n">${esc(o.numero)}</span>` : ' <span class="borrador">Borrador</span>') : ''}</h1>${doc.sub && (c.t.titulo || !doc.sub.includes('titulo')) ? `<p class="sub">${enLinea(doc.sub, v)}</p>` : ''}${cuerpo(doc.md, v, filtro(doc, c.tipo), !!doc.clausulas)}</article>`;
+  return `<article class="doc ${id}${doc.clausulas ? ' largo' : ''}">${cabecera(`ibraguimovstudio.com<br>${val(v, 'yo_email')}<br>${val(v, 'yo_tel')}`)}<h1>${esc(doc.t)}${con ? (o.numero ? ` <span class="n">${esc(o.numero)}</span>` : ' <span class="borrador">Borrador</span>') : ''}</h1>${doc.sub && (c.t.titulo || !doc.sub.includes('titulo')) ? `<p class="sub">${enLinea(doc.sub, v)}</p>` : ''}${cuerpo(doc.md, v, filtro(doc, c.tipo), !!doc.clausulas)}${doc.sello ? '' : BLOQUES['solo-sello']!(v)}</article>`;
 }
 export const guia = () => `<article class="doc guia">${cabecera('Solo para ti')}<h1>Cómo cobrar, paso a paso</h1>${cuerpo(GUIA, null, { emp: true, par: true })}</article>`;
 

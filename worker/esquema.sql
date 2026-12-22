@@ -72,6 +72,8 @@ CREATE TABLE IF NOT EXISTS documentos (
   vence TEXT NOT NULL DEFAULT '',
   importe INTEGER,
   sello INTEGER NOT NULL DEFAULT 0,
+  marca TEXT NOT NULL DEFAULT '',
+  borrado TEXT,
   datos TEXT NOT NULL,
   rev INTEGER NOT NULL DEFAULT 1,
   creado TEXT NOT NULL,
@@ -83,12 +85,17 @@ CREATE TABLE IF NOT EXISTS series (
   serie TEXT PRIMARY KEY,
   n INTEGER NOT NULL
 ) WITHOUT ROWID;
--- Una factura terminada no se cambia ni se borra, ni siquiera por un fallo del programa. Se corrige con una rectificativa.
+-- `sello`: el del estudio. `marca`: el segundo sello, con su fecha («pagado:2026-12-22»). `borrado`: cuándo fue a la papelera.
+-- Una factura terminada no se cambia, ni siquiera por un fallo del programa. Se corrige con una rectificativa.
 CREATE TRIGGER IF NOT EXISTS facturas_fijas BEFORE UPDATE OF tipo, numero, nombre, titulo, fecha, vence, importe, datos ON documentos
 WHEN OLD.numero IS NOT NULL AND OLD.tipo IN ('factura', 'rectificativa')
 BEGIN SELECT RAISE(ABORT, 'factura terminada'); END;
+-- La única que se puede eliminar es la última de su serie, si está en la papelera, sin cobrar y sin nada que dependa de ella: así nunca queda un hueco.
 CREATE TRIGGER IF NOT EXISTS facturas_se_quedan BEFORE DELETE ON documentos
-WHEN OLD.numero IS NOT NULL AND OLD.tipo IN ('factura', 'rectificativa')
+WHEN OLD.numero IS NOT NULL AND OLD.tipo IN ('factura', 'rectificativa') AND NOT (
+  OLD.borrado IS NOT NULL AND OLD.estado = 'hecho'
+  AND EXISTS (SELECT 1 FROM series WHERE serie || '-' || printf('%03d', n) = OLD.numero)
+  AND NOT EXISTS (SELECT 1 FROM documentos WHERE origen = OLD.id AND numero IS NOT NULL))
 BEGIN SELECT RAISE(ABORT, 'factura terminada'); END;
 -- Código de un solo uso para entrar con la clave corta desde un aparato nuevo. Se guarda su huella, no el código.
 CREATE TABLE IF NOT EXISTS codigos (
@@ -109,7 +116,7 @@ CREATE TABLE IF NOT EXISTS campanas (
   encendida INTEGER NOT NULL DEFAULT 0,
   cambiada TEXT NOT NULL
 ) WITHOUT ROWID;
--- Qué se ha encendido, apagado o cambiado en las campañas, y cuándo. No se borra.
+-- Qué se ha encendido, apagado o cambiado en las campañas, y qué documentos se han eliminado, y cuándo. No se borra.
 CREATE TABLE IF NOT EXISTS registro (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   cuando TEXT NOT NULL,

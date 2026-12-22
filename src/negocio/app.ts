@@ -1,20 +1,24 @@
 /** Sección «Documentos» del panel. Guarda sola mientras se escribe; los números y las cuentas definitivas los pone el servidor. */
 import './documento.css';
 import './app.css';
-import { calcula, corta, euros, euros2, falta, ibanBien, modoIva, MOTIVOS, nifBien, regla, resumen, type Campos, type Datos, type Tipo } from './cuentas';
+import { calcula, corta, euros, euros2, falta, ibanBien, MARCAS, modoIva, MOTIVOS, nifBien, parteMarca, regla, resumen, type Campos, type Datos, type Tipo } from './cuentas';
 import { APARTADOS, CLIENTE, MIS_DATOS, SUGERENCIAS, type Casilla } from './casillas';
-import { esc, guia, hoja, mensajes } from './hojas';
+import { esc, guia, hoja, mensajes, segundoSello } from './hojas';
 import { sello } from './sello';
 import { DOCS } from './textos';
 
-interface Ficha { id: string; tipo: Tipo; numero: string | null; estado: string; cuando: string | null; origen: string | null; nombre: string; titulo: string; fecha: string; vence: string; importe: number | null; sello: boolean; rev: number; creado: string }
+interface Ficha { id: string; tipo: Tipo; numero: string | null; estado: string; cuando: string | null; origen: string | null; nombre: string; titulo: string; fecha: string; vence: string; importe: number | null; sello: boolean; marca: string; borrado: string | null; rev: number; creado: string }
 interface Todo { hoy: string; yo: Campos; documentos: Ficha[]; clientes: { id: string; datos: Campos }[]; series: Record<string, number> }
-interface Abierto { id: string; rev: number; tipo: Tipo; numero: string | null; estado: string; origen: string | null; sello: boolean; d: Datos }
+interface Abierto { id: string; rev: number; tipo: Tipo; numero: string | null; estado: string; origen: string | null; sello: boolean; marca: string; borrado: string | null; d: Datos }
 
 let raiz: HTMLElement, fuera: () => void, T: Todo | null = null, E: Abierto | null = null, filtro = 'todos', busca = '', otro = '';
+/** Documentos marcados en la lista, para eliminarlos o recuperarlos juntos. */
+const elegidos = new Set<string>();
 const $ = <X extends HTMLElement = HTMLElement>(s: string) => raiz.querySelector<X>(s);
 const nombre = (t: Tipo) => DOCS.find((x) => x.id === t)!.n;
-const fija = (e: Abierto) => !!(e.numero && regla(e.tipo).fija);
+const esFactura = (x: { tipo: Tipo; numero: string | null }) => !!(x.numero && regla(x.tipo).fija);
+/** No se puede escribir en ella: es una factura terminada o está en la papelera. */
+const fija = (e: Abierto) => esFactura(e) || !!e.borrado;
 const ir = (h: string) => { location.hash = h; };
 const nuevoId = () => crypto.randomUUID();
 const copia = (d: Datos): Datos => structuredClone(d);
@@ -29,14 +33,26 @@ async function pide<X>(cuerpo?: object, busqueda = ''): Promise<X> {
   if (!r.ok) throw new Aviso(String(j.error ?? 'fallo'), j);
   return j as X;
 }
-const DICE: Record<string, string> = { red: 'No hay conexión. Lo último que has escrito no está guardado.', cambiado: 'Este documento se ha cambiado en otro aparato. Ábrelo otra vez desde la lista.', terminado: 'Esta factura ya está terminada y no se puede cambiar.', iban: 'Ese número de cuenta no es correcto. Revísalo.', clave: 'La sesión ha caducado. Vuelve a entrar.', empezada: 'Ya hay documentos con esa numeración este año.' };
+const DICE: Record<string, string> = { red: 'No hay conexión. Lo último que has escrito no está guardado.', cambiado: 'Este documento se ha cambiado en otro aparato. Ábrelo otra vez desde la lista.', terminado: 'Esta factura ya está terminada y no se puede cambiar.', iban: 'Ese número de cuenta no es correcto. Revísalo.', clave: 'La sesión ha caducado. Vuelve a entrar.', empezada: 'Ya hay documentos con esa numeración este año.', papelera: 'Este documento está en la papelera. Recupéralo para cambiarlo.' };
+const ICONO = (d: string) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const CUBO = ICONO('M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'), VUELVE = ICONO('M4 9h10a6 6 0 0 1 0 12h-3M4 9l4-4M4 9l4 4');
+const son = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 let reloj = 0;
-function di(t: string, mal = false) { const n = $('[data-dice]')!; n.textContent = t; n.className = `dice${mal ? ' mal' : ''}`; n.hidden = !t; clearTimeout(reloj); if (t) reloj = window.setTimeout(() => { n.hidden = true; }, mal ? 9000 : 3500); }
+function di(t: string, mal = false, deshacer?: () => Promise<unknown>) {
+  const n = $('[data-dice]')!; n.textContent = t; n.className = `dice${mal ? ' mal' : ''}`; n.hidden = !t; clearTimeout(reloj);
+  if (deshacer) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Deshacer'; b.onclick = () => { b.disabled = true; void deshacer().catch(falla); }; n.append(b); }
+  if (t) reloj = window.setTimeout(() => { n.hidden = true; }, mal || deshacer ? 9000 : 3500);
+}
 const falla = (e: unknown) => { const a = e instanceof Aviso ? e : null; if (!a) console.error(e); di(DICE[a?.que ?? ''] ?? 'Algo ha fallado. Prueba otra vez en un momento.', true); };
 const recarga = async () => { T = await pide<Todo>(); };
 
 // ——— Lista ———
-const FILTROS: [string, string, (t: Tipo) => boolean][] = [['todos', 'Todos', () => true], ['presupuesto', 'Presupuestos', (t) => t === 'presupuesto'], ['factura', 'Facturas', (t) => t === 'factura' || t === 'rectificativa'], ['recibo', 'Recibos', (t) => t === 'recibo'], ['otros', 'Contratos y otros', (t) => !regla(t).serie]];
+const vivos = () => T!.documentos.filter((x) => !x.borrado);
+const deben = (x: Ficha) => x.tipo === 'factura' && x.estado === 'hecho' && resta(x) > 0, vencida = (x: Ficha) => deben(x) && x.vence < T!.hoy, sinRespuesta = (x: Ficha) => x.tipo === 'presupuesto' && x.estado === 'hecho' && x.vence >= T!.hoy;
+const cobrada = (x: Ficha) => x.tipo === 'factura' && x.estado === 'cobrada' && !!x.cuando?.startsWith(T!.hoy.slice(0, 4));
+const FILTROS: [string, string, (x: Ficha) => boolean][] = [['todos', 'Todos', () => true], ['presupuesto', 'Presupuestos', (x) => x.tipo === 'presupuesto'], ['factura', 'Facturas', (x) => x.tipo === 'factura' || x.tipo === 'rectificativa'], ['recibo', 'Recibos', (x) => x.tipo === 'recibo'], ['otros', 'Contratos y otros', (x) => !regla(x.tipo).serie]];
+/** Las cifras de arriba también filtran la lista. Salen solo de lo que hay apuntado en estos documentos. */
+const CIFRAS: [string, string, (x: Ficha) => boolean][] = [['deben', 'Por cobrar', deben], ['vencida', 'Vencido', vencida], ['cobrada', 'Cobrado este año', cobrada], ['espera', 'Presupuestos sin respuesta', sinRespuesta]];
 const dias = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 /** Lo que queda por cobrar de una factura, descontando las rectificativas que salieron de ella. */
 const resta = (x: Ficha) => (x.importe ?? 0) + T!.documentos.reduce((a, r) => a + (r.tipo === 'rectificativa' && r.numero && r.origen === x.id ? r.importe ?? 0 : 0), 0);
@@ -48,20 +64,69 @@ function estado(x: { tipo: Tipo; estado: string; vence: string; id?: string }): 
   return x.estado === 'firmado' ? ['Firmado', 'bien'] : ['Terminado', 'bien'];
 }
 function pintaLista() {
-  const D = T!.documentos, debe = D.filter((x) => x.tipo === 'factura' && x.estado === 'hecho' && resta(x) > 0), esperan = D.filter((x) => x.tipo === 'presupuesto' && x.estado === 'hecho' && x.vence >= T!.hoy).length;
-  const frase = [debe.length ? `Te deben <b>${euros2(debe.reduce((a, x) => a + resta(x), 0))}</b> en ${debe.length} ${debe.length === 1 ? 'factura' : 'facturas'}.` : '', esperan ? `${esperan} ${esperan === 1 ? 'presupuesto espera' : 'presupuestos esperan'} respuesta.` : ''].filter(Boolean).join(' ');
-  const sinDatos = !T!.yo.yo_nombre || !T!.yo.yo_nif || !T!.yo.yo_domicilio, sinCuenta = !T!.yo.yo_iban;
-  raiz.querySelector('[data-vista]')!.innerHTML = `<div class="neg__cima"><div><h1>Documentos</h1>${frase ? `<p>${frase}</p>` : ''}</div>
+  const D = vivos(), basura = T!.documentos.length - D.length;
+  if (filtro === 'papelera' && !basura) filtro = 'todos';
+  elegidos.clear();
+  const sinDatos = !T!.yo.yo_nombre || !T!.yo.yo_nif || !T!.yo.yo_domicilio, sinCuenta = !T!.yo.yo_iban, enBasura = filtro === 'papelera';
+  const cifras = CIFRAS.map(([k, n, f]) => { const l = D.filter(f), t = l.reduce((a, x) => a + (k === 'deben' || k === 'vencida' || k === 'cobrada' ? resta(x) : x.importe ?? 0), 0); return `<button type="button" class="cif${k === 'vencida' && l.length ? ' cif--mal' : ''}" data-filtro="${k}" aria-pressed="${filtro === k}"><small>${n}</small><b>${euros2(t)}</b><span>${son(l.length, k === 'espera' ? 'presupuesto' : 'factura', k === 'espera' ? 'presupuestos' : 'facturas')}</span></button>`; }).join('');
+  raiz.querySelector('[data-vista]')!.innerHTML = `<div class="neg__cima"><h1>Documentos</h1>
 <div class="crea"><button type="button" class="bt si" data-nuevo="factura">Nueva factura</button><button type="button" class="bt" data-nuevo="presupuesto">Nuevo presupuesto</button><button type="button" class="bt" data-nuevo="recibo">Nuevo recibo</button>
 <select data-otro aria-label="Crear otro documento"><option value="">Contrato u otro…</option>${[...new Set(DOCS.map((x) => x.grupo))].map((g) => { const l = DOCS.filter((x) => x.grupo === g && !regla(x.id).serie); return l.length ? `<optgroup label="${g}">${l.map((x) => `<option value="${x.id}">${x.n}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></div></div>
 ${sinDatos || sinCuenta ? `<p class="toque">${sinDatos ? 'Faltan tus datos fiscales.' : 'Falta tu número de cuenta para que las facturas digan dónde pagarte.'} <a href="#mis-datos">Completar mis datos</a></p>` : ''}
-<div class="neg__f"><div class="rango" role="group" aria-label="Qué documentos ver">${FILTROS.map(([k, n]) => `<button type="button" data-filtro="${k}" aria-pressed="${k === filtro}">${n}</button>`).join('')}</div><input type="search" data-busca placeholder="Buscar cliente o número" aria-label="Buscar cliente o número" value="${esc(busca)}"></div><div data-filas></div>`;
+${D.some((x) => x.numero) ? `<div class="cifs" role="group" aria-label="Resumen de cobros">${cifras}</div>` : ''}
+<div class="neg__f"><div class="rango" role="group" aria-label="Qué documentos ver">${FILTROS.map(([k, n]) => `<button type="button" data-filtro="${k}" aria-pressed="${k === filtro}">${n}</button>`).join('')}</div><button type="button" class="bt bt--papelera" data-filtro="papelera" aria-pressed="${enBasura}"${basura ? '' : ' disabled'}>${CUBO}Papelera${basura ? ` (${basura})` : ''}</button><input type="search" data-busca placeholder="Buscar cliente o número" aria-label="Buscar cliente o número" value="${esc(busca)}"></div>
+${enBasura ? '<p class="nota nota--b">Lo que elimines espera aquí hasta que lo borres para siempre. Una factura terminada sigue contando para Hacienda aunque esté en la papelera.</p>' : ''}<div data-filas></div><div class="lote" data-lote hidden></div>`;
   pintaFilas();
 }
+const enVista = () => { const s = busca.trim().toLowerCase(), f = [...FILTROS, ...CIFRAS].find((x) => x[0] === filtro)?.[2] ?? (() => true); return (filtro === 'papelera' ? T!.documentos.filter((x) => x.borrado) : vivos().filter(f)).filter((x) => !s || `${x.numero ?? ''} ${x.nombre} ${x.titulo} ${nombre(x.tipo)}`.toLowerCase().includes(s)); };
 function pintaFilas() {
-  const f = FILTROS.find((x) => x[0] === filtro)![2], s = busca.trim().toLowerCase(), l = T!.documentos.filter((x) => f(x.tipo) && (!s || `${x.numero ?? ''} ${x.nombre} ${x.titulo}`.toLowerCase().includes(s)));
-  $('[data-filas]')!.innerHTML = l.length ? `<ul class="filas">${l.map((x) => { const [t, c] = estado(x); return `<li><a href="#documentos/${x.id}"><span class="fi__n"><b>${esc(x.numero ?? nombre(x.tipo))}</b><small>${x.numero ? nombre(x.tipo) : 'Sin número'}</small></span><span class="fi__c"><b>${esc(x.nombre || 'Sin cliente')}</b><small>${esc(x.titulo)}</small></span><span class="fi__d">${corta(x.fecha || x.creado.slice(0, 10))}</span><span class="fi__i">${x.importe === null ? '' : euros2(x.importe)}</span><span class="es es--${c}">${t}</span></a></li>`; }).join('')}</ul>`
+  const l = enVista(), enBasura = filtro === 'papelera', que = (x: Ficha) => esc(x.numero ?? `${nombre(x.tipo)} sin número`);
+  for (const x of elegidos) if (!l.some((y) => y.id === x)) elegidos.delete(x);
+  $('[data-filas]')!.innerHTML = l.length ? `<div class="cab-f"><label class="eli"><input type="checkbox" data-elige-todo aria-label="Elegir todos los de la lista"></label><div><span>Documento</span><span>Cliente</span><span>Fecha</span><span class="d">Importe</span><span>Estado</span></div></div><ul class="filas filas--d">${l.map((x) => { const [t, c] = estado(x); return `<li class="${elegidos.has(x.id) ? 'es-elegido' : ''}"><label class="eli"><input type="checkbox" data-elige="${x.id}"${elegidos.has(x.id) ? ' checked' : ''} aria-label="Elegir ${que(x)}"></label><a href="#documentos/${x.id}"><span class="fi__n"><b>${esc(x.numero ?? nombre(x.tipo))}</b><small>${x.numero ? nombre(x.tipo) : 'Sin número'}</small></span><span class="fi__c"><b>${esc(x.nombre || 'Sin cliente')}</b><small>${esc(x.titulo)}</small></span><span class="fi__d">${corta(x.fecha || x.creado.slice(0, 10))}</span><span class="fi__i">${x.importe === null ? '' : euros2(x.importe)}</span><span class="es es--${c}">${t}</span></a>${enBasura ? `<button type="button" class="ico" data-recupera="${x.id}" title="Recuperar" aria-label="Recuperar ${que(x)}">${VUELVE}</button>` : ''}<button type="button" class="ico ico--mal" data-quita-doc="${x.id}" title="${enBasura ? 'Eliminar para siempre' : 'Eliminar'}" aria-label="${enBasura ? 'Eliminar para siempre' : 'Eliminar'} ${que(x)}">${CUBO}</button></li>`; }).join('')}</ul>`
     : `<p class="vacio">${T!.documentos.length ? 'No hay ningún documento así.' : 'Todavía no hay documentos. Empieza por una factura o un presupuesto: escribes el cliente y el precio, y el resto ya viene puesto.'}</p>`;
+  pintaLote();
+}
+/** La barra que sale al marcar varios. */
+function pintaLote() {
+  const n = elegidos.size, b = $('[data-lote]'), t = $<HTMLInputElement>('[data-elige-todo]'), l = enVista().length;
+  if (t) { t.checked = n > 0 && n === l; t.indeterminate = n > 0 && n < l; }
+  if (!b) return;
+  b.hidden = !n;
+  if (n) b.innerHTML = `<b>${son(n, 'elegido', 'elegidos')}</b>${filtro === 'papelera' ? `<button type="button" class="bt" data-recupera="">${VUELVE}Recuperar</button>` : ''}<button type="button" class="bt mal" data-quita-doc="">${CUBO}${filtro === 'papelera' ? 'Eliminar para siempre' : 'Eliminar'}</button><button type="button" class="bt li" data-suelta>Cancelar</button>`;
+}
+
+// ——— Eliminar y recuperar ———
+const vuelveLista = async () => { E = null; await recarga(); if (/^#documentos\/./.test(location.hash)) ir('#documentos'); else pintaLista(); };
+const recupera = async (ids: string[]) => { await pide({ accion: 'restaurar', ids }); await vuelveLista(); di(ids.length === 1 ? 'Documento recuperado.' : 'Documentos recuperados.'); };
+/** Por qué una factura terminada no se puede eliminar del todo. Vacío si se puede. */
+function traba(x: Ficha): string {
+  const [serie = '', n] = x.numero!.split('-');
+  return x.estado === 'cobrada' ? 'está marcada como cobrada' : T!.documentos.some((y) => y.origen === x.id && y.numero) ? 'hay otros documentos hechos a partir de ella' : T!.series[serie] !== Number(n) ? 'después has hecho otras y quedaría un hueco en la numeración' : '';
+}
+async function quita(ids: string[]) {
+  const l = T!.documentos.filter((x) => ids.includes(x.id)), F = l.filter(esFactura), uno = l.length === 1 ? l[0]! : null;
+  if (!l.length) return;
+  const purga = async () => {
+    const r = await pide<{ n: number; no: string[] }>({ accion: 'eliminar', ids }); await vuelveLista();
+    if (r.no.length) di(`${son(r.n, 'eliminado', 'eliminados')}. ${r.no.join(', ')} ${r.no.length === 1 ? 'sigue' : 'siguen'} en la papelera: solo se puede eliminar la última factura, si no está cobrada ni tiene otros documentos detrás.`, true);
+    else di(r.n === 1 ? 'Documento eliminado.' : `${r.n} documentos eliminados.`);
+  };
+  if (l.every((x) => x.borrado)) {
+    if (uno && F.length && traba(uno)) { await elige('Esta factura no se puede eliminar', `<p>No se puede eliminar del todo porque ${traba(uno)}. Puede quedarse en la papelera sin molestar.</p>`, [['no', 'Entendido', 'si']]); return; }
+    if (await pregunta(uno ? 'Eliminar para siempre' : `Eliminar ${l.length} documentos para siempre`, `No se podrán recuperar.${F.length ? ' Hazlo con las facturas solo si eran pruebas y no se las has enviado a nadie: su número quedará libre.' : ''}`, 'Eliminar para siempre', 'mal')) await purga();
+    return;
+  }
+  if (uno && F.length) {
+    const t = traba(uno), anulable = uno.tipo === 'factura' && resta(uno) > 0;
+    const r = await elige(`Eliminar la factura ${esc(uno.numero!)}`, `<p>${t ? `No se puede eliminar del todo porque ${t}.` : '<b>¿Era una prueba?</b> Puedes eliminarla para siempre y su número queda libre para la siguiente.'}</p><p>${anulable ? '<b>¿Ya la tiene el cliente?</b> La ley obliga a conservarla. Lo correcto es anularla con una rectificativa.' : 'Si ya la tiene el cliente, la ley obliga a conservarla.'}</p>`,
+      [...(t ? [] : [['prueba', 'Era una prueba: eliminar para siempre', 'mal'] as const]), ...(anulable ? [['anular', 'Anularla con una rectificativa', t ? 'si' : ''] as const] : []), ['papelera', 'Solo quitarla de la lista', ''], ['no', 'Cancelar', 'li']]);
+    if (r === 'prueba') { await pide({ accion: 'borrar', ids }); await purga(); return; }
+    if (r === 'anular') { if (E?.id !== uno.id) await carga(uno.id); await deriva('rectificativa', E!, { ...deRectificar(E!), rec_motivo: 'Anulación de la factura' }); return; }
+    if (r !== 'papelera') return;
+  } else if (l.length > 1 && !(await pregunta(`Eliminar ${l.length} documentos`, `Van a la papelera y los puedes recuperar.${F.length ? ` ${son(F.length, 'es una factura terminada: sigue', 'son facturas terminadas: siguen')} contando para Hacienda aunque no ${F.length === 1 ? 'la' : 'las'} veas en la lista.` : ''}`, 'Mover a la papelera', 'mal'))) return;
+  await pide({ accion: 'borrar', ids });
+  await vuelveLista();
+  di(l.length === 1 ? 'Está en la papelera.' : `${l.length} documentos en la papelera.`, false, () => recupera(ids));
 }
 
 // ——— Documento nuevo, con todo lo que se puede rellenar ya puesto ———
@@ -73,7 +138,7 @@ function base(tipo: Tipo): Datos {
   if (tipo === 'factura' || tipo === 'recibo') v.fac_que = 'libre';
   return { v, lineas: [{ c: '', q: '1', p: '' }] };
 }
-const abre = (tipo: Tipo, d: Datos, origen: string | null = null): Abierto => ({ id: nuevoId(), rev: 0, tipo, numero: null, estado: 'borrador', origen, sello: (T!.yo.def_sello ?? 'si') === 'si', d });
+const abre = (tipo: Tipo, d: Datos, origen: string | null = null): Abierto => ({ id: nuevoId(), rev: 0, tipo, numero: null, estado: 'borrador', origen, borrado: null, sello: (T!.yo.def_sello ?? 'si') === 'si' && !!DOCS.find((x) => x.id === tipo)!.sello, marca: tipo === 'recibo' ? 'pagado' : '', d });
 /** Un documento que sale de otro: se copian cliente, trabajo y precio, y solo cambia lo que toca. */
 async function deriva(tipo: Tipo, e: Abierto, cambia: Campos = {}) {
   await espera();
@@ -85,12 +150,11 @@ async function deriva(tipo: Tipo, e: Abierto, cambia: Campos = {}) {
   d.v = { ...b, ...d.v, ...cambia };
   if (tipo === 'factura' && d.v.iva_motivo === 'aparte') { d.v.iva_modo = 'con'; delete d.v.iva_motivo; }
   E = abre(tipo, d, tipo === e.tipo ? null : e.id);
-  E.sello = e.sello;
   toca(true);
   await espera();
   ir(`#documentos/${E.id}`);
 }
-const NUM_PAGO = (p: Abierto) => { const n = calcula(p.d).tramos.length, ya = T!.documentos.filter((x) => x.origen === p.id && x.tipo === 'factura').length; return [Math.min(ya, n - 1), n, ya] as const; };
+const NUM_PAGO = (p: Abierto) => { const n = calcula(p.d).tramos.length, ya = T!.documentos.filter((x) => x.origen === p.id && x.tipo === 'factura' && (x.numero || !x.borrado)).length; return [Math.min(ya, n - 1), n, ya] as const; };
 
 // ——— Guardar ———
 let cola: Promise<unknown> = Promise.resolve(), tarde = 0, pendiente = false, enCola = 0;
@@ -99,7 +163,7 @@ function toca(ya = false) {
   if (!E || fija(E)) return;
   pendiente = true; marca('Guardando…'); clearTimeout(tarde);
   const e = E, manda = () => { if (!pendiente || e !== E) return; pendiente = false;
-    const c = { accion: 'guardar', id: e.id, tipo: e.tipo, datos: copia(e.d), sello: e.sello, origen: e.origen };
+    const c = { accion: 'guardar', id: e.id, tipo: e.tipo, datos: copia(e.d), sello: e.sello, marca: e.marca, origen: e.origen };
     enCola++;
     cola = cola.then(async () => { enCola--; try { e.rev = (await pide<{ rev: number }>({ ...c, rev: e.rev })).rev; if (!pendiente && !enCola) marca('Guardado', 'bien'); } catch (x) { if (x instanceof Aviso && x.que === 'red') { pendiente = true; marca('Sin guardar', 'mal'); tarde = window.setTimeout(manda, 5000); } else marca('Sin guardar', 'mal'); falla(x); } });
   };
@@ -153,9 +217,9 @@ function ojos(e: Abierto) {
 // ——— Vista previa y pasos siguientes ———
 const anexos = (e: Abierto): Tipo[] => (e.tipo === 'presupuesto' && e.d.v.anexos === 'si' ? ['condiciones', 'politica', ...(e.d.v.cli_tipo === 'particular' ? ['particulares' as const] : [])] : []);
 function pintaHojas(e: Abierto) {
-  const o = { sello: e.sello, numero: e.numero };
+  const o = { sello: e.sello, marca: e.marca, numero: e.numero };
   // Los textos citan el número del propio documento aunque todavía no esté guardado dentro
-  $('[data-hojas]')!.innerHTML = [e.tipo, ...anexos(e)].map((t) => hoja(t, e.d, T!.yo, o)).join('');
+  $('[data-hojas]')!.innerHTML = [e.tipo, ...anexos(e)].map((t, i) => hoja(t, e.d, T!.yo, i ? { numero: e.numero } : o)).join('');
   const f = porRellenar(e), n = $('[data-falta]');
   if (n) n.innerHTML = e.numero || !f.length ? '' : `Falta: ${f.map(([k, q]) => `<button type="button" class="enl" data-ve="${k}">${esc(q)}</button>`).join(', ')}.`;
   ojos(e); talla();
@@ -170,7 +234,8 @@ function porRellenar(e: Abierto): [string, string][] {
 const talla = () => { const m = $('[data-mesa]'), h = $('[data-hojas]'); if (m && h) h.style.setProperty('--z', Math.min(1.05, (m.clientWidth - 2) / 794).toFixed(3)); };
 const boton = (a: string, n: string, c = '') => `<button type="button" class="bt ${c}" data-haz="${a}">${n}</button>`;
 function pasos(e: Abierto): string {
-  const f = T!.documentos.filter((x) => x.origen === e.id), de = T!.documentos.find((x) => x.id === e.origen), b: string[] = [];
+  const f = vivos().filter((x) => x.origen === e.id), de = vivos().find((x) => x.id === e.origen), b: string[] = [];
+  if (e.borrado) return `<div class="pasos"><h2>Está en la papelera</h2><div class="pasos__b"><button type="button" class="bt si" data-recupera="${e.id}">${VUELVE}Recuperar</button><button type="button" class="bt mal" data-quita-doc="${e.id}">${CUBO}Eliminar para siempre</button></div></div>`;
   if (e.tipo === 'presupuesto' && e.numero) {
     if (e.estado !== 'aceptado') b.push(boton('aceptado', 'Lo ha aceptado', 'si'), ...(e.estado === 'rechazado' ? [] : [boton('rechazado', 'No lo ha aceptado')]));
     else { const [i, n, ya] = NUM_PAGO(e); if (ya < n) b.push(boton('factura-pago', n === 1 ? 'Hacer la factura' : `Hacer la factura del ${['primer', 'segundo', 'tercer'][i]} pago`, 'si')); b.push(`<select data-deriva aria-label="Otro documento de este trabajo"><option value="">Otro documento de este trabajo…</option>${(['contrato-proyecto', 'datos', 'cambio', 'entrega', 'contrato-mantenimiento'] as const).map((k) => `<option value="${k}">${nombre(k)}</option>`).join('')}</select>`, boton('hecho', 'Todavía no lo ha aceptado', 'li')); }
@@ -180,7 +245,7 @@ function pasos(e: Abierto): string {
   if (e.tipo === 'cambio' && e.estado !== 'borrador') b.push(boton('factura-cambio', 'Hacer la factura del cambio', 'si'));
   if (!regla(e.tipo).serie && e.estado !== 'borrador' && (e.tipo.startsWith('contrato') || ['cambio', 'entrega', 'datos'].includes(e.tipo))) b.push(e.estado === 'firmado' ? boton('hecho', 'Quitar «firmado»') : boton('firmado', 'Ya está firmado'));
   const rel = [...(de ? [de] : []), ...f];
-  const fijo = fija(e) ? `<p class="nota">Está terminada y no se puede cambiar: así lo pide la ley. Si hay un error, usa «Corregir o devolver dinero».</p>` : '';
+  const fijo = esFactura(e) ? `<p class="nota">Está terminada y no se puede cambiar: así lo pide la ley. Si hay un error, usa «Corregir o devolver dinero».</p>` : '';
   return `${b.length ? `<div class="pasos"><h2>Siguiente paso</h2><div class="pasos__b">${b.join('')}</div></div>` : ''}${fijo}${rel.length ? `<div class="rel"><h2>Documentos relacionados</h2><ul>${rel.map((x) => `<li><a href="#documentos/${x.id}">${esc(x.numero ?? nombre(x.tipo))}</a> <span>${estado(x)[0]}</span></li>`).join('')}</ul></div>` : ''}`;
 }
 /** El mensaje que toca según cómo va el documento y los días que han pasado. */
@@ -202,13 +267,28 @@ function enlacesMensaje(e: Abierto) {
   wa.hidden = n.length < 10; wa.href = `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
   ma.hidden = !e.d.v.cli_email; ma.href = `mailto:${encodeURIComponent(e.d.v.cli_email ?? '')}?subject=${encodeURIComponent(`${nombre(e.tipo)}${e.numero ? ` ${e.numero}` : ''} de Ibraguimov Studio`)}&body=${encodeURIComponent(t)}`;
 }
-const conSello = (e: Abierto) => !!DOCS.find((x) => x.id === e.tipo)!.sello;
+// ——— Sellos ———
+/** El que suele tocar: en un recibo «Pagado», en un presupuesto aceptado «Aceptado»… */
+const sueleSer = (e: Abierto) => (e.tipo === 'recibo' || e.estado === 'cobrada' ? 'pagado' : e.estado === 'aceptado' ? 'aceptado' : e.tipo === 'entrega' ? 'entregado' : 'recibido');
+function bloqueSellos(e: Abierto): string {
+  const nif = (fija(e) ? e.d.v.yo_nif : '') || T!.yo.yo_nif || '', [k, f] = parteMarca(e.marca), dia = f || (e.tipo === 'recibo' ? e.d.v.cob_f ?? '' : ''), carta = (que: string, on: boolean, svg: string, n: string) => `<button type="button" class="sel__c" data-pon="${que}" aria-pressed="${on}"><span>${svg}</span><b>${n}</b><small>${on ? 'Puesto' : 'Pulsa para ponerlo'}</small></button>`;
+  return `<div class="sel">${carta('estudio', e.sello, sello(nif), 'Sello del estudio')}${carta('segundo', !!k, segundoSello(e.marca || `${sueleSer(e)}:${T!.hoy}`, nif, dia), `Sello «${MARCAS[k || sueleSer(e)]!.n}»`)}</div>
+<div class="cas"><div class="cs cs--m"><label for="m-que">Qué pone el segundo</label><select id="m-que" data-marca><option value="">Ninguno</option>${Object.entries(MARCAS).map(([a, m]) => `<option value="${a}"${a === k ? ' selected' : ''}>${m.n}</option>`).join('')}</select></div><div class="cs cs--m"><label for="m-dia">Fecha del sello</label><input id="m-dia" type="date" data-marca-dia value="${esc(dia)}"${k ? '' : ' disabled'}></div></div>
+<p class="sel__p">${e.sello && k ? 'Salen los dos en el documento.' : e.sello || k ? 'Sale uno. Puedes poner los dos.' : 'El documento sale sin sellos.'}${k === 'pagado' && e.tipo === 'factura' && e.estado !== 'cobrada' ? ' <b>Esta factura sigue como pendiente de cobro.</b> Si ya la has cobrado, márcalo en «Siguiente paso».' : ''}</p>`;
+}
+function cambiaSellos(e: Abierto) {
+  if (fija(e)) void pide({ accion: 'sello', id: e.id, sello: e.sello, marca: e.marca }).then(() => marca('Guardado', 'bien')).catch(falla); else toca();
+  const a = (document.activeElement as HTMLElement | null), id = a?.id, q = a?.dataset.pon;
+  $('[data-sellos]')!.innerHTML = bloqueSellos(e);
+  (q ? $(`[data-pon="${q}"]`) : id ? document.getElementById(id) : null)?.focus({ preventScroll: true });
+  pintaHojas(e);
+}
 function pintaEditor() {
   const e = E!, [t, c] = estado({ id: e.id, tipo: e.tipo, estado: e.estado, vence: resumen(e.tipo, e.d, T!.yo).vence }), { con } = modoIva(e.d.v), hayIva = !!impuestos(e) && !fija(e), num = !!regla(e.tipo).serie;
   const inter = (n: string, k: string, on: boolean) => `<div class="inter" role="group" aria-label="${n}">${SINO.map(([x, y]) => `<button type="button" data-${k}="${x}" aria-pressed="${(x === 'si') === on}">${y} ${n}</button>`).join('')}</div>`;
   raiz.querySelector('[data-vista]')!.innerHTML = `<div class="ed__b"><a class="vuelve" href="#documentos">Volver</a><h1>${esc(nombre(e.tipo))}${e.numero ? ` ${esc(e.numero)}` : ''}</h1><span class="es es--${c}">${t}</span><span class="guardado" data-guardado role="status"></span>
-<div class="ed__i">${hayIva ? inter('IVA', 'iva', con) : ''}${conSello(e) ? inter('sello', 'sello', e.sello) : ''}${num && !e.numero ? boton('terminar', 'Terminar y guardar en PDF', 'si') : boton('pdf', 'Guardar en PDF', 'si')}</div></div>
-<div class="ed"><form class="ed__l" autocomplete="off" novalidate>${pasos(e)}${fija(e) ? '' : `<p class="falta" data-falta></p>${formulario(e)}`}${bloqueMensajes(e)}<div class="pie">${boton('duplicar', 'Hacer una copia', 'li')}${fija(e) ? '' : boton('borrar', 'Borrar', 'li')}</div></form>
+<div class="ed__i">${hayIva ? inter('IVA', 'iva', con) : ''}<button type="button" class="bt bt--quita" data-quita-doc="${e.id}">${CUBO}Eliminar</button>${e.borrado ? '' : num && !e.numero ? boton('terminar', 'Terminar y guardar en PDF', 'si') : boton('pdf', 'Guardar en PDF', 'si')}</div></div>
+<div class="ed"><form class="ed__l" autocomplete="off" novalidate>${pasos(e)}${e.borrado ? '' : `<details class="ap ap--sel" data-ap="Sellos"${plegados.has('Sellos') ? '' : ' open'}><summary>Sellos</summary><div data-sellos>${bloqueSellos(e)}</div></details>`}${fija(e) ? '' : `<p class="falta" data-falta></p>${formulario(e)}`}${e.borrado ? '' : bloqueMensajes(e)}<div class="pie">${boton('duplicar', 'Hacer una copia', 'li')}</div></form>
 <div class="ed__m" data-mesa><div class="hojas" data-hojas></div></div></div>`;
   pintaHojas(e); enlacesMensaje(e);
 }
@@ -235,16 +315,21 @@ async function termina(e: Abierto) {
   await guardaCliente(e); await recarga(); await carga(e.id); pintaEditor(); imprime(E!);
 }
 function ve(k: string) { const n = k === 'lineas' ? $('[data-l="0"][data-q="p"]') : raiz.querySelector<HTMLElement>(`[name="${k}"]`); if (k.startsWith('yo_')) { ir('#mis-datos'); return; } n?.closest('details')?.setAttribute('open', ''); n?.focus(); n?.scrollIntoView({ block: 'center' }); }
-function pregunta(t: string, d: string, si: string): Promise<boolean> {
+/** Pregunta con varias salidas. `cuerpo` ya viene escapado. Cerrar con Esc es decir que no. */
+function elige(t: string, cuerpo: string, botones: readonly (readonly [valor: string, texto: string, clase: string])[]): Promise<string> {
   const m = $<HTMLDialogElement>('[data-pregunta]')!;
-  m.innerHTML = `<form method="dialog"><h2>${esc(t)}</h2><p>${esc(d)}</p><div><button class="bt" value="no">Todavía no</button><button class="bt si" value="si">${esc(si)}</button></div></form>`;
+  m.innerHTML = `<form method="dialog"><h2>${t}</h2>${cuerpo}<div${botones.length > 2 ? ' class="apila"' : ''}>${botones.map(([v, n, c]) => `<button class="bt ${c}" value="${v}">${esc(n)}</button>`).join('')}</div></form>`;
   m.returnValue = 'no'; m.showModal();
-  return new Promise((r) => m.addEventListener('close', () => r(m.returnValue === 'si'), { once: true }));
+  return new Promise((r) => m.addEventListener('close', () => r(m.returnValue || 'no'), { once: true }));
 }
+const pregunta = async (t: string, d: string, si: string, c = 'si') => (await elige(esc(t), `<p>${esc(d)}</p>`, [['no', c === 'mal' ? 'Cancelar' : 'Todavía no', ''], ['si', si, c]])) === 'si';
 async function carga(id: string) {
-  const d = await pide<{ id: string; tipo: Tipo; numero: string | null; estado: string; sello: boolean; rev: number; datos: Datos }>(undefined, `?id=${encodeURIComponent(id)}`);
-  E = { id: d.id, rev: d.rev, tipo: d.tipo, numero: d.numero, estado: d.estado, sello: d.sello, origen: T!.documentos.find((x) => x.id === id)?.origen ?? null, d: d.datos };
+  const d = await pide<{ id: string; tipo: Tipo; numero: string | null; estado: string; sello: boolean; marca: string; borrado: string | null; rev: number; datos: Datos }>(undefined, `?id=${encodeURIComponent(id)}`);
+  E = { id: d.id, rev: d.rev, tipo: d.tipo, numero: d.numero, estado: d.estado, sello: d.sello, marca: d.marca, borrado: d.borrado, origen: T!.documentos.find((x) => x.id === id)?.origen ?? null, d: d.datos };
 }
+const deRectificar = (e: Abierto): Campos => ({ rec_de: e.numero!, rec_de_f: e.d.v.fac_fecha ?? '', rec_imp: euros(calcula(e.d).fac?.base ?? 0).replace(' €', ''), rec_motivo: '' });
+/** Eliminar el que está abierto: si nunca se guardó, basta con salir. */
+async function quitaAbierto(e: Abierto) { clearTimeout(tarde); if (pendiente && e.rev) toca(true); pendiente = false; await cola; if (e.rev) { await recarga(); await quita([e.id]); } else { E = null; ir('#documentos'); } }
 async function haz(a: string) {
   const e = E!;
   if (a === 'pdf') {
@@ -261,9 +346,8 @@ async function haz(a: string) {
   if (a === 'factura-pago') { const [i] = NUM_PAGO(e); return deriva('factura', e, { fac_que: String(i), pre_num: e.numero! }); }
   if (a === 'factura-mes' || a === 'factura-cambio') return deriva('factura', e, { fac_que: a === 'factura-mes' ? 'mes' : 'cambio' });
   if (a === 'recibo') return deriva('recibo', e, { fac_num: e.numero!, cob_f: T!.documentos.find((x) => x.id === e.id)?.cuando ?? T!.hoy, cob_forma: ['Transferencia', 'Bizum', 'Tarjeta', 'Efectivo'].includes(e.d.v.fac_pago ?? '') ? e.d.v.fac_pago! : 'Transferencia' });
-  if (a === 'rectificar') return deriva('rectificativa', e, { rec_de: e.numero!, rec_de_f: e.d.v.fac_fecha ?? '', rec_imp: euros(calcula(e.d).fac?.base ?? 0).replace(' €', ''), rec_motivo: '' });
+  if (a === 'rectificar') return deriva('rectificativa', e, deRectificar(e));
   if (a === 'duplicar') { await deriva(e.tipo, e, { ...(e.tipo === 'recibo' ? { fac_num: '' } : {}), ...(e.tipo === 'factura' ? { fac_op: '' } : {}) }); di('Es una copia nueva, sin número.'); return; }
-  if (a === 'borrar') { if (!(await pregunta('Borrar este documento', 'Se borra del panel y no se puede recuperar.', 'Borrar'))) return; clearTimeout(tarde); pendiente = false; await cola; if (e.rev) await pide({ accion: 'borrar', id: e.id }); E = null; await recarga(); ir('#documentos'); return; }
   await espera();
   await pide({ accion: 'estado', id: e.id, estado: a }); e.estado = a; await recarga(); pintaEditor();
 }
@@ -272,15 +356,15 @@ async function haz(a: string) {
 function pintaClientes(cual?: string) {
   const c = T!.clientes, x = c.find((y) => y.id === cual), nuevo = cual === 'nuevo', A = APARTADOS[0]!;
   raiz.querySelector('[data-vista]')!.innerHTML = `<div class="neg__cima"><div><h1>Clientes</h1><p>Se guardan solos al terminar un documento.</p></div><div class="crea"><a class="bt si" href="#clientes/nuevo">Nuevo cliente</a></div></div>
-${x || nuevo ? `<form class="caja" data-cliente="${x?.id ?? ''}"><h2>${x ? esc(x.datos.cli_nombre ?? '') : 'Cliente nuevo'}</h2><div class="cas">${A.c.map((k) => casilla({ ...k, p: undefined }, x?.datos ?? {}, 'f-')).join('')}</div><div class="pie"><button class="bt si">Guardar</button><a class="bt" href="#clientes">Cerrar</a>${x ? '<button type="button" class="bt li" data-borra-cliente>Borrar</button>' : ''}</div></form>` : ''}
-${c.length ? `<ul class="filas filas--c">${c.map((y) => `<li><a href="#clientes/${y.id}"><span class="fi__c"><b>${esc(y.datos.cli_nombre ?? '')}</b><small>${esc([y.datos.cli_nif, y.datos.cli_email, y.datos.cli_tel].filter(Boolean).join(' · '))}</small></span></a><button type="button" class="bt" data-para="${y.id}">Nueva factura</button></li>`).join('')}</ul>` : '<p class="vacio">Todavía no hay clientes guardados.</p>'}`;
+${x || nuevo ? `<form class="caja" data-cliente="${x?.id ?? ''}"><h2>${x ? esc(x.datos.cli_nombre ?? '') : 'Cliente nuevo'}</h2><div class="cas">${A.c.map((k) => casilla({ ...k, p: undefined }, x?.datos ?? {}, 'f-')).join('')}</div><div class="pie"><button class="bt si">Guardar</button><a class="bt" href="#clientes">Cerrar</a>${x ? `<button type="button" class="bt li" data-borra-cliente="${x.id}">Eliminar</button>` : ''}</div></form>` : ''}
+${c.length ? `<ul class="filas filas--c">${c.map((y) => `<li><a href="#clientes/${y.id}"><span class="fi__c"><b>${esc(y.datos.cli_nombre ?? '')}</b><small>${esc([y.datos.cli_nif, y.datos.cli_email, y.datos.cli_tel].filter(Boolean).join(' · '))}</small></span></a><button type="button" class="bt" data-para="${y.id}">Nueva factura</button><button type="button" class="ico ico--mal" data-borra-cliente="${y.id}" title="Eliminar" aria-label="Eliminar a ${esc(y.datos.cli_nombre ?? '')}">${CUBO}</button></li>`).join('')}</ul>` : '<p class="vacio">Todavía no hay clientes guardados.</p>'}`;
 }
 function pintaAjustes() {
   const yo: Campos = { def_ret: '15', def_sello: 'si', lugar: 'Madrid', fac_dias: '7', pre_dias: '30', rondas: '2', garantia: '30', ...T!.yo }, an = T!.hoy.slice(0, 4);
   const sig = (l: string) => `${l}${an}-${String((T!.series[`${l}${an}`] ?? 0) + 1).padStart(3, '0')}`, usada = (l: string) => T!.documentos.some((x) => x.numero?.startsWith(`${l}${an}-`));
   raiz.querySelector('[data-vista]')!.innerHTML = `<div class="neg__cima"><div><h1>Mis datos</h1><p>Se ponen solos en cada documento nuevo.</p></div></div>
 <div class="dosc"><form class="caja" data-ajustes>${MIS_DATOS.map((a) => `<h2>${a.n}</h2><div class="cas">${a.c.map((k) => casilla(k, yo, 'y-')).join('')}</div>`).join('')}<div class="pie"><button class="bt si">Guardar mis datos</button></div></form>
-<div><section class="caja caja--sello"><h2>Tu sello</h2><div class="papel">${sello(yo.yo_nif ?? '')}${sello(yo.yo_nif ?? '', 'PAGADO')}</div><p>El segundo sale en los recibos. Los dos llevan tu NIF.</p></section>
+<div><section class="caja caja--sello"><h2>Tus sellos</h2><div class="papel">${sello(yo.yo_nif ?? '')}${segundoSello(`recibido:${T!.hoy}`, yo.yo_nif)}${segundoSello(`pagado:${T!.hoy}`, yo.yo_nif)}</div><p>En cada documento eliges uno, los dos o ninguno, en el apartado «Sellos». El segundo puede decir ${Object.values(MARCAS).map((m) => m.n.toLowerCase()).join(', ').replace(/, (?=[^,]*$)/, ' o ')}, con su fecha.</p></section>
 <section class="caja"><h2>Numeración de ${an}</h2><dl class="series">${([['F', 'Próxima factura'], ['P', 'Próximo presupuesto'], ['C', 'Próximo recibo'], ['R', 'Próxima rectificativa']] as const).map(([l, n]) => `<div><dt>${n}</dt><dd>${sig(l)}</dd></div>`).join('')}</dl>${usada('F') ? '' : `<form data-serie><label for="ult">Si ya has hecho facturas este año fuera del panel, ¿cuántas?</label><div class="fila2"><input id="ult" inputmode="numeric" value="${T!.series[`F${an}`] ?? 0}"><button class="bt">Guardar</button></div></form>`}</section>
 <section class="caja"><h2>Copia de seguridad</h2><p>Un archivo con todos tus clientes y documentos. Descárgalo cada trimestre.</p><button type="button" class="bt" data-copia>Descargar copia</button></section></div></div>`;
 }
@@ -316,7 +400,7 @@ export function monta(donde: HTMLElement, alSalir: () => void) {
   raiz.addEventListener('input', (ev) => {
     const t = ev.target as HTMLInputElement;
     if (t.matches('[data-busca]')) { busca = t.value; pintaFilas(); return; }
-    if (!E || !t.closest('.ed__l')) return;
+    if (!E || !t.closest('.ed__l') || t.closest('[data-sellos]')) return;
     const v = E.d.v;
     if (t.dataset.l) E.d.lineas[Number(t.dataset.l)]![t.dataset.q as 'c' | 'q' | 'p'] = t.value;
     else if (t.matches('[data-anexos]')) v.anexos = t.checked ? 'si' : 'no';
@@ -332,6 +416,10 @@ export function monta(donde: HTMLElement, alSalir: () => void) {
   });
   raiz.addEventListener('change', (ev) => {
     const t = ev.target as HTMLSelectElement;
+    if (t.dataset.elige) { elegidos[(t as unknown as HTMLInputElement).checked ? 'add' : 'delete'](t.dataset.elige); t.closest('li')!.classList.toggle('es-elegido', elegidos.has(t.dataset.elige)); pintaLote(); }
+    if (t.matches('[data-elige-todo]')) { const on = (t as unknown as HTMLInputElement).checked; elegidos.clear(); if (on) for (const x of enVista()) elegidos.add(x.id); pintaFilas(); $('[data-elige-todo]')?.focus({ preventScroll: true }); }
+    if (E && t.matches('[data-marca]')) { const [, f] = parteMarca(E.marca); E.marca = t.value && (f || E.tipo === 'recibo' ? `${t.value}${f ? `:${f}` : ''}` : `${t.value}:${T!.hoy}`); cambiaSellos(E); }
+    if (E && t.matches('[data-marca-dia]')) { const [k] = parteMarca(E.marca); E.marca = /^20\d\d-/.test(t.value) ? `${k}:${t.value}` : k; cambiaSellos(E); }
     if (t.matches('[data-otro]') && t.value) nuevo(t.value as Tipo);
     if (t.matches('[data-deriva]') && t.value && E) void deriva(t.value as Tipo, E, E.numero ? { pre_num: E.numero } : {}).catch(falla);
     if (t.matches('[data-sugiere]') && E && SUGERENCIAS[t.value]) { const [n, a] = SUGERENCIAS[t.value]!; E.d.v.titulo = n; E.d.v.alcance = a; if (!E.d.lineas[0]!.c || Object.values(SUGERENCIAS).some((s) => s[0] === E!.d.lineas[0]!.c)) E.d.lineas[0]!.c = n; toca(); rehaz(); }
@@ -349,11 +437,14 @@ export function monta(donde: HTMLElement, alSalir: () => void) {
     else if (s.para) { const c = T!.clientes.find((x) => x.id === s.para); nuevo('factura', { ...c?.datos }); }
     else if (s.haz) corre(haz(s.haz));
     else if (s.ve) ve(s.ve);
-    else if (s.sello && E) { E.sello = s.sello === 'si'; if (fija(E)) corre(pide({ accion: 'sello', id: E.id, sello: E.sello })); else toca(); pintaBotones(t); pintaHojas(E); }
+    else if (s.pon && E) { if (s.pon === 'estudio') E.sello = !E.sello; else E.marca = E.marca ? '' : E.tipo === 'recibo' ? 'pagado' : `${sueleSer(E)}:${T!.hoy}`; cambiaSellos(E); }
+    else if (s.quitaDoc !== undefined) corre(E && s.quitaDoc === E.id ? quitaAbierto(E) : quita(s.quitaDoc ? [s.quitaDoc] : [...elegidos]));
+    else if (s.recupera !== undefined) corre(recupera(s.recupera ? [s.recupera] : [...elegidos]));
+    else if ('suelta' in s) { elegidos.clear(); pintaFilas(); }
     else if (s.iva && E) { E.d.v.iva_modo = s.iva === 'si' ? 'con' : 'sin'; delete E.d.v.iva_motivo; if (s.iva === 'no' && !modoIva(E.d.v).motivo && E.tipo !== 'factura' && E.tipo !== 'rectificativa') E.d.v.iva_motivo = E.tipo === 'recibo' ? 'otro' : 'aparte'; toca(); rehaz(); if (s.iva === 'no' && !modoIva(E.d.v).motivo) ve('iva_motivo'); }
     else if ('mas' in s && E) { E.d.lineas.push({ c: '', q: '1', p: '' }); rehaz(); $(`[data-l="${E.d.lineas.length - 1}"][data-q="c"]`)?.focus(); }
     else if (s.quita && E) { E.d.lineas.splice(Number(s.quita), 1); if (!E.d.lineas.length) E.d.lineas.push({ c: '', q: '1', p: '' }); toca(); rehaz(); }
-    else if ('borraCliente' in s) corre((async () => { if (!(await pregunta('Borrar este cliente', 'Sus documentos no se borran.', 'Borrar'))) return; await pide({ accion: 'borrar-cliente', id: t.closest('form')!.dataset.cliente }); ir('#clientes'); })());
+    else if ('borraCliente' in s) corre((async () => { if (!(await pregunta('Eliminar este cliente', 'Se quita de tu lista de clientes. Sus documentos no se eliminan.', 'Eliminar', 'mal'))) return; await pide({ accion: 'borrar-cliente', ids: [s.borraCliente!] }); await recarga(); if (location.hash === '#clientes') pintaClientes(); else ir('#clientes'); di('Cliente eliminado.'); })());
     else if ('copia' in s) corre((async () => { const j = await pide<Todo>(undefined, '?copia=1'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 1)], { type: 'application/json' })); a.download = `copia-documentos-${T!.hoy}.json`; a.click(); URL.revokeObjectURL(a.href); })());
   });
   raiz.addEventListener('submit', (ev) => {
@@ -370,4 +461,3 @@ export function monta(donde: HTMLElement, alSalir: () => void) {
   addEventListener('resize', talla);
   addEventListener('beforeunload', (ev) => { if (pendiente) ev.preventDefault(); });
 }
-function pintaBotones(t: HTMLElement) { for (const b of t.parentElement!.children) b.setAttribute('aria-pressed', String(b === t)); }

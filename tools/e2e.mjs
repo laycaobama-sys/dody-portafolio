@@ -1,4 +1,5 @@
 // Prueba la web compilada en un navegador real. Uso: npm run build && npm run e2e
+// En un ordenador con poca memoria, por partes y de una en una: E2E_PARTE=1/4 npm run e2e, 2/4…
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -7,17 +8,19 @@ import sharp from 'sharp';
 import { preview } from 'vite';
 
 const CHROME = process.env.CHROME_PATH ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => fs.existsSync(p));
-const srv = process.env.E2E_URL ? null : await preview({ logLevel: 'error' });
-const URL_ = new URL('/', process.env.E2E_URL ?? 'http://localhost:4180/').href;
+const srv = process.env.E2E_URL ? null : await preview({ logLevel: 'error', preview: { strictPort: false } });
+const URL_ = new URL('/', process.env.E2E_URL ?? srv.resolvedUrls.local[0]).href;
 const b = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 // Todas las páginas, tal como las anuncia el sitemap, más la tarjeta digital
 const PATHS = [...(await (await fetch(`${URL_}sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]), HIDDEN = ['/hola'], ALL = [...PATHS, ...HIDDEN];
 const LEGAL = /\/legal\/|datenschutz$|confidentialite$|\/it\/privacy$|privacidade$/, langOf = (path) => /^\/(en|fr|de|it|pt)(?=\/|$)/.exec(path)?.[1] ?? 'es';
 // El NIF y la calle, que solo pueden salir en los textos legales
 const PRIV = new RegExp(Object.values(JSON.parse(fs.readFileSync('datos-legales.json', 'utf8'))).map((v) => String(v).split(',')[0].replace(/[^\p{L}\d ]/gu, '.')).join('|'));
-let ok = 0;
+let ok = 0, turno = 0;
+const [PARTE, PARTES] = (process.env.E2E_PARTE ?? '1/1').split('/').map(Number);
 const bad = [];
 const test = async (name, { path = '', ...opt }, fn) => {
+  if (turno++ % PARTES !== PARTE - 1) return;
   const c = await b.newContext({ viewport: { width: 1366, height: 640 }, locale: 'es-ES', permissions: ['clipboard-read', 'clipboard-write'], ...opt });
   const p = await c.newPage(), logs = [];
   p.setDefaultTimeout(9000);

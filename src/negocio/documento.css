@@ -66,8 +66,12 @@
 .doc .firmas{break-inside:avoid;break-before:avoid;margin-top:16pt}
 .doc .firmas tbody td{border:0;width:50%;padding:0 22pt 0 0;font-size:9.4pt}
 .doc .sitio{display:block;height:74pt;border-bottom:.8pt solid var(--t);margin-bottom:5pt;position:relative}
-.doc .sello{display:block;width:36mm;height:36mm;color:#22348F;opacity:.9;transform:rotate(-9deg);mix-blend-mode:multiply}
-.doc .sitio .sello{position:absolute;left:26mm;bottom:-7mm}
+.doc .sellos{display:flex;gap:3mm}
+.doc .sello{display:block;flex:none;width:36mm;height:36mm;color:#22348F;opacity:.9;transform:rotate(-9deg);mix-blend-mode:multiply}
+.doc .sello--verde{color:#17694A}.doc .sello--roja{color:#A62B22}
+.doc .sellos--dos .sello:last-child{transform:rotate(6deg)}
+.doc .sitio .sellos{position:absolute;left:26mm;bottom:-7mm}
+.doc .sitio .sellos--dos{left:15mm;bottom:-4mm;gap:2mm}.doc .sitio .sellos--dos .sello{width:29mm;height:29mm}
 .doc .solo-sello{display:flex;justify-content:flex-end;margin:8pt 6mm 0 0;break-inside:avoid}
 .doc div.firmas{width:46%}
 .doc .raya{display:inline-block;width:100%;height:13pt;border-bottom:.6pt solid #B9B2A6}

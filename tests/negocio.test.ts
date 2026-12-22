@@ -95,8 +95,8 @@ describe('documentos en el panel', () => {
   it('sin la clave, o desde otra web, no se ve ni se toca nada', async () => {
     const f = await factura();
     for (const q of ['', `?id=${f.id}`, '?copia=1']) expect((await pide(undefined, q, { Cookie: '' })).s).toBe(401);
-    expect((await pide({ accion: 'borrar', id: f.id }, '', { Cookie: '' })).s).toBe(401);
-    expect((await pide({ accion: 'borrar', id: f.id }, '', { Origin: 'https://otra.es' })).s).toBe(403);
+    expect((await pide({ accion: 'borrar', ids: [f.id] }, '', { Cookie: '' })).s).toBe(401);
+    expect((await pide({ accion: 'borrar', ids: [f.id] }, '', { Origin: 'https://otra.es' })).s).toBe(403);
     expect((await pide()).documentos).toHaveLength(1);
   });
   it('numera sin saltos ni repetidos aunque se pulse a la vez', async () => {
@@ -112,13 +112,13 @@ describe('documentos en el panel', () => {
     const f = await factura(), t = await pide({ accion: 'terminar', id: f.id, rev: 1 });
     expect(t.numero).toBe(`F${ANO}-001`);
     expect((await pide({ accion: 'guardar', id: f.id, rev: t.rev, tipo: 'factura', datos: datos({}, [{ c: 'x', q: '1', p: '1' }]), sello: true })).s).toBe(409);
-    expect((await pide({ accion: 'borrar', id: f.id })).s).toBe(409);
+    expect((await pide({ accion: 'eliminar', ids: [f.id] })).n).toBe(0); // sin pasar antes por la papelera, no
     expect(() => e.DB.db.exec("UPDATE documentos SET importe = 1")).toThrow(/terminada/);
     expect(() => e.DB.db.exec('DELETE FROM documentos')).toThrow(/terminada/);
     // El sello y el cobro sí se pueden cambiar
-    expect([(await pide({ accion: 'sello', id: f.id, sello: false })).s, (await pide({ accion: 'estado', id: f.id, estado: 'cobrada' })).s]).toEqual([200, 200]);
+    expect([(await pide({ accion: 'sello', id: f.id, sello: false, marca: 'recibido:2026-12-22' })).s, (await pide({ accion: 'estado', id: f.id, estado: 'cobrada' })).s]).toEqual([200, 200]);
     const d = await pide(undefined, `?id=${f.id}`);
-    expect([d.sello, d.estado, d.datos.v.fac_num, d.datos.v.yo_nif]).toEqual([false, 'cobrada', `F${ANO}-001`, '00000000T']);
+    expect([d.sello, d.marca, d.estado, d.datos.v.fac_num, d.datos.v.yo_nif]).toEqual([false, 'recibido:2026-12-22', 'cobrada', `F${ANO}-001`, '00000000T']);
     // Cambiar los datos propios no cambia las facturas ya hechas
     await pide({ accion: 'ajustes', datos: { ...YO, yo_domicilio: 'Otra calle' } });
     expect((await pide(undefined, `?id=${f.id}`)).datos.v.yo_domicilio).toBe(YO.yo_domicilio);
@@ -148,6 +148,49 @@ describe('documentos en el panel', () => {
     expect((await g(datos())).s).toBe(409);
     expect((await g(datos(), 1)).rev).toBe(2);
     expect((await g(datos(), 1)).s).toBe(409);
+  });
+  it('la papelera guarda, devuelve y no deja cambiar nada mientras tanto', async () => {
+    const f = await factura(), t = await pide({ accion: 'terminar', id: f.id, rev: 1 }), b = await nuevo('presupuesto', datos());
+    expect((await pide({ accion: 'borrar', ids: [f.id, b.id] })).s).toBe(200);
+    expect((await pide()).documentos.every((x: { borrado: string | null }) => x.borrado)).toBe(true);
+    expect((await pide({ accion: 'estado', id: f.id, estado: 'cobrada' })).s).toBe(400);
+    expect((await pide({ accion: 'terminar', id: b.id, rev: 1 })).s).toBe(409);
+    expect((await pide({ accion: 'guardar', id: b.id, rev: 1, tipo: 'presupuesto', datos: datos(), sello: true })).error).toBe('papelera');
+    await pide({ accion: 'restaurar', ids: [f.id] });
+    const d = await pide(undefined, `?id=${f.id}`);
+    expect([d.borrado, d.numero]).toEqual([null, t.numero]);
+  });
+  it('solo elimina del todo la última factura, sin cobrar y sin nada detrás, y no deja huecos', async () => {
+    const l: string[] = []; for (let i = 0; i < 3; i++) { const f = await factura(); await pide({ accion: 'terminar', id: f.id, rev: 1 }); l.push(f.id); }
+    await pide({ accion: 'borrar', ids: [l[0]] });
+    expect(await pide({ accion: 'eliminar', ids: [l[0]] })).toMatchObject({ n: 0, no: [`F${ANO}-001`] });
+    expect(() => e.DB.db.exec("DELETE FROM documentos WHERE numero LIKE '%-001'")).toThrow(/terminada/);
+    // Las dos últimas juntas, en cualquier orden y pulsando dos veces a la vez
+    await pide({ accion: 'borrar', ids: [l[1], l[2]] });
+    const r = await Promise.all([1, 2].map(() => pide({ accion: 'eliminar', ids: [l[1], l[2]] })));
+    expect(r.reduce((a, x) => a + x.n, 0)).toBe(2);
+    expect((await pide()).series).toEqual({ [`F${ANO}`]: 1 });
+    const g = await factura();
+    expect((await pide({ accion: 'terminar', id: g.id, rev: 1 })).numero).toBe(`F${ANO}-002`);
+    // Cobrada o con una rectificativa detrás, se queda
+    await pide({ accion: 'estado', id: g.id, estado: 'cobrada' }); await pide({ accion: 'borrar', ids: [g.id] });
+    expect((await pide({ accion: 'eliminar', ids: [g.id] })).no).toEqual([`F${ANO}-002`]);
+    // Queda apuntado qué se eliminó, sin datos del cliente
+    const reg = e.DB.db.prepare("SELECT detalle FROM registro WHERE que = 'documento eliminado' ORDER BY id").all() as { detalle: string }[];
+    expect(reg.map((x) => JSON.parse(x.detalle))).toEqual([{ tipo: 'factura', numero: `F${ANO}-003` }, { tipo: 'factura', numero: `F${ANO}-002` }]);
+  });
+  it('cada documento lleva el sello del estudio, el segundo, los dos o ninguno', () => {
+    const n = (o: object, id: Tipo = 'factura') => { const h = hoja(id, datos({ fac_fecha: hoy, cob_f: '2026-12-20' }), YO, o); return [(h.match(/<svg class="sello/g) ?? []).length, /PAGADO/.test(h), /RECIBIDO/.test(h)]; };
+    expect(n({})).toEqual([0, false, false]);
+    expect(n({ sello: true })).toEqual([1, false, false]);
+    expect(n({ marca: 'pagado:2026-12-22' })).toEqual([1, true, false]);
+    expect(n({ sello: true, marca: 'recibido:2026-12-22' })).toEqual([2, false, true]);
+    expect(n({ sello: true, marca: 'recibido' }, 'condiciones')).toEqual([2, false, true]);
+    expect(hoja('recibo', datos({ cob_f: '2026-12-20' }), YO, { marca: 'pagado' })).toContain('20/12/2026');
+  });
+  it('no acepta sellos inventados', async () => {
+    const f = await factura();
+    for (const m of ['<b>', 'pagado:ayer', 'otro:2026-12-22', ':2026-12-22']) expect((await pide({ accion: 'sello', id: f.id, sello: true, marca: m })).s).toBe(400);
   });
   it('guarda cada cliente una vez', async () => {
     const a = await pide({ accion: 'cliente', datos: { cli_nombre: 'Ana', cli_nif: '' } });

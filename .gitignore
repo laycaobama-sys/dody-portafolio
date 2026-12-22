@@ -17,3 +17,6 @@ pack-instagram
 kit-negocio
 # Los vídeos de Instagram pesan mucho: se suben a la web, no a GitHub. Se crean con npm run reels
 public/ig/*.mp4
+
+# Propuestas para clientes: llevan sus datos y los míos
+propuestas

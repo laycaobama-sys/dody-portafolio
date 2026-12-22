@@ -4,16 +4,16 @@ const TRAZO = 'M432.5 470.3L439.8 460.1L446.6 449.9L454.2 440.4L463.0 432.0L472.
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 let n = 0;
 
-/** `nif` sale en la parte de abajo. `banda` cruza el centro, por ejemplo «PAGADO» en los recibos. */
-export function sello(nif = '', banda = ''): string {
+/** `nif` sale en la parte de abajo. `banda` cruza el centro, por ejemplo «PAGADO», con su fecha debajo. */
+export function sello(nif = '', banda = '', fecha = '', tinta = ''): string {
   const i = `s${++n}`, abajo = nif ? `NIF ${nif}` : 'IBRAGUIMOVSTUDIO.COM';
-  return `<svg class="sello" viewBox="0 0 400 400" role="img" aria-label="Sello de Ibraguimov Studio${banda ? `: ${esc(banda.toLowerCase())}` : ''}">
+  return `<svg class="sello${tinta ? ` sello--${tinta}` : ''}" viewBox="0 0 400 400" role="img" aria-label="Sello de Ibraguimov Studio${banda ? `: ${esc(banda.toLowerCase())}` : ''}">
 <defs><path id="${i}a" d="M51 200A149 149 0 0 1 349 200"/><path id="${i}b" d="M32 200A168 168 0 0 0 368 200"/>
 <mask id="${i}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1212" height="700"><rect width="1212" height="700" fill="#fff"/><path d="${TRAZO}" fill="#000" stroke="#000" stroke-width="13"/></mask></defs>
 <g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="194" stroke-width="6"/><circle cx="200" cy="200" r="183" stroke-width="1.6"/><circle cx="200" cy="200" r="136" stroke-width="1.6"/></g>
 <g fill="currentColor"><text font-family="Bodoni,Georgia,serif" style="font-variation-settings:'opsz' 6" font-size="30" font-weight="650" letter-spacing="3.6" text-anchor="middle"><textPath href="#${i}a" startOffset="50%">IBRAGUIMOV STUDIO</textPath></text>
 <text font-family="Hanken,system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="3" text-anchor="middle"><textPath href="#${i}b" startOffset="50%">${esc(abajo)}</textPath></text>
 <circle cx="41" cy="212" r="4.5"/><circle cx="359" cy="212" r="4.5"/>
-<g transform="translate(200 ${banda ? 178 : 200}) scale(${banda ? 0.36 : 0.42}) translate(-609 -312)"><path d="${LETRAS}" fill-rule="evenodd" mask="url(#${i}m)"/><path d="${TRAZO}"/></g>
-${banda ? `<text x="200" y="284" text-anchor="middle" font-family="Hanken,system-ui,sans-serif" font-size="32" font-weight="750" letter-spacing="5">${esc(banda)}</text>` : ''}</g></svg>`;
+<g transform="translate(200 ${banda ? (fecha ? 160 : 178) : 200}) scale(${banda ? (fecha ? 0.32 : 0.36) : 0.42}) translate(-609 -312)"><path d="${LETRAS}" fill-rule="evenodd" mask="url(#${i}m)"/><path d="${TRAZO}"/></g>
+${banda ? `<text x="200" y="${fecha ? 262 : 284}" text-anchor="middle" font-family="Hanken,system-ui,sans-serif" font-size="${banda.length > 8 ? 30 : 34}" font-weight="750" letter-spacing="${banda.length > 8 ? 3 : 5}">${esc(banda)}</text>${fecha ? `<text x="200" y="294" text-anchor="middle" font-family="Hanken,system-ui,sans-serif" font-size="24" font-weight="650" letter-spacing="1.5">${esc(fecha)}</text>` : ''}` : ''}</g></svg>`;
 }

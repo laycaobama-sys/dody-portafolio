@@ -41,6 +41,13 @@ export const MOTIVOS: Record<string, { n: string; mencion: string; factura: bool
   otro: { n: 'Otro motivo', mencion: '', factura: true },
 };
 
+/** El segundo sello: lo que pone y su tinta. El primero es siempre el del estudio. */
+export const MARCAS: Record<string, { n: string; tinta: string }> = {
+  recibido: { n: 'Recibido', tinta: '' }, pagado: { n: 'Pagado', tinta: 'verde' }, aceptado: { n: 'Aceptado', tinta: 'verde' }, entregado: { n: 'Entregado', tinta: '' }, copia: { n: 'Copia', tinta: '' }, anulado: { n: 'Anulado', tinta: 'roja' },
+};
+/** «pagado:2026-12-22» → ['pagado', '2026-12-22'] */
+export const parteMarca = (m = ''): [string, string] => { const [a = '', f = ''] = m.split(':'); return MARCAS[a] ? [a, f] : ['', '']; };
+
 export const centimos = (x: string | undefined): number | null => {
   let s = (x ?? '').replace(/[€\s]/g, '');
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
