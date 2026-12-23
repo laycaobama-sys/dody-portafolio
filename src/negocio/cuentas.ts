@@ -121,7 +121,7 @@ export function calcula(d: Datos, yo: Campos = {}): Cuentas {
     precio_corto: !hay ? '' : con ? `${euros(tot.total)}, IVA incluido` : motivo === 'aparte' ? `${euros(base)} más IVA` : euros(base),
     hora_txt: euroTexto(v.hora), mes_txt: mes ? euros(mes.base) : '', cam_base: cam ? euros(cam.base) : '', cam_dias: v.cam_dias ? (/^\d+$/.test(v.cam_dias) ? `${v.cam_dias} ${v.cam_dias === '1' ? 'día' : 'días'}` : v.cam_dias) : '',
     fac_total: fac ? euros2(fac.pagar) : '', fac_fechaT: dia(v.fac_fecha), fac_vence: dia(limite(v.fac_fecha, v.fac_dias)), fac_opT: dia(v.fac_op), concepto: fac ? fac.l.map((x) => x.c).filter(Boolean).join(' · ') : '',
-    rec_fechaT: dia(v.rec_fecha), rec_de_fecha: dia(v.rec_de_f), rec_nota: rec ? `Importe que devuelvo al Cliente: **${euros2(-rec.pagar)}**.` : '',
+    rec_fechaT: dia(v.rec_fecha), rec_de_fecha: dia(v.rec_de_f), rec_nota: rec ? `Importe a favor del Cliente: **${euros2(-rec.pagar)}**. Si la factura que se corrige no está pagada, se descuenta de ella.` : '',
     cob_fecha: v.cob_texto?.trim() || dia(v.cob_f), cob_fT: dia(v.cob_f), cob_pendiente: v.cob_nota?.trim() ? v.cob_nota : !fac || !tramo ? '' : faltan ? `Queda pendiente del presupuesto: ${euros2(faltan)}.` : 'Con este pago queda abonado todo el presupuesto.',
     trato: v.cli_trato || ((v.cli_contacto || (tipo === 'particular' ? v.cli_nombre : '')) ?? '').trim().split(' ')[0]!,
   };

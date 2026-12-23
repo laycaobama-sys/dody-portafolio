@@ -249,5 +249,10 @@ describe('documentos en el panel', () => {
     expect((await pide({ accion: 'terminar', id: r.id, rev: 1 })).numero).toBe(`R${ANO}-001`);
     expect((await pide()).documentos[0].importe).toBe(-10600);
     expect(resumen('rectificativa', datos({ rec_imp: '-100' })).importe).toBe(-12100);
+    // Anular una factura sin pagar no promete una devolución
+    const papel = hoja('rectificativa', datos({ rec_imp: '100' }), {}, { numero: null });
+    expect(papel).toContain('Si la factura que se corrige no está pagada, se descuenta de ella');
+    expect(papel).not.toContain('devuelvo');
+    expect(hoja('rectificativa', datos({ rec_imp: '100', iva_modo: 'sin', iva_motivo: 'otro', iva_texto: 'Texto propio' }), {}, { numero: null })).not.toContain('no sujeto');
   });
 });
