@@ -14,7 +14,7 @@ fecha: 2026-12-27
 | ¿Quién es el responsable? | Dody Ibraguimov (Ibraguimov Studio) |
 | ¿Para qué se usan tus datos? | Para responderte, prepararte un presupuesto y, si lo aceptas, hacer el trabajo. Si dejas una opinión, para comprobarla y publicarla |
 | ¿Con qué base legal? | Tu petición de presupuesto, tu consentimiento y, si contratas, el contrato y la ley |
-| ¿Se ceden a alguien? | No, salvo obligación legal. Intervienen Cloudflare, Google, Meta (WhatsApp e Instagram), Composio y Anthropic como proveedores |
+| ¿Se ceden a alguien? | No, salvo obligación legal. Intervienen Cloudflare, Google, Meta (WhatsApp e Instagram), Zernio, Composio y Anthropic como proveedores |
 | ¿Qué derechos tienes? | Acceso, rectificación, supresión, oposición, limitación y portabilidad |
 
 ## Responsable del tratamiento
@@ -95,7 +95,7 @@ No se ceden datos a terceros salvo obligación legal. Estos proveedores intervie
 - **Cloudflare, Inc.:** aloja y protege la web, guarda las opiniones y los presupuestos, contratos y facturas de los clientes en una zona privada, y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
 - **Google Ireland Ltd. (Gmail):** si escribes por correo o dejas una opinión, porque el aviso llega a ese correo.
 - **WhatsApp Ireland Ltd. (Meta):** si escribes por WhatsApp. Al abrir el chat se aplican también [sus condiciones de privacidad](https://www.whatsapp.com/legal/privacy-policy-eea).
-- **Meta Platforms Ireland Ltd. (Instagram), Composio y Anthropic:** si comentas o escribes por Instagram. Instagram guarda la conversación, Composio la conecta con el asistente y Anthropic, que ofrece el asistente Claude, procesa el texto para preparar la respuesta.
+- **Meta Platforms Ireland Ltd. (Instagram), Zernio Software SL, Composio y Anthropic:** si comentas o escribes por Instagram. Instagram guarda la conversación, Zernio envía las primeras respuestas automáticas y guarda una copia de los mensajes, Composio la conecta con el asistente y Anthropic, que ofrece el asistente Claude, procesa el texto para preparar la respuesta.
 
 Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. Composio es una empresa de Estados Unidos y sus condiciones están en [su contrato de tratamiento de datos](https://composio.dev/legal/dpa). Los demás lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.
 

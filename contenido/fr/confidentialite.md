@@ -15,7 +15,7 @@ fecha: 2026-12-27
 | Qui est responsable ? | Dody Ibraguimov (Ibraguimov Studio), à Madrid, en Espagne |
 | À quoi servent vos données ? | À vous répondre, préparer un devis et, si vous l'acceptez, faire le travail |
 | Sur quelle base ? | Votre demande, votre consentement et, en cas de contrat, le contrat et la loi |
-| Sont-elles cédées ? | Non, sauf obligation légale. Cloudflare, Google, Meta (WhatsApp et Instagram), Composio et Anthropic interviennent comme prestataires |
+| Sont-elles cédées ? | Non, sauf obligation légale. Cloudflare, Google, Meta (WhatsApp et Instagram), Zernio, Composio et Anthropic interviennent comme prestataires |
 | Quels sont vos droits ? | Accès, rectification, effacement, opposition, limitation et portabilité |
 
 ## Responsable du traitement
@@ -55,7 +55,7 @@ Si votre navigateur envoie « Do Not Track » ou « Global Privacy Control », v
 
 ## Prestataires
 
-Cloudflare, Inc. héberge et protège le site ; Google Ireland Ltd. intervient si vous écrivez par e-mail ou laissez un avis ; WhatsApp Ireland Ltd. si vous écrivez par WhatsApp ; Meta Platforms Ireland Ltd. (Instagram), Composio et Anthropic (assistant Claude) si vous commentez ou écrivez sur Instagram. Certains peuvent traiter des données hors de l'Espace économique européen avec des garanties adaptées, comme le cadre de protection des données UE-États-Unis ou les clauses contractuelles types.
+Cloudflare, Inc. héberge et protège le site ; Google Ireland Ltd. intervient si vous écrivez par e-mail ou laissez un avis ; WhatsApp Ireland Ltd. si vous écrivez par WhatsApp ; Meta Platforms Ireland Ltd. (Instagram), Zernio Software SL (premières réponses automatiques), Composio et Anthropic (assistant Claude) si vous commentez ou écrivez sur Instagram. Certains peuvent traiter des données hors de l'Espace économique européen avec des garanties adaptées, comme le cadre de protection des données UE-États-Unis ou les clauses contractuelles types.
 
 ## Vos droits
 

@@ -15,7 +15,7 @@ fecha: 2026-12-27
 | Chi è il titolare? | Dody Ibraguimov (Ibraguimov Studio), a Madrid, in Spagna |
 | A cosa servono i dati? | A risponderti, preparare un preventivo e, se lo accetti, fare il lavoro |
 | Su quale base? | La tua richiesta, il tuo consenso e, in caso di incarico, il contratto e la legge |
-| Vengono ceduti? | No, salvo obbligo di legge. Cloudflare, Google, Meta (WhatsApp e Instagram), Composio e Anthropic intervengono come fornitori |
+| Vengono ceduti? | No, salvo obbligo di legge. Cloudflare, Google, Meta (WhatsApp e Instagram), Zernio, Composio e Anthropic intervengono come fornitori |
 | Quali diritti hai? | Accesso, rettifica, cancellazione, opposizione, limitazione e portabilità |
 
 ## Titolare del trattamento
@@ -55,7 +55,7 @@ Se il tuo browser invia «Do Not Track» o «Global Privacy Control», la tua vi
 
 ## Fornitori
 
-Cloudflare, Inc. ospita e protegge il sito; Google Ireland Ltd. interviene se scrivi per email o lasci una recensione; WhatsApp Ireland Ltd. se scrivi su WhatsApp; Meta Platforms Ireland Ltd. (Instagram), Composio e Anthropic (assistente Claude) se commenti o scrivi su Instagram. Alcuni possono trattare dati fuori dallo Spazio economico europeo con garanzie adeguate, come il quadro UE-USA per la protezione dei dati o le clausole contrattuali tipo.
+Cloudflare, Inc. ospita e protegge il sito; Google Ireland Ltd. interviene se scrivi per email o lasci una recensione; WhatsApp Ireland Ltd. se scrivi su WhatsApp; Meta Platforms Ireland Ltd. (Instagram), Zernio Software SL (prime risposte automatiche), Composio e Anthropic (assistente Claude) se commenti o scrivi su Instagram. Alcuni possono trattare dati fuori dallo Spazio economico europeo con garanzie adeguate, come il quadro UE-USA per la protezione dei dati o le clausole contrattuali tipo.
 
 ## I tuoi diritti
 
