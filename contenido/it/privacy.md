@@ -6,7 +6,7 @@ titulo: Informativa sulla privacy · Ibraguimov Studio
 descripcion: Quali dati tratta Ibraguimov Studio quando scrivi, perché, per quanto tempo e come esercitare i tuoi diritti.
 h1: Informativa sulla privacy
 entrada: Cosa succede ai tuoi dati quando visiti il sito o mi scrivi, spiegato in modo semplice.
-fecha: 2026-12-15
+fecha: 2026-12-27
 ---
 ## In breve
 
@@ -15,7 +15,7 @@ fecha: 2026-12-15
 | Chi è il titolare? | Dody Ibraguimov (Ibraguimov Studio), a Madrid, in Spagna |
 | A cosa servono i dati? | A risponderti, preparare un preventivo e, se lo accetti, fare il lavoro |
 | Su quale base? | La tua richiesta, il tuo consenso e, in caso di incarico, il contratto e la legge |
-| Vengono ceduti? | No, salvo obbligo di legge. Cloudflare, Google e WhatsApp intervengono come fornitori |
+| Vengono ceduti? | No, salvo obbligo di legge. Cloudflare, Google, Meta (WhatsApp e Instagram), Composio e Anthropic intervengono come fornitori |
 | Quali diritti hai? | Accesso, rettifica, cancellazione, opposizione, limitazione e portabilità |
 
 ## Titolare del trattamento
@@ -25,6 +25,10 @@ Dody Ibraguimov (Ibraguimov Studio) · codice fiscale spagnolo {{nif}} · {{domi
 ## Il modulo
 
 Il modulo di contatto non invia nulla a un server di questo sito. Si apre il tuo WhatsApp o la tua email con il messaggio già scritto e decidi tu se inviarlo.
+
+## Messaggi e commenti su Instagram
+
+Se commenti o scrivi a @ibraguimovstudio, un assistente automatico con intelligenza artificiale legge il tuo messaggio e ti risponde a nome dello studio. Si presenta sempre come assistente. Prezzi e accordi li decide solo Dody Ibraguimov, che legge le conversazioni e le continua. Se preferisci parlare solo con una persona, dillo nella chat.
 
 ## Recensioni dei clienti
 
@@ -51,10 +55,10 @@ Se il tuo browser invia «Do Not Track» o «Global Privacy Control», la tua vi
 
 ## Fornitori
 
-Cloudflare, Inc. ospita e protegge il sito; Google Ireland Ltd. interviene se scrivi per email o lasci una recensione; WhatsApp Ireland Ltd. se scrivi su WhatsApp. Alcuni possono trattare dati fuori dallo Spazio economico europeo con garanzie adeguate, come il quadro UE-USA per la protezione dei dati o le clausole contrattuali tipo.
+Cloudflare, Inc. ospita e protegge il sito; Google Ireland Ltd. interviene se scrivi per email o lasci una recensione; WhatsApp Ireland Ltd. se scrivi su WhatsApp; Meta Platforms Ireland Ltd. (Instagram), Composio e Anthropic (assistente Claude) se commenti o scrivi su Instagram. Alcuni possono trattare dati fuori dallo Spazio economico europeo con garanzie adeguate, come il quadro UE-USA per la protezione dei dati o le clausole contrattuali tipo.
 
 ## I tuoi diritti
 
 Scrivi a [{{email}}](mailto:{{email}}) per consultare, correggere o cancellare i tuoi dati, opporti al loro uso, limitarlo, portarli altrove o ritirare il consenso. Puoi anche rivolgerti all'[autorità spagnola](https://www.aepd.es) o a quella del tuo paese.
 
-*Ultimo aggiornamento: 15 dicembre 2026. In caso di differenze vale la [versione spagnola](/legal/privacidad).*
+*Ultimo aggiornamento: 27 dicembre 2026. In caso di differenze vale la [versione spagnola](/legal/privacidad).*

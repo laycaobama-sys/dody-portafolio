@@ -6,7 +6,7 @@ titulo: Privacy policy · Ibraguimov Studio
 descripcion: What data Ibraguimov Studio handles when you write, what for, how long it is kept and how to exercise your rights.
 h1: Privacy policy
 entrada: What happens to your data when you visit this website or write to me, in plain words.
-fecha: 2026-12-15
+fecha: 2026-12-27
 ---
 ## Quick summary
 
@@ -15,7 +15,7 @@ fecha: 2026-12-15
 | Who is responsible? | Dody Ibraguimov (Ibraguimov Studio), in Madrid, Spain |
 | What is your data used for? | To answer you, prepare a quote and, if you accept it, do the work. If you leave a review, to check it and publish it |
 | On what legal basis? | Your request for a quote, your consent and, if you hire me, the contract and the law |
-| Is it shared? | No, except when the law requires it. Cloudflare, Google and WhatsApp act as providers |
+| Is it shared? | No, except when the law requires it. Cloudflare, Google, Meta (WhatsApp and Instagram), Composio and Anthropic act as providers |
 | What rights do you have? | Access, correction, deletion, objection, restriction and portability |
 
 ## Data controller
@@ -29,6 +29,12 @@ Only what you send. When you get in touch: your name, your phone number or email
 ## How the contact form works
 
 The contact form does not send anything to a server of this website. When you press the button, your own WhatsApp or email program opens with the message already written, and you decide whether to send it.
+
+## Messages and comments on Instagram
+
+If you comment or write to @ibraguimovstudio, an automatic assistant that uses artificial intelligence reads your message and replies on behalf of the studio. It always says it is an assistant. It does not set prices or close deals: Dody Ibraguimov does that, and he reads and continues the conversations.
+
+If you would rather deal only with a person, say so in the chat and the assistant stops replying. Do not send bank details, passwords or documents through Instagram.
 
 ## Client reviews
 
@@ -73,8 +79,9 @@ If your browser sends "Do Not Track" or "Global Privacy Control", your visit is 
 - **Cloudflare, Inc.:** hosts and protects the website, stores the reviews and forwards the domain's email. It handles technical connection data, such as the IP address, to serve pages and stop attacks.
 - **Google Ireland Ltd. (Gmail):** if you write by email or leave a review, because the notice goes to that inbox.
 - **WhatsApp Ireland Ltd. (Meta):** if you write by WhatsApp, under [its own privacy policy](https://www.whatsapp.com/legal/privacy-policy-eea).
+- **Meta Platforms Ireland Ltd. (Instagram), Composio and Anthropic:** if you comment or write on Instagram. Instagram stores the conversation, Composio connects it to the assistant, and Anthropic, which provides the Claude assistant, processes the text to prepare the reply.
 
-Some of these providers may handle data outside the European Economic Area. When they do, they use safeguards such as the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.
+Some of these providers may handle data outside the European Economic Area. Composio is a United States company and its terms are in [its data processing addendum](https://composio.dev/legal/dpa). The others use safeguards such as the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.
 
 ## Your rights
 
@@ -82,4 +89,4 @@ You can ask for access to your data, correct it, delete it, object to its use, r
 
 If you believe your request was not handled properly, you can complain to the [Spanish Data Protection Agency](https://www.aepd.es) or to the authority in your country.
 
-*Last updated: 15 December 2026. If this translation and the Spanish version differ, the [Spanish version](/legal/privacidad) applies.*
+*Last updated: 27 December 2026. If this translation and the Spanish version differ, the [Spanish version](/legal/privacidad) applies.*

@@ -32,7 +32,7 @@
   ]
  },
  "ritmo": {
-  "dias": "lunes, miércoles, viernes y domingo",
+  "dias": "todos los días hasta el 29 de enero",
   "hora": "20:00, hora de Madrid",
   "sin_publicar": [
    "2026-12-25",
@@ -317,6 +317,15 @@
    "texto": "Tres siglas que suenan raras y significan algo sencillo:\n\nSEO: que salgas en Google.\nAEO: que Google use tu texto como respuesta.\nGEO: que ChatGPT y otros asistentes te puedan nombrar.\n\nComparten la base, así que casi todo el trabajo sirve para los tres. Y desconfía de quien te garantice el primer puesto: eso no lo decide nadie más que el buscador.\n\nEmpieza por los cuatro pasos de la quinta imagen. Son gratis.\n\n¿Has preguntado alguna vez a ChatGPT por lo que vendes? ¿Saliste?\n\n#seo #geo #aeo #posicionamientoweb #chatgpt"
   },
   {
+   "id": "p01-cerrado",
+   "fecha": "2026-12-29T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "ABIERTO",
+   "reel": "premium-01-cerrado",
+   "texto": "Son las doce menos diez de la noche. Alguien busca una peluquería, un taller o un dentista cerca de casa.\n\nEncuentra tu negocio, abre tu web y no carga. O carga y no dice cómo pedir cita. Así que abre la siguiente.\n\nTu local tiene horario. Tu web no debería tenerlo.\n\nComenta «ABIERTO» y te mando una herramienta gratis para que te escriban aunque estés cerrado.\n\n#paginasweb #negociolocal #peluqueria #autonomos #madrid"
+  },
+  {
    "id": "09-rutina",
    "fecha": "2026-12-30T20:00:00+01:00",
    "tipo": "carrusel",
@@ -439,6 +448,15 @@
    "texto": "Feliz año. Si uno de tus propósitos es entrenar, empieza con algo que puedas cumplir.\n\nEn DNI Gym eliges un reto de 30 días, para hacer en casa y sin material, o una rutina con las series y los descansos ya puestos.\n\nEs gratis, sin tarjeta y sin anuncios: dnigym.com\n\nLa he creado yo. Si la pruebas, cuéntame qué le falta.\n\n#propositos2027 #retofitness #entrenarencasa #gimnasio #fitness"
   },
   {
+   "id": "p05-de-cinco-a-una",
+   "fecha": "2027-01-02T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "APP",
+   "reel": "premium-05-de-cinco-a-una",
+   "texto": "El cuaderno. La hoja de cálculo. El WhatsApp. La calculadora. Y tu memoria.\n\nSi para saber qué te debe un cliente tienes que mirar en cinco sitios, un día se te va a escapar algo.\n\nHago aplicaciones a medida: tu agenda, tus clientes y tus cobros en la misma pantalla. Lo que usas, y nada más. Y si ya existe un programa que te sirve, te lo digo.\n\nComenta «APP» y te mando la guía para saber si te hace falta una app o te basta con una web.\n\nLos datos del vídeo son de ejemplo.\n\n#aplicaciones #autonomos #pymes #gestion #organizacion"
+  },
+  {
    "id": "11-pruebas",
    "fecha": "2027-01-03T20:00:00+01:00",
    "tipo": "reel",
@@ -509,12 +527,54 @@
    "texto": "Cuatro mensajes de WhatsApp para copiar en tu negocio: peluquería, tienda, taller y clínica.\n\nSi el mensaje ya viene escrito, el cliente solo completa y envía. Y tú recibes el día, la hora y el nombre a la primera.\n\nHe hecho una herramienta gratuita que crea ese enlace y su código QR para el mostrador. No pide registro y no guarda tu número. Está en el enlace de mi perfil.\n\nSi tu negocio no está en la lista, dime cuál es y te escribo uno.\n\n#whatsappbusiness #hosteleria #restaurantes #comerciolocal #autonomos"
   },
   {
+   "id": "p03-la-llamada",
+   "fecha": "2027-01-07T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "RESERVAS",
+   "ia": true,
+   "reel": "premium-03-la-llamada",
+   "texto": "Suena el teléfono justo cuando tienes las manos en la masa. No lo coges. Y quien llamaba ya está llamando a otro.\n\nCon una página de reservas, el cliente elige día, hora y cuántos son. A ti te llega escrito y sigues trabajando.\n\nComenta «RESERVAS» y te mando la guía para recibir reservas por WhatsApp, con mensajes de ejemplo.\n\nLos datos del vídeo son de ejemplo.\n\n#restaurantes #hosteleria #reservas #bares #negociolocal"
+  },
+  {
    "id": "13-auditoria",
    "fecha": "2027-01-08T20:00:00+01:00",
    "tipo": "reel",
    "reel": "auditoria",
    "portada": 1.9,
    "texto": "Escribes la dirección de tu web y te dice qué nota saca y qué arreglar primero.\n\nLa auditoría de DNI Growth es gratis, no pide registro y revisa hasta cinco páginas. En el vídeo la paso a la web de mi propio estudio, porque no iba a pedirte que probaras algo que yo no he probado.\n\nEs una aplicación mía: dnigrowth.com\n\nPon tu nota en los comentarios. Si es baja, te digo por dónde empezaría.\n\n#auditoriaseo #seo #paginasweb #pymes #marketingdigital"
+  },
+  {
+   "id": "p08-tu-restaurante",
+   "fecha": "2027-01-09T20:00:00+01:00",
+   "tipo": "carrusel",
+   "premium": true,
+   "clave": "RESERVAS",
+   "ia": true,
+   "laminas": [
+    {
+     "alt": "Lámina 1 de 7. Lo que tu web debería hacer por tu restaurante. Cinco cosas. Cuenta cuántas hace la tuya."
+    },
+    {
+     "alt": "Lámina 2 de 7. La carta, al día. Cambias tú un plato o un precio, y el QR de la mesa sigue siendo el mismo."
+    },
+    {
+     "alt": "Lámina 3 de 7. Reservar sin llamar. Día, hora y cuántos vienen. Te llega ya escrito."
+    },
+    {
+     "alt": "Lámina 4 de 7. Decir si estás abierto. El horario, los festivos y cómo llegar, a la vista."
+    },
+    {
+     "alt": "Lámina 5 de 7. Recoger los encargos. Cada pedido entra ordenado, sin notas sueltas."
+    },
+    {
+     "alt": "Lámina 6 de 7. Dejarte cocinar. Lo de siempre lo contesta la web. Tú sigues a lo tuyo."
+    },
+    {
+     "alt": "Lámina 7 de 7. ¿Cuántas hace la tuya? Te enseño cómo quedaría en tu local. Escríbeme «RESERVAS»"
+    }
+   ],
+   "texto": "Cinco cosas que la web de un restaurante debería hacer:\n\n1. Tener la carta al día.\n2. Dejar reservar sin llamar.\n3. Decir si estás abierto.\n4. Recoger los encargos ordenados.\n5. Dejarte cocinar.\n\n¿Cuántas hace la tuya? Comenta «RESERVAS» y te mando la guía para recibir pedidos y reservas por WhatsApp.\n\n#restaurantes #hosteleria #cartadigital #bares #cafeterias"
   },
   {
    "id": "14-web-o-app",
@@ -605,6 +665,16 @@
    "texto": "¿Has visto esos canales de YouTube que emiten música a cualquier hora? No hay nadie despierto detrás.\n\nCon DNI Directos subes tus vídeos, eliges el horario y el directo empieza y termina solo. Tu ordenador puede estar apagado, y si algo falla te avisa.\n\nTiene un plan gratis para probar: dnidirectos.com. Es una aplicación mía y el panel del vídeo lleva datos de ejemplo.\n\n¿Qué pondrías en un canal que nunca se apaga?\n\n#youtube #directo24horas #streaming #creadoresdecontenido #twitch"
   },
   {
+   "id": "p06-las-mismas-preguntas",
+   "fecha": "2027-01-12T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "IA",
+   "ia": true,
+   "reel": "premium-06-las-mismas-preguntas",
+   "texto": "«¿Abrís hoy?» «¿Cuánto cuesta?» «¿Tenéis hueco?»\n\nLas contestas tú, cada día, también cenando.\n\nUn asistente puede contestar esas preguntas con los datos de tu negocio: tu horario, tus precios, tus huecos. Dice que es un asistente, no se inventa nada y, si no lo sabe, te avisa.\n\nComenta «IA» y te mando la guía para poner uno en tu negocio, con los límites que le pondría.\n\nLa conversación del vídeo es de ejemplo.\n\n#inteligenciaartificial #chatbot #atencionalcliente #pymes #autonomos"
+  },
+  {
    "id": "16-que-arreglar",
    "fecha": "2027-01-13T20:00:00+01:00",
    "tipo": "carrusel",
@@ -662,12 +732,70 @@
    "texto": "Una lista de cien fallos no ayuda a nadie. Lo útil es saber cuál va primero.\n\nSi Google no puede leer tu web, da igual lo bonita que sea. Si no se abre bien en el móvil, da igual lo que diga. Por eso empiezo siempre por ahí y dejo el logotipo para el final.\n\nDNI Growth, una aplicación mía, hace esa revisión gratis y te dice qué pesa más. Está en dnigrowth.com\n\n¿Qué es lo que más te preocupa de tu web ahora mismo?\n\n#seo #posicionamientoweb #paginasweb #pymes #marketingdigital"
   },
   {
+   "id": "p11-ia-si-y-no",
+   "fecha": "2027-01-14T20:00:00+01:00",
+   "tipo": "carrusel",
+   "premium": true,
+   "clave": "IA",
+   "ia": true,
+   "laminas": [
+    {
+     "alt": "Lámina 1 de 6. ¿Una IA contestando a tus clientes? Qué sí, qué no y quién manda."
+    },
+    {
+     "alt": "Lámina 2 de 6. Lo que sí. Decir tu horario y dónde estás. Dar los precios que tú has puesto. Apuntar una cita o una reserva. Contestar de madrugada"
+    },
+    {
+     "alt": "Lámina 3 de 6. Lo que no. Inventarse un precio. Prometer una fecha. Cerrar un trato sin ti. Hacerse pasar por una persona"
+    },
+    {
+     "alt": "Lámina 4 de 6. Si no lo sabe, te avisa. Pasa la conversación a una persona. Decides tú."
+    },
+    {
+     "alt": "Lámina 5 de 6. Empieza por una sola tarea. Las preguntas que más se repiten. Si recibes dos mensajes al día, no te hace falta."
+    },
+    {
+     "alt": "Lámina 6 de 6. ¿Qué te preguntan todos los días? Dímelo y te cuento en qué te ahorraría tiempo. Escríbeme «IA»"
+    }
+   ],
+   "texto": "Una IA que contesta a tus clientes puede ser una ayuda o un problema. Depende de lo que le dejes hacer.\n\nSí: horarios, los precios que tú has puesto, apuntar una cita.\nNo: inventarse un precio, prometer una fecha, cerrar un trato sin ti.\n\nY siempre tiene que decir que es un asistente.\n\n¿Qué te preguntan a ti todos los días? Comenta «IA» y te mando la guía para poner un asistente en tu negocio.\n\n#inteligenciaartificial #chatbot #pymes #negociolocal #atencionalcliente"
+  },
+  {
    "id": "17-precio",
    "fecha": "2027-01-15T20:00:00+01:00",
    "tipo": "reel",
    "reel": "precio",
    "portada": 3.4,
    "texto": "¿Cuánto cuesta una web? En diciembre abrí las tarifas de 16 proveedores españoles y apunté 31 precios.\n\nPara una web de empresa, el precio de partida va de 99 € a 2.400 €. La mitad está por debajo de 574 €.\n\nCambian las páginas, los textos, las fotos y lo que la web tiene que hacer. Por eso, antes de comparar, haz las cuatro preguntas del vídeo.\n\nEs una muestra pequeña, del 15 de diciembre de 2026. Está entera, con la fuente de cada precio, en el enlace de mi perfil.\n\n¿Qué te han pedido a ti?\n\n#preciosweb #paginasweb #diseñoweb #autonomos #pymes"
+  },
+  {
+   "id": "p09-tus-citas",
+   "fecha": "2027-01-16T20:00:00+01:00",
+   "tipo": "carrusel",
+   "premium": true,
+   "clave": "APP",
+   "ia": true,
+   "laminas": [
+    {
+     "alt": "Lámina 1 de 6. ¿Dónde apuntas las citas? Para peluquerías, clínicas, talleres y academias."
+    },
+    {
+     "alt": "Lámina 2 de 6. Señales de que ya no te cabe. Miras en tres sitios para dar una hora. Has citado a dos personas a la vez. Preguntas lo que ya te contaron. Tu agenda solo la entiendes tú"
+    },
+    {
+     "alt": "Lámina 3 de 6. Júntalo en un sitio. Agenda, clientes y cobros en una app con tu nombre."
+    },
+    {
+     "alt": "Lámina 4 de 6. Qué puede llevar dentro. Las citas y los huecos libres. La ficha de cada cliente. Los cobros de la semana. Los avisos para que no se olviden. Y nada que no vayas a usar"
+    },
+    {
+     "alt": "Lámina 5 de 6. Cuándo no te hace falta. Si ya existe un programa que te funciona, quédate con él. Sale más barato, y te lo diré."
+    },
+    {
+     "alt": "Lámina 6 de 6. ¿Qué tarea te quita más tiempo? Cuéntamela y te digo si se puede quitar de en medio. Escríbeme «APP»"
+    }
+   ],
+   "texto": "Peluquerías, clínicas, talleres, academias: si vives de las citas, la agenda es el negocio.\n\nSeñales de que ya no te cabe: miras en tres sitios para dar una hora, has citado a dos personas a la vez, preguntas lo que ya te contaron.\n\nEn la quinta lámina te digo cuándo no necesitas una aplicación. También pasa.\n\n¿Qué tarea te quita más tiempo? Comenta «APP» y te mando la guía para saber si te hace falta una.\n\n#peluqueria #clinicas #talleres #academias #autonomos"
   },
   {
    "id": "18-app-gimnasio",
@@ -745,6 +873,16 @@
    "texto": "«¿Cuánto era?» «¿Para qué día lo quería?» «¿A nombre de quién?»\n\nEn la tienda de Corredera Gourmet, el cliente contesta a todo eso antes de escribir. Elige, pone cuándo lo recoge, y al negocio le llega un mensaje ordenado.\n\nLa web es de un cliente y está en correderamadrid.com. El pedido del vídeo es de ejemplo y no se llegó a enviar.\n\n¿Qué preguntas repites tú todos los días?\n\n#whatsappbusiness #tiendaonline #comerciolocal #hosteleria #pedidosonline"
   },
   {
+   "id": "p04-que-te-encuentren",
+   "fecha": "2027-01-19T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "MAPA",
+   "ia": true,
+   "reel": "premium-04-que-te-encuentren",
+   "texto": "Alguien busca lo que tú vendes, a dos calles de tu puerta. Y le salen otros.\n\nGoogle no adivina. Hay que contarle qué haces, dónde estás y cuándo abres, y contarlo igual en todas partes.\n\n¿Salir el primero? Nadie serio te lo puede prometer. Dejarlo bien contado, sí.\n\nComenta «MAPA» y te mando la guía para que te encuentren en Google y en ChatGPT.\n\n#seolocal #google #negociolocal #comerciolocal #madrid"
+  },
+  {
    "id": "20-ficha-google",
    "fecha": "2027-01-20T20:00:00+01:00",
    "tipo": "carrusel",
@@ -804,12 +942,52 @@
    "texto": "Cuando alguien busca «cerca de mí», lo primero que ve es el mapa. Y ahí manda tu ficha de Google, que es gratis.\n\nLa categoría es lo que más se descuida. Pon lo que eres, no todo lo que haces. Después, el horario con los festivos, los servicios uno a uno y fotos tuyas.\n\nCon las reseñas, paciencia: pídelas a clientes reales y contesta a todas. Ni las compres ni regales nada a cambio, porque Google lo prohíbe.\n\nGuárdalo y repasa la tuya esta semana. ¿Qué te falta?\n\n#googlemaps #seolocal #negocioslocales #comerciolocal #autonomos"
   },
   {
+   "id": "p10-antes-de-pagar",
+   "fecha": "2027-01-21T20:00:00+01:00",
+   "tipo": "carrusel",
+   "premium": true,
+   "clave": "PRECIO",
+   "laminas": [
+    {
+     "alt": "Lámina 1 de 7. Antes de pagar una web, pregunta esto. Guárdalo para cuando compares presupuestos."
+    },
+    {
+     "alt": "Lámina 2 de 7. ¿Qué incluye y qué no? Páginas, textos, fotos, idiomas. Lo que no está escrito, después se discute."
+    },
+    {
+     "alt": "Lámina 3 de 7. ¿A nombre de quién va el dominio? Es tu dirección en internet. Pide que se contrate a tu nombre."
+    },
+    {
+     "alt": "Lámina 4 de 7. ¿Qué se paga cada año? El dominio y el alojamiento se renuevan. En España, entre 50 y 500 € al año."
+    },
+    {
+     "alt": "Lámina 5 de 7. ¿Quién escribe los textos? Si nadie lo dice, seguramente te toque a ti. Mejor saberlo antes."
+    },
+    {
+     "alt": "Lámina 6 de 7. ¿Cuándo está lista? Pide una fecha por escrito y un enlace para ver cómo va."
+    },
+    {
+     "alt": "Lámina 7 de 7. Yo te lo doy por escrito. Escríbeme «PRECIO» y te digo cuánto costaría la tuya."
+    }
+   ],
+   "texto": "Guarda esto para el día que compares presupuestos.\n\n¿Qué incluye y qué no?\n¿A nombre de quién va el dominio?\n¿Qué se paga cada año?\n¿Quién escribe los textos?\n¿Cuándo está lista?\n\nSi te contestan las cinco por escrito, vas bien.\n\nComenta «PRECIO» y te mando la guía para comparar presupuestos sin llevarte un susto.\n\n#paginasweb #presupuesto #autonomos #emprendedores #pymes"
+  },
+  {
    "id": "21-ia",
    "fecha": "2027-01-22T20:00:00+01:00",
    "tipo": "reel",
    "reel": "chatgpt",
    "portada": 3.8,
    "texto": "Haz la prueba hoy: pregúntale a ChatGPT por lo que vendes, en tu ciudad, como lo haría un cliente.\n\nSi no sales, mira cuatro cosas: que tu web diga qué haces y dónde, que conteste a las dudas de tus clientes, que tu ficha de Google esté completa y que tengas reseñas reales.\n\nNadie puede garantizarte que te nombre. Quien te lo prometa, te engaña. Pero sí puedes ponérselo fácil.\n\n¿Qué te ha contestado? Cuéntamelo.\n\n#chatgpt #geo #inteligenciaartificial #seo #negocioslocales"
+  },
+  {
+   "id": "p07-la-prueba",
+   "fecha": "2027-01-23T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "PRUEBA",
+   "reel": "premium-07-la-prueba",
+   "texto": "Coge el móvil y abre tu web. Tres preguntas:\n\n¿Se abre antes de contar tres?\n¿Se lee sin abrir los dedos?\n¿Se puede reservar o escribir con un toque?\n\nSi has fallado una, ahí pierdes clientes.\n\nComenta «PRUEBA», pásame el enlace de tu web por mensaje y la hago yo también.\n\n#paginasweb #diseñoweb #negociolocal #autonomos #pymes"
   },
   {
    "id": "22-canal",
@@ -882,6 +1060,15 @@
     }
    ],
    "texto": "Quien te responde el primer mensaje es quien hace tu web. Soy yo.\n\nNo tienes que contar lo mismo a tres personas. Antes de empezar recibes un documento con lo que voy a hacer, lo que cuesta, cuándo lo tienes y también lo que no está incluido.\n\nMientras trabajo ves el avance en un enlace. Y cuando está listo, se publica en tu dominio.\n\n¿Qué es lo que más te ha molestado al encargar una web o un trabajo parecido?\n\n#diseñoweb #freelance #desarrolloweb #madrid #negocios"
+  },
+  {
+   "id": "p02-cuanto-cuesta",
+   "fecha": "2027-01-26T20:00:00+01:00",
+   "tipo": "reel",
+   "premium": true,
+   "clave": "PRECIO",
+   "reel": "premium-02-cuanto-cuesta",
+   "texto": "Preguntas en cinco sitios y te dan cinco precios. Normal que no te aclares.\n\nEsto es lo que se paga hoy en España, como orientación:\n\nPágina de captación (1 a 3 páginas): de 500 a 1.200 €\nWeb de negocio (4 a 8 páginas): de 800 a 2.500 €\nTienda pequeña (hasta 50 productos): de 1.500 a 3.500 €\n\nCambia según las páginas, si hay reservas o pagos, quién hace los textos y las fotos, y los idiomas.\n\nSon precios de mercado publicados por Cronoshare, consultados en diciembre de 2026. No son mis tarifas: el tuyo te lo doy por escrito antes de empezar.\n\nComenta «PRECIO» y te mando la guía completa: de qué depende y qué se paga cada año.\n\n#paginasweb #cuantocuesta #autonomos #emprendedores #tiendaonline"
   },
   {
    "id": "24-proceso",
@@ -1025,6 +1212,40 @@
     "ibraguimovstudio.com/opiniones"
    ],
    "pie": "Se publican las buenas y las malas"
+  }
+ ],
+ "historias_con_fecha": [
+  {
+   "id": "ph3-citas",
+   "fecha": "2027-01-02T20:00:00+01:00",
+   "clave": "APP"
+  },
+  {
+   "id": "ph1-reservar",
+   "fecha": "2027-01-07T20:00:00+01:00",
+   "clave": "RESERVAS",
+   "ia": true
+  },
+  {
+   "id": "ph5-preguntas",
+   "fecha": "2027-01-12T20:00:00+01:00",
+   "clave": "IA"
+  },
+  {
+   "id": "ph4-google",
+   "fecha": "2027-01-19T20:00:00+01:00",
+   "clave": "MAPA",
+   "ia": true
+  },
+  {
+   "id": "ph6-movil",
+   "fecha": "2027-01-23T20:00:00+01:00",
+   "clave": "PRUEBA"
+  },
+  {
+   "id": "ph2-precio",
+   "fecha": "2027-01-26T20:00:00+01:00",
+   "clave": "PRECIO"
   }
  ]
 }

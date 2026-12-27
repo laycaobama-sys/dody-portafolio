@@ -8,7 +8,7 @@ import sharp from 'sharp';
 
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', FPS = Number(process.env.FPS ?? 60), MANOS = Number(process.env.MANOS ?? 2);
 const only = process.argv[2]?.split(','), looks = process.argv.slice(3).map(Number);
-const todos = JSON.parse(fs.readFileSync('contenido/instagram.json', 'utf8')).publicaciones.filter((x) => x.reel), list = todos.filter((x) => !only || only.includes(x.reel));
+const todos = JSON.parse(fs.readFileSync('contenido/instagram.json', 'utf8')).publicaciones.filter((x) => x.reel && !x.premium), list = todos.filter((x) => !only || only.includes(x.reel));
 fs.mkdirSync('.tmp', { recursive: true });
 fs.mkdirSync('public/ig', { recursive: true });
 const lanza = () => chromium.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files', '--use-angle=d3d11', '--ignore-gpu-blocklist'] });

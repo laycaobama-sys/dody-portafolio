@@ -60,7 +60,7 @@ async function draw(file, html, h = 1350) {
   await sharp(await p.screenshot()).jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(file);
 }
 const want = (id) => !only || id.includes(only);
-for (const x of PLAN.publicaciones) {
+for (const x of PLAN.publicaciones.filter((y) => !y.premium)) {
   if (!want(x.id) || !x.laminas) continue;
   for (const [i, l] of x.laminas.entries()) await draw(`${PUB}/${x.id}-${i + 1}.jpg`, page(l, 1350, DRAW[l.t](l) + firma(i < x.laminas.length - 1)));
 }

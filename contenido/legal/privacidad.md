@@ -5,7 +5,7 @@ titulo: Política de privacidad · Ibraguimov Studio
 descripcion: Qué datos trata Ibraguimov Studio cuando le escribes, para qué, durante cuánto tiempo y cómo ejercer tus derechos.
 h1: Política de privacidad
 entrada: Qué pasa con tus datos cuando visitas la web o me escribes, explicado con claridad.
-fecha: 2026-12-16
+fecha: 2026-12-27
 ---
 ## Resumen rápido
 
@@ -14,7 +14,7 @@ fecha: 2026-12-16
 | ¿Quién es el responsable? | Dody Ibraguimov (Ibraguimov Studio) |
 | ¿Para qué se usan tus datos? | Para responderte, prepararte un presupuesto y, si lo aceptas, hacer el trabajo. Si dejas una opinión, para comprobarla y publicarla |
 | ¿Con qué base legal? | Tu petición de presupuesto, tu consentimiento y, si contratas, el contrato y la ley |
-| ¿Se ceden a alguien? | No, salvo obligación legal. Intervienen Cloudflare, Google y WhatsApp como proveedores |
+| ¿Se ceden a alguien? | No, salvo obligación legal. Intervienen Cloudflare, Google, Meta (WhatsApp e Instagram), Composio y Anthropic como proveedores |
 | ¿Qué derechos tienes? | Acceso, rectificación, supresión, oposición, limitación y portabilidad |
 
 ## Responsable del tratamiento
@@ -28,6 +28,12 @@ Solo los que tú envías. Al contactar: tu nombre, tu teléfono o tu correo, la 
 ## Cómo funciona el formulario de contacto
 
 El formulario de contacto no envía nada a ningún servidor de esta web. Al pulsar el botón se abre tu WhatsApp o tu programa de correo con el mensaje ya escrito, y eres tú quien decide enviarlo. La casilla de privacidad sirve para que sepas qué pasará con tu mensaje antes de mandarlo.
+
+## Mensajes y comentarios en Instagram
+
+Si comentas o escribes a @ibraguimovstudio, un asistente automático con inteligencia artificial lee tu mensaje y te contesta en nombre del estudio. Siempre se presenta como asistente. No pone precios ni cierra acuerdos: eso lo hace Dody Ibraguimov, que lee las conversaciones y las continúa.
+
+Si prefieres hablar solo con una persona, dilo en el chat y el asistente deja de contestarte. No envíes por Instagram datos bancarios, contraseñas ni documentos.
 
 ## Opiniones de clientes
 
@@ -89,8 +95,9 @@ No se ceden datos a terceros salvo obligación legal. Estos proveedores intervie
 - **Cloudflare, Inc.:** aloja y protege la web, guarda las opiniones y los presupuestos, contratos y facturas de los clientes en una zona privada, y reenvía el correo del dominio. Trata datos técnicos de conexión, como la dirección IP, para servir las páginas y frenar ataques.
 - **Google Ireland Ltd. (Gmail):** si escribes por correo o dejas una opinión, porque el aviso llega a ese correo.
 - **WhatsApp Ireland Ltd. (Meta):** si escribes por WhatsApp. Al abrir el chat se aplican también [sus condiciones de privacidad](https://www.whatsapp.com/legal/privacy-policy-eea).
+- **Meta Platforms Ireland Ltd. (Instagram), Composio y Anthropic:** si comentas o escribes por Instagram. Instagram guarda la conversación, Composio la conecta con el asistente y Anthropic, que ofrece el asistente Claude, procesa el texto para preparar la respuesta.
 
-Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.
+Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. Composio es una empresa de Estados Unidos y sus condiciones están en [su contrato de tratamiento de datos](https://composio.dev/legal/dpa). Los demás lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.
 
 ## Tus derechos
 
@@ -102,4 +109,4 @@ Si crees que no se ha atendido bien tu petición, puedes reclamar ante la [Agenc
 
 La web usa conexión cifrada, no almacena los mensajes del formulario de contacto y limita el acceso a la información de clientes. Los servicios se dirigen a empresas y profesionales; no se recogen a sabiendas datos de menores de 14 años.
 
-*Última actualización: 16 de diciembre de 2026.*
+*Última actualización: 27 de diciembre de 2026.*
