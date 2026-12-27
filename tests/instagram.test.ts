@@ -34,7 +34,7 @@ describe('cola de Instagram', () => {
     const p = lista.filter((x) => x.premium);
     expect(p.length).toBe(11);
     for (const x of p) expect(x.texto, x.id).toContain(`Comenta «${x.clave}»`);
-    expect(p.filter((x) => (ficha(x) as { hecho_con_ia: boolean }).hecho_con_ia).map((x) => x.id).sort()).toEqual(['p03-la-llamada', 'p04-que-te-encuentren', 'p06-las-mismas-preguntas', 'p08-tu-restaurante', 'p09-tus-citas', 'p11-ia-si-y-no']);
+    expect(p.filter((x) => (ficha(x) as { hecho_con_ia: boolean }).hecho_con_ia).map((x) => x.id).sort()).toEqual(['p01-cerrado', 'p02-cuanto-cuesta', 'p03-la-llamada', 'p04-que-te-encuentren', 'p05-de-cinco-a-una', 'p06-las-mismas-preguntas', 'p07-la-prueba', 'p08-tu-restaurante', 'p09-tus-citas', 'p11-ia-si-y-no']);
   });
   it('como mucho una publicación al día, y la historia solo en su día', () => {
     expect(new Set(lista.slice(2).map((x) => x.fecha.slice(0, 10))).size).toBe(lista.length - 2);

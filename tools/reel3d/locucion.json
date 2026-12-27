@@ -1,0 +1,37 @@
+{
+  "leeme": "Lo que dice la voz en cada reel y el segundo en que entra cada frase. Siempre la misma voz en todos. Se monta con tools/reel3d/voz.py",
+  "cerrado": [
+    [0.1, "Tu negocio está abierto."], [2.3, "Tu web, no."], [5.0, "Son casi las doce, y alguien te busca."], [8.55, "Y se encuentra esto."], [11.5, "Adiós, cliente."],
+    [14.5, "Eso lo arreglo yo."], [17.25, "Una web a tu medida."], [19.2, "Lista para Google."], [20.95, "Citas por WhatsApp."], [23.3, "Y tú, durmiendo."], [27.5, "Tu web, abierta siempre."],
+    [31.3, "Escríbeme la palabra abierto, y te digo qué mejoraría primero."]
+  ],
+  "precio": [
+    [0.3, "¿Cuánto cuesta una web?"], [4.1, "Preguntas en cinco sitios. Te dan cinco precios."], [8.4, "Esto se paga hoy en España."],
+    [10.9, "Página sencilla, desde quinientos euros."], [13.8, "Web de negocio, desde ochocientos."], [16.7, "Tienda pequeña, desde mil quinientos."],
+    [19.75, "¿Y por qué tanta diferencia?"], [22.4, "Por páginas, reservas, textos e idiomas."], [28.2, "El tuyo, por escrito y antes de empezar."],
+    [33.0, "Escríbeme la palabra precio, y te digo cuánto costaría la tuya."]
+  ],
+  "llamada": [
+    [0.3, "Suena el teléfono."], [3.3, "Y tú, con las manos en la masa."], [7.9, "Tres llamadas perdidas."], [11.0, "Tres mesas vacías."], [14.3, "¿Y si la reserva se hiciera sola?"],
+    [18.0, "Sin llamar. Sin esperar."], [22.2, "A ti te llega todo en orden."], [26.7, "Mañana abres con la agenda hecha."],
+    [31.4, "Escríbeme la palabra reservas, y te enseño cómo quedaría en tu negocio."]
+  ],
+  "mapa": [
+    [0.3, "Alguien busca lo que tú vendes."], [4.0, "Ahora mismo. Cerca de ti."], [6.9, "Y salen otros."], [9.5, "Tú estás ahí. Pero a oscuras."], [13.1, "Google necesita saber tres cosas."],
+    [16.3, "Qué haces."], [18.3, "Dónde estás."], [20.3, "Cuándo abres."], [22.7, "Yo se lo dejo bien contado."], [26.1, "¿Salir el primero? Eso no lo promete nadie serio."],
+    [30.9, "Escríbeme la palabra mapa, y miro cómo sale tu negocio."]
+  ],
+  "cinco": [
+    [0.3, "¿Tu negocio vive en cinco sitios?"], [4.1, "El cuaderno."], [5.7, "La hoja de cálculo."], [7.35, "El WhatsApp."], [8.95, "La calculadora."], [10.6, "Y tu memoria."], [12.5, "Y siempre se pierde algo."],
+    [16.95, "Júntalo todo en una app."], [20.95, "Tu agenda."], [23.55, "Tus clientes."], [26.15, "Tus cobros."], [28.8, "Hecha a tu medida. Y nada que sobre."],
+    [33.0, "Escríbeme la palabra app, y dime qué tarea te quita más tiempo."]
+  ],
+  "ia": [
+    [0.3, "La misma pregunta. Otra vez."], [4.2, "¿Y quién contesta? Tú. Siempre tú."], [8.95, "¿Y si contestara otro por ti?"], [13.0, "Contesta con los datos de tu negocio."],
+    [19.65, "De madrugada, también."], [24.8, "Y si no lo sabe, te avisa a ti."], [30.1, "Escríbeme la palabra I A, y te digo en qué te ahorraría tiempo."]
+  ],
+  "prueba": [
+    [0.3, "Coge el móvil."], [3.9, "Abre tu web."], [7.4, "¿Se abre antes de contar tres?"], [13.2, "¿Se lee sin abrir los dedos?"], [19.0, "¿Se puede reservar en un toque?"],
+    [24.8, "Si has fallado una, ahí pierdes clientes."], [29.7, "Escríbeme la palabra prueba, y miramos juntos qué le falta a tu web."]
+  ]
+}
