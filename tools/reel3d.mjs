@@ -1,4 +1,4 @@
-// Graba los reels 3D de la marca (1080×1920 a 60 fotogramas) en pack-instagram/premium.
+// Graba los reels 3D de la marca (1080×1920 a 60 fotogramas) en pack-instagram/premium, y los anuncios en propuestas/publicidad/material.
 // Uso: node tools/reel3d.mjs <reel>                    vídeo entero (sigue por donde iba si se corta)
 //      node tools/reel3d.mjs <reel> ver 0 1.5 3 …      momentos sueltos en .tmp/reel3d/<reel>
 //      node tools/reel3d.mjs <reel> hoja 1             una foto cada segundo, para revisar
@@ -10,10 +10,10 @@ import path from 'node:path';
 import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
 
-const SALIDA = { cerrado: '01-cerrado', precio: '02-cuanto-cuesta', llamada: '03-la-llamada', mapa: '04-que-te-encuentren', cinco: '05-de-cinco-a-una', ia: '06-las-mismas-preguntas', prueba: '07-la-prueba' };
+const SALIDA = { cerrado: '01-cerrado', precio: '02-cuanto-cuesta', llamada: '03-la-llamada', mapa: '04-que-te-encuentren', cinco: '05-de-cinco-a-una', ia: '06-las-mismas-preguntas', prueba: '07-la-prueba', 'anuncio-directos': 'DNI Directos', 'anuncio-growth': 'DNI Growth', 'anuncio-studio': 'Ibraguimov Studio' };
 const [reel, modo = 'todo', ...args] = process.argv.slice(2);
 if (!SALIDA[reel]) { console.error('Reels: ' + Object.keys(SALIDA).join(', ')); process.exit(1); }
-const FPS = 60, DIR = `.tmp/reel3d/${reel}`, FR = `${DIR}/fr`, SAL = 'pack-instagram/premium', N = Number(process.env.MUESTRAS ?? 16);
+const FPS = 60, DIR = `.tmp/reel3d/${reel}`, FR = `${DIR}/fr`, SAL = reel.startsWith('anuncio-') ? 'propuestas/publicidad/material' : 'pack-instagram/premium', N = Number(process.env.MUESTRAS ?? 16);
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 fs.mkdirSync(FR, { recursive: true }); fs.mkdirSync(SAL, { recursive: true });
 let datos;

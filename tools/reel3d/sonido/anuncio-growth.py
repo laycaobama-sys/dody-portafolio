@@ -1,0 +1,36 @@
+from base import *
+J = empieza(sys.argv[2], 34); T = J['T']; b, p, c, d, u, e, g, h, i, j, ap, k, l, m, o, F = (T[x] for x in ('b', 'pulsa', 'c', 'd', 'url', 'e', 'g', 'h', 'i', 'j', 'aprueba', 'k', 'l', 'm', 'o', 'f'))
+CH = [(41, 57, 60, 64, 67), (43, 55, 59, 62, 69), (45, 55, 60, 64, 67), (36, 55, 60, 64, 71)]
+# Gancho: el dial gira y suena como un contador que no se decide
+boom(.02, .8, 40, 1.3); ambiente(0, b, .05, 100, 500); pad((41, 57, 64), 0, b, .1, .8, .3)
+for q in range(20): tecla(.05 + q * .085, .2 + .1 * (q % 3 == 0))
+subida(.5, b - .55, .22)
+# La dirección y el botón
+for q in range(9): tecla(b + .32 + q * (p - b - .7) / 9, .38)
+toque(p, .85); boom(p, .85, 38, 1.5); cristal(p + .04, .08, 81); soplo(p + .1, .6, .24, 300, 8000, .4)
+# Compás continuo hasta el cierre
+B = (d - p) / 7; compas(p, 7, B, CH, .85, bat=.75, hh=.7)
+B = (g - d) / 13; compas(d, 13, B, CH, .95, bat=.95, hh=.9, voz=marimba)
+B = (F - g) / 42; compas(g, 42, B, CH, 1., bat=1., hh=1.)
+for x, a in ((d, 1.1), (e, 1), (g, 1.2), (h, 1), (i, .9), (j, .95), (k, 1), (l, 1), (m, 1), (o, 1.05)): paso(x, a, 1 if int(x * 10) % 2 else -1)
+# La nota sube de 0 a 75
+for q in range(18): marimba(60 + q, c + .5 + 1.8 * (q / 18) ** .8, .05, (-.4, .4)[q % 2])
+aviso(c + 2.32, .17, 84); toque(c + 2.3, .5)
+for q in range(3): toque(d + .55 + q * .42, .45); cuerda((72, 76, 79)[q], d + .57 + q * .42, .09, (-.4, .4)[q % 2]); soplo(u + q * .28, .3, .12, 900, 7000, .5); tecla(u + .05 + q * .28, .5)
+for q in range(3): soplo(e + .55 + q * .1, .25, .2, 800, 9000, .5); palma(e + .78 + q * .1, .16)
+boom(e + 1.02, .85, 36, 1.8); metal(e + 1.02, .07, 260, 1.4, .8); aviso(e + 1.05, .14, 84)
+for q in range(9): toque(g + .2 + q * .11, .24); marimba((72, 76, 79, 83, 84, 88, 91, 95, 96)[q], g + .22 + q * .11, .08, (-.5, .5)[q % 2])
+subida(g + 1.5, h - g - 1.55, .22)
+for q in range(3): toque(h + .7 + q * .3, .45); marimba((79, 83, 86)[q], h + .72 + q * .3, .13, (-.3, .3)[q % 2])
+aviso(i + .1, .12, 81)
+for q in range(12): tecla(i + .75 + q * .1, .22)
+papel(j + .1, .14); papel(j + .9, .1); toque(ap, .8); boom(ap, .75, 38, 1.5); aviso(ap + .14, .18, 86)
+for q in range(8): tecla(k + .36 + q * .1, .26)
+toque(k + 1.2, .5); aviso(k + 1.25, .15, 84)
+for q in range(3): palma(l + .5 + q * .57, .13); soplo(l + .1 + q * .12, .4, .1, 600, 7000, .6)
+for q in range(4): toque(m + .2 + q * .22, .38); marimba((76, 79, 83, 88)[q], m + .22 + q * .22, .13, (-.5, .5)[q % 2])
+cristal(m + 1.1, .06, 86)
+for q in range(3): boom(o + .3 + q * .2, .4, 46 + q * 5, .7); marimba((72, 79, 84)[q], o + .45 + q * .2, .13, (-.4, 0, .4)[q])
+subida(o + 1.4, F - o - 1.45, .26)
+final_marca(F, 53); compas(F + 1.1, 5, .53, CH, .5, bat=.7, hh=.5, arp=.6)
+acaba(sys.argv[1], None, 1.1)

@@ -72,6 +72,8 @@ def final_marca(t0, raiz=50):  # acorde de cierre, igual en todos los reels: es 
     s = S(.8); put(band(ru(.8), 3000, 13000) * np.sin(np.pi * s / .8) ** 2, t0 + .35, .06, -.2, .6)
     soplo(t0 + 1., .4, .14); toque(t0 + 1.28, .28); cristal(t0 + 1.3, .065, raiz + 36)
     for i, m in enumerate((31, 28, 24)): piano(raiz + m, t0 + 2.5 + i * .4, .085, 0, 2.6)
+def paso(at, g=1., lado=1):  # cambio de escena: aire que cruza y golpe suave
+    soplo(at - .38, .72, .34 * g, 260, 6500, .54, (-.7 * lado, .7 * lado)); boom(at, .3 * g, 44, .7)
 def acaba(sal, mezcla=None, cola=1.3):
     global out
     n = int(2.6 * SR); s = np.arange(n) / SR; L = 2 ** int(np.ceil(np.log2(N + n)))
