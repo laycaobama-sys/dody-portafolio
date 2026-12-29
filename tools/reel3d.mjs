@@ -49,7 +49,7 @@ if (modo === 'todo' || modo === 'sonido') { // montaje: imagen, sonido creado aq
   execFileSync('python', [`tools/reel3d/sonido/${reel}.py`, `${DIR}/audio.wav`, `${DIR}/datos.json`], { stdio: 'inherit' });
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', '60', '-i', `${FR}/%05d.jpg`, '-i', `${DIR}/audio.wav`,
     '-af', 'highpass=f=32,bass=g=-6:f=105,treble=g=4:f=2600,loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-ar', '48000', '-b:a', '256k',
-    '-c:v', 'libx264', '-threads', '2', '-rc-lookahead', '20', '-preset', 'medium', '-crf', '17', '-maxrate', '16M', '-bufsize', '24M', '-g', '60',
+    '-c:v', 'libx264', '-threads', '2', '-rc-lookahead', '20', '-preset', reel.startsWith('anuncio-') ? 'veryfast' : 'medium', '-crf', '17', '-maxrate', '16M', '-bufsize', '24M', '-g', '60',
     '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' });
   console.log('vídeo listo', out);

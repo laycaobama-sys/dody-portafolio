@@ -1,6 +1,6 @@
 // Anuncio de Ibraguimov Studio: un local a oscuras que se enciende cuando tiene web y, después, lo que se le puede hacer a un negocio.
 // Las tres aplicaciones son reales (capturas en modo demostración). El local, la panadería, los pedidos y las conversaciones son ejemplos y así se avisa.
-import { THREE, F, txt, caja, malla, grupo, estudio, listo, movil, tarjeta, lienzoTextura, losa, copper, rug, logotipo, luzPantalla, lim, mez, tr, out, out3, inn, io3, muelle, motas } from '../kit.js';
+import { THREE, F, txt, caja, malla, grupo, estudio, listo, movil, tarjeta, lienzoTextura, losa, copper, logotipo, luzPantalla, lim, mez, tr, out, out3, inn, io3, muelle, motas } from '../kit.js';
 import { boton, canto, chapa, cierre, emblema, haz, logo, pon, portatil, relieve, toque, vuela } from '../anuncio.js';
 
 const E = estudio(), { scene, cam, lente, post, mira, flota } = E, PW = 870, PH = 1890, COBRE = 0xffa860;
@@ -75,7 +75,7 @@ const IDEA = 'Quiero una web para mi panadería', mensaje = panel(4.1, 1.5, 1640
 const polvo = motas(80, 9, [5, 8, 5], 0xffc58c); scene.add(polvo);
 
 /* ---------- Cierre ---------- */
-const marca = logotipo(E.envCobre), mB = copper({ color: 0xba7544, roughness: 0.56, roughnessMap: rug, envMap: E.envCobre, envMapIntensity: 0.55 }); mB.envMapRotation.set(0, 0.5, 0);
+const marca = logotipo(E.envCobre), mB = copper({ color: 0xba7544, roughness: 0.6, roughnessMap: null, envMap: E.envCobre, envMapIntensity: 0.55 }); mB.envMapRotation.set(0, 0.5, 0);
 const fin = cierre(E, T.m, { marca, but: boton('Cuéntame tu idea', { w: 3.5, h: 0.78, tinta: '#050200', fuente: H(800, 114), material: mB }), luz: 0xffc48c, fuerza: 40, y: 1.92, yb: -0.36, mueve: (s, m, e) => { m.traza(io3(tr(s, 0.35, 1.35))); m.scale.setScalar(0.66); m.rotation.set(0.02, mez(-1.5, -0.12, e) + 0.3 * tr(s, 1, 5), 0); m.gira(mez(-1.4, 0.9, out3(tr(s, 0, 4)))); },
   textos: [['Ibraguimov *Studio*', { y: 92, tam: 106, t0: 0.5 }], ['Webs, aplicaciones y anuncios para tu negocio', { fuente: 'Hanken', peso: 600, esp: 0, y: -224, tam: 42, color: 0xe2e6f4, t0: 1.35, paso: 0.04 }], ['ibraguimovstudio.com', { fuente: 'Hanken', peso: 750, esp: 0, y: -298, tam: 52, color: 0xffc08a, t0: 1.7 }], ['Negocio, pedidos y conversaciones de ejemplo. Voz hecha con IA.', { fuente: 'Hanken', peso: 520, esp: 0, y: -372, tam: 26, color: 0xa9b0c8, t0: 2, paso: 0.02 }]] });
 
