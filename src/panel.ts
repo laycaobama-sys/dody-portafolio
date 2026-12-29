@@ -3,12 +3,13 @@ import { checks, reviews, type Daily } from './panel-opiniones';
 import { $, day, empty, fmt, h, one, pct, s, sum, type Kid } from './panel-piezas';
 
 interface Row { [k: string]: string | number | null }
+interface Ads { directos: Row[] | null; growth: Row[] | null }
 interface Data {
   dias: number; desde: string; hoy: string; antes: string; leido: string; inicio: string | null; inicioDetalle: string | null;
   porDia: { dia: string; tipo: string; dentro: number; n: number }[]; origenes: { origen: string; tipo: string; n: number }[];
   paginas: { pagina: string; vistas: number; entradas: number; contactos: number }[]; dims: { dim: string; valor: string; n: number }[];
   retencion: { pagina: string; dim: string; valor: string; n: number }[]; robots: { robot: string; n: number; paginas: number; ultimo: string }[];
-  otros: { directos: Row[] | null; gym: Row[] | null; gymAltas: number | null; growth: Row[] | null } | null;
+  otros: { directos: Row[] | null; gym: Row[] | null; gymAltas: number | null; growth: Row[] | null; anuncios?: Ads } | null;
   revisiones: Daily[];
 }
 
@@ -96,7 +97,7 @@ function table(head: [string, boolean?][], rows: Kid[][]): HTMLElement {
 }
 
 // ——— Nombres ———
-const FROM: Record<string, string> = { directo: 'Directo o sin identificar', google: 'Google', 'ficha-google': 'Ficha de Google', bing: 'Bing', duckduckgo: 'DuckDuckGo', 'otro-buscador': 'Otro buscador', chatgpt: 'ChatGPT', perplexity: 'Perplexity', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', 'otra-ia': 'Otra IA', redes: 'Redes sociales', tarjeta: 'Tarjeta de visita', proyectos: 'Tus otros proyectos', 'otra-web': 'Otras webs' };
+const FROM: Record<string, string> = { directo: 'Directo o sin identificar', google: 'Google', 'ficha-google': 'Ficha de Google', bing: 'Bing', duckduckgo: 'DuckDuckGo', 'otro-buscador': 'Otro buscador', chatgpt: 'ChatGPT', perplexity: 'Perplexity', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', 'otra-ia': 'Otra IA', redes: 'Redes sociales', anuncio: 'Anuncios de pago', tarjeta: 'Tarjeta de visita', proyectos: 'Tus otros proyectos', 'otra-web': 'Otras webs' };
 const AI = ['chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'otra-ia'];
 const DOES: [string, string][] = [['contacto', 'Llegan al formulario'], ['whatsapp', 'Pulsan WhatsApp'], ['formulario', 'Envían el formulario'], ['telefono', 'Pulsan el teléfono'], ['correo', 'Pulsan el correo'], ['agenda', 'Guardan tu contacto'], ['herramienta', 'Usan el creador de enlaces']];
 const TOUCH = ['whatsapp', 'telefono', 'correo', 'formulario'];
@@ -174,6 +175,7 @@ function paint(d: Data) {
   const did = DOES.map(([k, t]) => ({ name: t, n: of(k) })).filter((r) => r.n).sort((a, b) => b.n - a.n), loads = of('carga-rapida') + of('carga-media') + of('carga-lenta');
   $('[data-actions]').replaceChildren(did.length ? h('div', {}, bars(did, w), h('p', { class: 'pie' }, 'El porcentaje es sobre las páginas vistas.')) : empty('Aquí verás cuántas personas pulsan WhatsApp, el teléfono o el formulario.'), ...(loads ? [h('h3', { style: 'margin-top:28px' }, 'Velocidad'), h('p', {}, `El ${pct(of('carga-rapida'), loads)} de las veces la página aparece en menos de 2,5 segundos.`)] : []));
 
+  ads(d);
   others(d, span(d.desde));
   checks(d.revisiones);
   stamp(d);
@@ -185,11 +187,25 @@ function paint(d: Data) {
     note('Lo que falta.', 'Quien activa «No rastrear» o bloquea los contadores no aparece. Tus propias visitas tampoco, mientras tengas abierto el panel en ese navegador.'),
     note('IA.', 'Solo se ve cuando alguien pulsa un enlace dentro de la IA. Que te mencionen sin enlace no deja rastro aquí.'),
     note('Robots.', 'Se cuentan según cómo se presentan ellos mismos, y alguno puede mentir. Que lean la web no significa que vayan a recomendarla.'),
+    note('Anuncios.', 'Solo cuentan quienes entran por el enlace del anuncio. Lo gastado y los clics los da Meta: aquí ves lo que ha traído ese dinero.'),
     note('Tus otros proyectos.', 'Las cifras salen del contador de cada uno y no se miden igual: no las compares entre sí.'));
 }
 function stamp(d: Data) {
   $('[data-when]').textContent = `Actualizado a las ${new Date(d.leido).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
   $('[data-dot]').className = '';
+}
+
+/** Qué ha traído cada anuncio de pago. El dinero gastado lo da Meta; el resultado, las propias aplicaciones. */
+function ads(d: Data) {
+  const a = d.otros?.anuncios, own = (k: string[]) => sum(d.origenes.filter((r) => r.origen === 'anuncio' && k.includes(r.tipo)), (r) => r.n);
+  const n = (v: Row[string] | undefined) => fmt.format(Number(v ?? 0)), some = (v: Row[string] | undefined, one: string, more: string) => `${n(v)} ${Number(v) === 1 ? one : more}`;
+  const row = (name: string, tag: string, seen: string, step: string, got: string, what: string) => [h('span', {}, name, h('small', {}, tag)), seen, step, h('span', {}, h('b', {}, got), h('small', {}, what))];
+  const app = (name: string, rows: Row[] | null | undefined, line: (r: Row) => Kid[]) => (!rows ? [row(name, 'No se ha podido leer ahora', '…', '', '…', 'registros')] : rows.length ? rows.map(line) : [row(name, 'Sin anuncios en este periodo', '0', '', '0', 'registros')]);
+  $('[data-ads]').replaceChildren(table([['Anuncio de'], ['Entran', true], ['Paso previo', true], ['Resultado', true]], [
+    ...app('DNI Directos', a?.directos, (r) => row('DNI Directos', String(r.anuncio), 'En Meta', '', n(r.registros), Number(r.pagan) ? `registros, ${n(r.pagan)} de pago` : 'registros')),
+    ...app('DNI Growth', a?.growth, (r) => row('DNI Growth', String(r.anuncio), n(r.visitas), some(r.auditorias, 'auditoría', 'auditorías'), n(r.registros), 'registros')),
+    row('Ibraguimov Studio', 'Todos sus anuncios', fmt.format(own(['ver'])), `${fmt.format(own(['contacto']))} hasta el contacto`, fmt.format(own(['whatsapp', 'telefono', 'correo', 'formulario', 'agenda'])), 'mensajes, llamadas y citas'),
+  ]), h('p', { class: 'pie' }, 'Si un anuncio gasta su parte y su resultado sigue en 0, no se le pone más dinero.'));
 }
 
 function others(d: Data, days: string[]) {

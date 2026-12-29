@@ -71,13 +71,30 @@ export default class extends WorkerEntrypoint<Env> {
 
   async resumen(n: number) {
     const from = day(days(n) - 1), ms = Date.parse(`${from}T00:00:00+01:00`);
-    const [directos, gym, altas, growth] = await Promise.all([
+    const [directos, gym, altas, growth, ads] = await Promise.all([
       safe(this.env.DIRECTOS.prepare('SELECT day AS dia, SUM(views) AS n, SUM(visits) AS visitas FROM page_views_daily WHERE day >= ? GROUP BY 1 ORDER BY 1').bind(from).all()),
       safe(this.env.GYM.prepare("SELECT date(ts / 1000, 'unixepoch') AS dia, COUNT(*) AS n FROM events WHERE type = 'visit' AND ts >= ? GROUP BY 1 ORDER BY 1").bind(ms).all()),
       safe(this.env.GYM.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'signup' AND ts >= ?").bind(ms).all()),
       safe(this.env.GROWTH.prepare("SELECT substr(created_at, 1, 10) AS dia, COUNT(*) AS n FROM product_events WHERE event = 'audit_started' AND created_at >= ? GROUP BY 1 ORDER BY 1").bind(from).all()),
+      this.anuncios(from, ms),
     ]);
-    return { directos, gym, gymAltas: altas?.[0]?.n ?? null, growth };
+    return { anuncios: ads, directos, gym, gymAltas: altas?.[0]?.n ?? null, growth };
+  }
+
+  /**
+   * Lo que trae cada anuncio de pago, por su nombre (?utm_source=anuncio-…). Directos guarda el origen del registro. Growth no:
+   * se unen la visita y el registro del mismo día por el código de visitante, que cambia cada día y no identifica a nadie.
+   */
+  private async anuncios(from: string, ms: number) {
+    const [directos, growth] = await Promise.all([
+      safe(this.env.DIRECTOS.prepare("SELECT signup_source AS anuncio, COUNT(*) AS registros, SUM(CASE WHEN subscription_status = 'active' THEN 1 ELSE 0 END) AS pagan FROM organizations WHERE signup_source LIKE 'anuncio%' AND created_at >= ? GROUP BY 1 ORDER BY 2 DESC").bind(ms).all()),
+      safe(this.env.GROWTH.prepare(`WITH a AS (SELECT 'anuncio-' || json_extract(props_json, '$.ad') AS anuncio, visitor_hash AS v FROM product_events WHERE event = 'ad_referral' AND created_at >= ?)
+        SELECT anuncio, COUNT(*) AS visitas,
+          (SELECT COUNT(*) FROM product_events e WHERE e.event = 'audit_started' AND e.visitor_hash IN (SELECT v FROM a b WHERE b.anuncio = a.anuncio AND v IS NOT NULL)) AS auditorias,
+          (SELECT COUNT(*) FROM product_events e WHERE e.event = 'signup' AND e.visitor_hash IN (SELECT v FROM a b WHERE b.anuncio = a.anuncio AND v IS NOT NULL)) AS registros
+        FROM a GROUP BY 1 ORDER BY 2 DESC`).bind(from).all()),
+    ]);
+    return { directos, growth };
   }
 
   /** Usuarios, planes, dinero y avisos de cada aplicación en el periodo. */

@@ -1,5 +1,5 @@
 import { $, clamp } from './motion';
-import { depthStep, source, timeStep } from './origin';
+import { credit, depthStep, source, timeStep } from './origin';
 
 export type Event = 'ver' | 'salida' | 'whatsapp' | 'telefono' | 'correo' | 'formulario' | 'contacto' | 'agenda' | 'herramienta' | 'carga-rapida' | 'carga-media' | 'carga-lenta';
 
@@ -7,13 +7,14 @@ const nv = navigator as Navigator & { globalPrivacyControl?: boolean };
 // No cuenta a quien pide no ser rastreado, ni a los robots, ni las pruebas en local
 const off = nv.globalPrivacyControl === true || nv.doNotTrack === '1' || nv.webdriver || /^(localhost|127\.)/.test(location.hostname);
 const from = source(document.referrer, location.hostname, location.search);
+const paid = credit(from, document.referrer), CONTACT: Event[] = ['whatsapp', 'telefono', 'correo', 'formulario', 'agenda'];
 const sent = new Set<Event>();
 
 /** Suma uno a un contador diario. Sin cookies, sin identificadores y una sola vez por página. */
 export function track(tipo: Event, more: { tiempo?: string; lectura?: string } = {}) {
   if (off || sent.has(tipo)) return;
   sent.add(tipo);
-  navigator.sendBeacon('/e', JSON.stringify({ tipo, pagina: location.pathname.replace(/(.)\/$/, '$1'), origen: from, ...more }));
+  navigator.sendBeacon('/e', JSON.stringify({ tipo, pagina: location.pathname.replace(/(.)\/$/, '$1'), origen: CONTACT.includes(tipo) ? paid : from, ...more }));
 }
 
 export function metrics() {

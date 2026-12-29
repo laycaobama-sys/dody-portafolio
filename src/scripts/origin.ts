@@ -1,4 +1,4 @@
-export const SOURCES = ['directo', 'interno', 'google', 'ficha-google', 'bing', 'duckduckgo', 'otro-buscador', 'chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'otra-ia', 'redes', 'tarjeta', 'proyectos', 'otra-web'] as const;
+export const SOURCES = ['directo', 'interno', 'google', 'ficha-google', 'bing', 'duckduckgo', 'otro-buscador', 'chatgpt', 'perplexity', 'claude', 'gemini', 'copilot', 'otra-ia', 'redes', 'anuncio', 'tarjeta', 'proyectos', 'otra-web'] as const;
 export type Source = (typeof SOURCES)[number];
 
 const KNOWN: [RegExp, Source][] = [
@@ -10,15 +10,25 @@ const KNOWN: [RegExp, Source][] = [
 ];
 const named = (host: string) => KNOWN.find(([re]) => re.test(host))?.[1];
 
+const label = (search: string) => (new URLSearchParams(search).get('utm_source') ?? '').toLowerCase();
+const isAd = (tag: string) => /^anuncio(-|$)/.test(tag);
+
 /** De dónde llega la visita, reducido a una categoría: nunca se envía la dirección completa. */
 export function source(referrer: string, host: string, search = ''): Source {
   let from = '';
   try { from = new URL(referrer).hostname.replace(/^www\./, ''); } catch { /* sin página anterior */ }
   if (from === host) return 'interno';
   // Enlaces propios señalados, como el de la ficha de Google, y los que marca ChatGPT
-  const tag = (new URLSearchParams(search).get('utm_source') ?? '').toLowerCase();
+  const tag = label(search);
   if (tag === 'ficha-google' || tag === 'tarjeta') return tag;
+  if (isAd(tag)) return 'anuncio';
   return named(from) ?? named(tag) ?? named(`${tag}.com`) ?? (from ? 'otra-web' : 'directo');
+}
+
+/** Quien entra por un anuncio y contacta desde la página siguiente también cuenta para el anuncio. Solo mira la página anterior; no guarda nada. */
+export function credit(from: Source, referrer: string): Source {
+  if (from !== 'interno') return from;
+  try { return isAd(label(new URL(referrer).search)) ? 'anuncio' : from; } catch { return from; }
 }
 
 /** Cuánto ha estado abierta la página, en tramos. */

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { link, phone } from '../src/scripts/contact';
-import { depthStep, source, timeStep } from '../src/scripts/origin';
+import { credit, depthStep, source, timeStep } from '../src/scripts/origin';
 import { find, must, pages, render, versions } from '../src/paginas';
 import { LANGS, using } from '../src/idiomas';
 import { feed, homeLd, llms, llmsFull, pageLd, sitemap, toMarkdown } from '../src/esquema';
@@ -19,6 +19,16 @@ describe('origen de la visita', () => {
     expect(source('https://www.google.es/', 'ibraguimovstudio.com', '?utm_source=ficha-google')).toBe('ficha-google');
     expect(source('', 'ibraguimovstudio.com', '?utm_source=inventado')).toBe('directo');
     expect(source('', 'ibraguimovstudio.com', '?utm_source=instagram')).toBe('redes');
+  });
+  it('cuenta aparte los anuncios de pago, también cuando contactan desde la página siguiente', () => {
+    const me = 'ibraguimovstudio.com';
+    expect(source('https://l.instagram.com/', me, '?utm_source=anuncio-meta')).toBe('anuncio');
+    expect(source('', me, '?utm_source=ANUNCIO')).toBe('anuncio');
+    expect(source('https://l.instagram.com/', me, '?utm_source=mianuncio')).toBe('redes');
+    expect(credit('interno', `https://${me}/?utm_source=anuncio-meta`)).toBe('anuncio');
+    expect(credit('interno', `https://${me}/precios`)).toBe('interno');
+    expect(credit('google', `https://${me}/?utm_source=anuncio-meta`)).toBe('google');
+    expect(credit('interno', '')).toBe('interno');
   });
   it('agrupa el tiempo y la lectura en tramos', () => {
     expect([3, 12, 45, 100, 900].map(timeStep)).toEqual(['0-10', '10-30', '30-60', '60-180', '180+']);

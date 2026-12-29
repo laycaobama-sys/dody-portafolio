@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado el 21 de diciembre de 2026.
+Actualizado el 29 de diciembre de 2026.
 
 | Parte | Estado | Prueba |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Actualizado el 21 de diciembre de 2026.
 | SEO, GEO y AEO explicados en la portada, en su servicio y en una guía | Real | `npm run e2e`. Que suban las visitas no está demostrado: se medirá en el panel |
 | Panel privado `/panel`: visitas, opiniones y revisión | Real | Responde 200; sin la clave, los datos y las opiniones dan 401 |
 | Documentos en el panel: presupuestos, facturas, recibos, contratos, clientes, sello e IVA | Real | `tests/negocio.test.ts`: cuentas al céntimo, numeración sin saltos con pulsaciones a la vez, facturas cerradas y acceso con clave, sobre SQLite con las mismas tablas. Recorrido completo en Chrome a 1366 × 633 y 390 × 844, con los PDF revisados |
+| Anuncios de pago en el panel: qué trae cada uno | Parcial | `tests/web.test.ts`: quien entra por `?utm_source=anuncio-…` y escribe desde la página siguiente cuenta para el anuncio. Las consultas de DNI Directos y DNI Growth, probadas en las bases publicadas. Sin anuncios en marcha todavía: falta verlo con visitas reales |
 | Papelera, eliminación y segundo sello con fecha | Real | `tests/negocio.test.ts`: recuperar, eliminar sin dejar huecos con pulsaciones a la vez, facturas cobradas o antiguas que se quedan, sellos inventados rechazados. Pantallas revisadas en ordenador y móvil con datos de prueba |
 | Solicitud de pago, acuerdo en plazos, bloqueo de facturas sin alta en Hacienda y condiciones nuevas | Real | `tests/negocio.test.ts`: vencimientos a fin de mes, factura bloqueada sin alta, solicitud sin IVA ni retención, permanencia y recargo solo a empresas. Textos comprobados en el BOE (Ley 3/2004, arts. 7 a 9; RDL 1/2007, art. 62; Código Civil, arts. 1152 a 1154) el 22/12/2026. No los ha revisado un abogado |
 | Entrada al panel con código al correo en aparatos nuevos | Real | `tests/web.test.ts`: código de 6 cifras, un solo uso, caduca, aparato reconocido después; en la web publicada `/panel/codigo` falso da 410 y sin origen 403 |

@@ -18,7 +18,7 @@ Escanea con el móvil el código que hay en la pestaña de Google abierta en Chr
 
 Una sola toma, entre 1 y 2 minutos, sin cortar:
 
-1. **En la calle:** el cartel con el nombre de la calle, el número 29 y algún comercio cercano.
+1. **En la calle:** el cartel con el nombre de la calle, el número de tu portal y algún comercio cercano.
 2. **Entra:** abre el portal y la puerta con tu llave, sin parar de grabar.
 3. **La tarjeta:** acércala hasta que se lea «Ibraguimov Studio».
 4. **Tu equipo:** la mesa y el ordenador con tu web abierta. Después, la ficha de Google abierta en tu cuenta.
