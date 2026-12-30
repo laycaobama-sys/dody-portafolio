@@ -9,6 +9,10 @@ export const CONTACT = {
   wa: '34677467134',
   email: 'hola@ibraguimovstudio.com',
   instagram: 'https://www.instagram.com/ibraguimovstudio/',
+  facebook: 'https://www.facebook.com/profile.php?id=61598170773916',
+  /** Ficha de Google: la misma en el buscador y en Maps. */
+  maps: 'https://www.google.com/maps?cid=3655515779283268770',
+  resena: 'https://g.page/r/CaK0A8c7ALsyEBM/review',
 } as const;
 
 export interface Lead { reason: string; name: string; web?: string; message: string; accept: boolean }

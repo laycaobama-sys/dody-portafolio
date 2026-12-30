@@ -1,5 +1,12 @@
 # Cambios
 
+## 30 de diciembre de 2026
+
+- Google ha verificado la ficha. Completada con 17 servicios descritos, categorías secundarias, redes, fotos, tres vídeos cortos, tres novedades y cuatro productos.
+- La web enlaza la ficha y Facebook al pie, en contacto y en prensa, y `/opiniones` explica cómo dejar una reseña en Google.
+- Datos para buscadores: la ficha y Facebook como perfiles oficiales, el mapa, y una frase que distingue el estudio de otros de arquitectura con nombre parecido. Sin estrellas: no hay reseñas propias que las permitan.
+- Repasadas las 81 páginas publicadas: título, descripción, encabezado, dirección oficial, imágenes y esquema, sin fallos.
+
 ## 15 de diciembre de 2026 · versión 4
 
 - Sección nueva en la portada sobre SEO, AEO y GEO, con su página de servicio reescrita y la guía «SEO, GEO y AEO: qué son y en qué se diferencian», también en inglés.

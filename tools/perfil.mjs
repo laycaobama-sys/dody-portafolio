@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const CHROME = process.env.CHROME_PATH ?? ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => fs.existsSync(p));
 const OUT = 'perfil-google';
-const uri = (f) => `data:image/webp;base64,${fs.readFileSync(`public/media/${f}.webp`).toString('base64')}`;
+const uri = (f) => f.startsWith('data:') ? f : `data:image/webp;base64,${fs.readFileSync(`public/media/${f}.webp`).toString('base64')}`;
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(`public/fonts/${f}.woff2`).toString('base64')}`;
 
 const css = `
@@ -36,7 +36,32 @@ const pie = (y, h, p, s = '') => `<div class="pie" style="top:${y}px"><h1>${h}</
 
 const EJEMPLO = 'Aplicación real con datos de ejemplo';
 const proyecto = (luz, web, dir, tel, nombre, frase, nota) => [1200, 1200, luz, alas + ventana(web, dir, 70, 84, 1060) + movil(tel, 846, 330, 262) + pie(930, nombre, frase, nota)];
+// Novedades: Google las enseña en 4:3, así que llevan su propia medida para que no se corte el texto
+const novedad = (luz, dibujo, titulo, frase, nota) => [1200, 900, luz, `<style>.pie h1{font-size:72px}.pie p{font-size:31px;margin-top:8px}.pie small{margin-top:8px}</style>${alas}${dibujo}<div style="position:absolute;inset:560px 0 0;background:linear-gradient(transparent,#070A18 26%)"></div>${pie(690, titulo, frase, nota)}`];
+const b = await chromium.launch({ executablePath: CHROME, headless: true });
+const solo = process.argv[2];
+let enlace = ''; // la herramienta de enlaces de WhatsApp tal como está publicada
+if (!solo || 'novedad-whatsapp'.includes(solo)) {
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await p.goto('https://ibraguimovstudio.com/herramientas/enlace-whatsapp', { waitUntil: 'networkidle' });
+  const tel = await p.evaluate(() => document.querySelector('a[href*="wa.me/"]').href.match(/wa\.me\/(?:34)?(\d+)/)[1]); // el del propio estudio, para que el código funcione
+  await p.locator('main input[type=tel], main form input').first().fill(tel); await p.locator('main textarea').first().fill('Hola Dody, he visto tu ficha de Google y quiero contarte mi proyecto.');
+  await p.waitForTimeout(1500);
+  await p.evaluate(() => { const c = document.querySelector('main textarea').closest('form, section, div[class]'); 
+    document.querySelector('main input[type=tel], main form input').value = '6•• ••• •••'; // Google rechaza novedades con un teléfono a la vista
+    const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (/wa\.me/.test(w.currentNode.data)) w.currentNode.data = 'wa.me/tu-número?text=Hola…';
+    window.scrollTo({ top: c.getBoundingClientRect().top + scrollY - 130, behavior: 'instant' }); });
+  await p.waitForTimeout(1200);
+  enlace = `data:image/webp;base64,${(await sharp(await p.screenshot()).webp({ quality: 92 }).toBuffer()).toString('base64')}`; await p.close();
+}
 const piezas = {
+  'novedad-proyectos': novedad('rgba(91,116,232,.4)', movil('gym/movil-inicio', 130, 96, 270) + movil('directos/movil', 800, 96, 270) + movil('growth/movil-inicio', 440, 46, 320), 'Cuatro proyectos reales', 'Ábrelos y pruébalos: no son maquetas', 'Aplicaciones reales con datos de ejemplo'),
+  'novedad-whatsapp': novedad('rgba(60,200,120,.26)', enlace && ventana(enlace, 'ibraguimovstudio.com', 110, 54, 980), 'Tu enlace de WhatsApp', 'Con el mensaje ya escrito y su código QR', 'Gratis y sin registro'),
+  'novedad-servicios': novedad('rgba(217,170,128,.26)', ventana('corredera/inicio', 'correderamadrid.com', 60, 54, 900) + movil('gym/movil-entrenar', 880, 110, 250), 'Webs, aplicaciones e IA', 'Precio y plazo por escrito, antes de empezar', 'Ibraguimov Studio, Madrid'),
+  'servicio-paginas-web': proyecto('rgba(190,60,70,.34)', 'corredera/inicio', 'correderamadrid.com', 'corredera/movil-tienda', 'Páginas web', 'A medida, en dos idiomas y listas para Google', 'Corredera Gourmet, Madrid'),
+  'servicio-aplicaciones': proyecto('rgba(255,110,30,.34)', 'gym/fuerza', 'dnigym.com', 'gym/movil-inicio', 'Aplicaciones a medida', 'Funcionan en el ordenador y en el móvil', EJEMPLO),
+  'servicio-captar-clientes': [1200, 1200, 'rgba(160,230,60,.2)', alas + ventana('growth/crm', 'dnigrowth.com', 70, 100, 1060) + pie(900, 'Clientes y ventas', 'Cada contacto, con su origen y su importe', EJEMPLO)],
+  'servicio-directos': [1200, 1200, 'rgba(255,90,40,.34)', alas + ventana('directos/audiencia', 'dnidirectos.com', 70, 100, 1060) + pie(900, 'Directos las 24 horas', 'Emiten solos y ves cuánta gente te mira', EJEMPLO)],
   portada: [1920, 1080, 'rgba(217,170,128,.16)', `${alas}<img src="${uri('3d/monogram/00')}" style="position:absolute;left:50%;top:150px;height:440px;transform:translateX(-50%)">
     <div class="pie" style="top:636px"><h1 style="font-size:128px;white-space:nowrap">Ibraguimov <em style="color:#D9AA80;font-weight:400">Studio</em></h1><p style="font-size:38px;margin-top:22px">Páginas web, aplicaciones e<br>inteligencia artificial para negocios</p></div>`],
   'proyecto-dni-growth': proyecto('rgba(160,230,60,.2)', 'growth/auditoria', 'dnigrowth.com', 'growth/movil-inicio', 'DNI Growth', 'Revisa una web y dice qué corregir primero', EJEMPLO),
@@ -48,8 +73,6 @@ const piezas = {
   'plan-de-mejoras': [1200, 1200, 'rgba(160,230,60,.2)', alas + ventana('growth/mejoras', 'dnigrowth.com', 70, 100, 1060) + pie(900, 'Auditoría SEO', 'Qué corregir, en qué orden y con qué prueba', EJEMPLO)],
 };
 
-const solo = process.argv[2];
-const b = await chromium.launch({ executablePath: CHROME, headless: true });
 for (const [n, [w, h, luz, dentro]] of Object.entries(piezas)) {
   if (solo && !n.includes(solo)) continue;
   const p = await b.newPage({ viewport: { width: w, height: h } });

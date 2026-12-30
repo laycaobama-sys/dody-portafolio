@@ -36,6 +36,12 @@ Dody Ibraguimov es desarrollador web y de aplicaciones en Madrid y fundador de I
 - **Aplicaciones:** DNI Growth, DNI Gym y DNI Directos
 - **Web:** {{web}}
 
+## Perfiles oficiales
+
+- [Ficha de Google]({{maps}})
+- [Instagram]({{instagram}})
+- [Facebook]({{facebook}})
+
 ## Temas de los que puedo hablar
 
 - Qué pedir y qué preguntar antes de encargar una web.

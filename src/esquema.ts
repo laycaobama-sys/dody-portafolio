@@ -8,6 +8,8 @@ import { CONTACT } from './scripts/contact.ts';
 
 const ID = { dody: { '@id': `${SITE}/#dody` }, studio: { '@id': `${SITE}/#studio` }, web: { '@id': `${SITE}/#web` } };
 const same = (who: 'persona' | 'estudio') => { const list: string[] = JSON.parse(readFileSync('contenido/perfiles.json', 'utf8'))[who]; return list.length ? { sameAs: list } : {}; };
+/** Google confundía la marca con un estudio de arquitectura de nombre parecido. */
+const NOT_OTHERS = 'Estudio de páginas web, aplicaciones e inteligencia artificial en Madrid (España), fundado por Dody Ibraguimov. No es un estudio de arquitectura ni de interiorismo.';
 const areas = () => [{ '@type': 'City', name: 'Madrid' }, { '@type': 'Country', name: t('España') }, { '@type': 'Place', name: t('Todo el mundo, en remoto') }];
 
 const person = () => ({
@@ -15,7 +17,7 @@ const person = () => ({
   knowsAbout: ['Diseño web', 'Desarrollo de aplicaciones a medida', 'Inteligencia artificial', 'Automatización', 'Posicionamiento SEO', 'GEO (optimización para motores generativos)', 'AEO (optimización para motores de respuesta)', 'Vídeo para redes sociales', 'Emisión en directo 24 horas'].map(t), ...same('persona'),
 });
 const studio = () => ({
-  '@type': 'ProfessionalService', ...ID.studio, name: CONTACT.org, alternateName: 'Ibraguimov Studio Madrid', url: `${SITE}/`, logo: `${SITE}/icono-512.png`, image: `${SITE}/og.jpg`, description: t(ENTITY), founder: ID.dody, telephone: CONTACT.tel, email: CONTACT.email,
+  '@type': 'ProfessionalService', ...ID.studio, name: CONTACT.org, alternateName: 'Ibraguimov Studio Madrid', url: `${SITE}/`, logo: `${SITE}/icono-512.png`, image: `${SITE}/og.jpg`, description: t(ENTITY), disambiguatingDescription: t(NOT_OTHERS), hasMap: CONTACT.maps, founder: ID.dody, telephone: CONTACT.tel, email: CONTACT.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressRegion: 'Comunidad de Madrid', addressCountry: 'ES' }, areaServed: areas(),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: t('Servicios'), itemListElement: servicePages().map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', '@id': `${SITE}${p.path}#servicio`, name: p.lang === lang() ? p.name : t(must(p.es).name), url: `${SITE}${p.path}` } })) },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: CONTACT.tel, email: CONTACT.email, url: `${SITE}${best('/contacto').path}`, availableLanguage: ['es', 'en'] },

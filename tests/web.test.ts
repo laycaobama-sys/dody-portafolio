@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { link, phone } from '../src/scripts/contact';
+import { CONTACT, link, phone } from '../src/scripts/contact';
 import { credit, depthStep, source, timeStep } from '../src/scripts/origin';
-import { find, must, pages, render, versions } from '../src/paginas';
+import { find, footer, must, pages, render, versions } from '../src/paginas';
 import { LANGS, using } from '../src/idiomas';
 import { feed, homeLd, llms, llmsFull, pageLd, sitemap, toMarkdown } from '../src/esquema';
 import worker from '../worker/index';
@@ -86,6 +86,16 @@ describe('idiomas y datos para buscadores', () => {
       for (const m of ld.matchAll(/"date(?:Modified|Published)":"([^"]+)"/g)) expect(m[1], p.path).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/);
     }
     for (const l of LANGS) expect(() => JSON.parse(using(l, () => homeLd('t', 'd')).replace(/<[^>]+>/g, ''))).not.toThrow();
+  });
+  it('la ficha de Google y las redes salen en los datos del estudio y al pie, sin estrellas propias', () => {
+    for (const l of LANGS) {
+      const ld = using(l, () => homeLd('t', 'd')), studio = JSON.parse(ld.replace(/<[^>]+>/g, ''))['@graph'].find((x: { '@id': string }) => x['@id'].endsWith('/#studio'));
+      expect(studio.hasMap).toBe(CONTACT.maps);
+      expect(studio.sameAs).toEqual([CONTACT.instagram, CONTACT.facebook, CONTACT.maps]);
+      expect(studio.aggregateRating ?? studio.review).toBeUndefined();
+    }
+    for (const u of [CONTACT.instagram, CONTACT.facebook, CONTACT.maps]) expect(footer()).toContain(`href="${u}"`);
+    expect(render(must('/opiniones'))).toContain(CONTACT.resena);
   });
   it('el mapa del sitio y el canal de novedades llevan solo direcciones reales', () => {
     const map = sitemap(), urls = [...map.matchAll(/<loc>https:\/\/ibraguimovstudio\.com([^<]*)<\/loc>/g)].map((m) => m[1]!).filter((u) => !/\.(mp4|jpg|webp)$/.test(u));

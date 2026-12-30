@@ -1,33 +1,27 @@
 # Textos listos para tus perfiles
 
-Nada de esto está publicado. Crear las cuentas y aceptar sus condiciones es cosa tuya; el texto y las imágenes ya están. Usa siempre **el mismo nombre, la misma foto y el mismo enlace**: así Google y las IA entienden que todo es lo mismo.
+Ya están publicados el **perfil de Google** (verificado el 30/12/2026), **Instagram** y **Facebook**. Lo demás no. Crear las cuentas y aceptar sus condiciones es cosa tuya; el texto y las imágenes ya están. Usa siempre **el mismo nombre, la misma foto y el mismo enlace**: así Google y las IA entienden que todo es lo mismo.
 
 - **Nombre:** Ibraguimov Studio (empresa) · Dody Ibraguimov (persona)
 - **Web:** https://ibraguimovstudio.com · **Correo:** hola@ibraguimovstudio.com · **Teléfono:** +34 677 467 134
 - **Imágenes y vídeo:** carpeta [perfil-google/](../perfil-google/) y `public/video/ibraguimov-studio.mp4`
 - Cuando un perfil exista, se apunta en `contenido/perfiles.json` y la web se lo dice a Google.
 
-## Google (perfil de empresa)
+## Google (perfil de empresa) · publicado
 
-**Categoría principal:** Diseñador de sitios web. **Secundarias:** Empresa de software, Servicio de marketing en Internet, Servicio de producción de vídeo.
+- **Ficha:** https://www.google.com/maps?cid=3655515779283268770
+- **Para pedir reseñas:** https://g.page/r/CaK0A8c7ALsyEBM/review. Mándalo solo a clientes de verdad, sin regalo a cambio. Es distinto del enlace de la web (`/opiniones`): cada cliente puede usar los dos.
+- **Categoría principal:** Diseñador de sitios web. **Secundarias:** Empresa de software, Servicio de marketing por Internet, Servicio de producción de vídeo.
+- **Servicios:** 17, todos con descripción. **Zona:** Comunidad de Madrid, sin dirección a la vista.
+- **Imágenes:** logotipo, portada, fotos de proyectos y servicios, vídeo de presentación y tres vídeos de menos de 30 segundos (`tools/reel3d/corto.py`). Las imágenes se crean con `npm run perfil`.
+- **Novedades (30/12/2026):** proyectos y estudio de precios, enlace de WhatsApp gratis, y servicios. Google rechaza las que llevan un teléfono a la vista, también dentro de la imagen.
+- **Productos (30/12/2026):** DNI Directos, DNI Gym, DNI Growth y Página web a medida, sin precio.
 
-**Descripción (menos de 750 letras):**
-
-> Páginas web, aplicaciones a medida, inteligencia artificial y vídeo para negocios. Soy Dody Ibraguimov y hago yo mismo todo el trabajo, así que hablas siempre con la misma persona, del primer mensaje a la entrega. Antes de empezar recibes el precio cerrado por escrito. He creado DNI Growth, DNI Gym y DNI Directos, tres aplicaciones publicadas que puedes abrir y probar, y la web y la tienda de Corredera Gourmet, un negocio de ibéricos de Madrid. Trabajo desde Madrid, para toda España y en remoto. Escríbeme por WhatsApp y cuéntame qué necesitas.
-
-**Primera publicación:**
-
-> Nueva web del estudio: cuatro proyectos reales que puedes abrir y probar, con sus pantallas. También he publicado un estudio con 31 precios reales de páginas web en España, con la fuente de cada uno. Botón «Más información»: https://ibraguimovstudio.com/blog/precios-diseno-web-espana-2026?utm_source=ficha-google
-
-**Segunda publicación:**
-
-> ¿Tienes un bar, una tienda o un gimnasio? Prepara gratis tu enlace de WhatsApp con el mensaje ya escrito y su código QR para el mostrador. Botón «Más información»: https://ibraguimovstudio.com/herramientas/enlace-whatsapp?utm_source=ficha-google
-
-**Para pedir reseñas:** en el perfil, «Pedir reseñas» da un enlace. Mándalo solo a clientes de verdad, sin regalo a cambio. Es distinto del enlace de la web (`/opiniones`): cada cliente puede usar los dos.
+No cambies el nombre, la categoría principal, la dirección ni la zona sin necesidad: Google puede volver a pedir la verificación.
 
 ## Bing Places y Apple
 
-- **Bing Places** (bingplaces.com): elige «Importar desde Google» cuando Google haya verificado el perfil. Copia todo.
+- **Bing Places** (bingplaces.com): elige «Importar desde Google». Ya se puede: el perfil está verificado. Copia todo.
 - **Apple** (businessconnect.apple.com): mismos datos. Como no atiendes en un local, marca zona de servicio.
 
 ## LinkedIn

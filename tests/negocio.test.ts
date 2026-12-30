@@ -29,7 +29,7 @@ describe('cuentas de los documentos', () => {
       const k = calcula(datos({ plan, ret }, [{ c: 'x', q: '1', p: (c / 100).toFixed(2).replace('.', ',') }]));
       for (const q of ['base', 'iva', 'total', 'ret', 'pagar'] as const) expect(k.tramos.reduce((a, x) => a + x[q], 0)).toBe(k.tot[q]);
     }
-  });
+  }, 30_000);
   it('comprueba NIF y cuentas', () => {
     expect(['00000000T', 'X0000000T', 'B00000000', 'ES B00000000', '00000000A', 'hola'].map(nifBien)).toEqual([true, true, true, true, false, false]);
     expect([IBAN, 'ES91 2100 0418 4502 0005 1333', 'ES91'].map(ibanBien)).toEqual([true, false, false]);

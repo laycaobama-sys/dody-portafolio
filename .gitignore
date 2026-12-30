@@ -20,3 +20,7 @@ public/ig/*.mp4
 
 # Propuestas para clientes: llevan sus datos y los míos
 propuestas
+
+# Versiones de 30 segundos para la ficha de Google: se crean con tools/reel3d/corto.py
+perfil-google/video-dni-*.mp4
+perfil-google/video-ibraguimov-studio.mp4

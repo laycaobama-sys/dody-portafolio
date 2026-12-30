@@ -14,4 +14,4 @@ A qué te dedicas, qué necesitas y la dirección de tu web si ya tienes una. Co
 ### ¿Pedirte presupuesto me compromete a algo?
 No. Recibes por escrito qué haría, cuánto cuesta y cuándo estaría. Si no te encaja, no pasa nada.
 ### ¿Dónde estás?
-En Madrid. Trabajo con negocios de toda España en remoto, por WhatsApp, llamada o videollamada.
+En Madrid, sin local abierto al público. Aquí tienes [mi ficha de Google]({{maps}}). Trabajo con negocios de toda España en remoto, por WhatsApp, llamada o videollamada.

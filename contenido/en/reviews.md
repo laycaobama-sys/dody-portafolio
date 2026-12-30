@@ -35,6 +35,10 @@ Below the reviews you can see how many were received, how many were published an
 
 When you have received the work, or used it, within the previous 30 days. Spanish law has required this since December 2025, in [article 20.4 of the consumer act](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555). If your website is up and you use it every day, you can review it at any time.
 
+## Can I leave it on Google?
+
+Yes. If you have worked with me, you can [write your review on Google]({{resena}}), here, or in both places. Google publishes and moderates its own reviews: all I can do is reply.
+
 ## Do you get anything for leaving one?
 
 No. I do not offer discounts, gifts or money for a review, and I do not buy reviews either.

@@ -4,7 +4,7 @@ Todo lo demás está hecho. Está ordenado por lo que más clientes puede traer.
 
 | # | Qué | Tiempo | Por qué importa |
 | --- | --- | --- | --- |
-| 1 | **Esperar la respuesta de Google** (hasta el 20 de diciembre). Mientras tanto, no cambies el nombre, la dirección, la zona ni la categoría de la ficha: puede volver a pedir la verificación. Si la rechaza, pasos en [VERIFICAR-GOOGLE.md](VERIFICAR-GOOGLE.md) | 1 min | Hasta entonces la ficha no se ve |
+| 1 | **Pedir reseñas en Google** a clientes de verdad, sin regalos a cambio: https://g.page/r/CaK0A8c7ALsyEBM/review. La ficha está verificada desde el 30/12/2026. No cambies el nombre, la dirección, la zona ni la categoría principal: Google puede volver a pedir la verificación | 5 min | Una ficha sin reseñas sale menos y convence menos |
 | 2 | **Enviar https://ibraguimovstudio.com/opiniones** a Corredera Gourmet y a quien ya hayas hecho algún trabajo. La ley pide que hayan recibido o usado el trabajo en los últimos 30 días. Sin regalos a cambio | 5 min | Es lo primero que mira quien no te conoce |
 | 2b | **Aprobar las opiniones** que lleguen: te avisa un correo y se hace en el panel. Publica también las malas: la web lo promete | 1 min cada una | Sin tu visto bueno no se publica ninguna |
 | 3 | **Decirme tus otros perfiles** (LinkedIn, GitHub, Malt, Behance) o crearlos. Instagram ya está, desde el 17/12/2026. Créalos con el mismo nombre, foto y descripción que hay en la página de prensa | 1 h | Google y ChatGPT confían más cuando varios sitios dicen lo mismo de ti |
@@ -15,4 +15,4 @@ Todo lo demás está hecho. Está ordenado por lo que más clientes puede traer.
 
 ## Opcional
 
-- Bing Places (https://www.bingplaces.com) y Apple Business Connect: copian los datos de la ficha de Google.
+- Bing Places (https://www.bingplaces.com) y Apple Business Connect: copian los datos de la ficha de Google. Ya se puede, porque está verificada.

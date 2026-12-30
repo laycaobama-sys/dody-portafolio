@@ -33,6 +33,10 @@ Debajo de las opiniones verás cuántas se han recibido, cuántas se han publica
 
 Cuando hayas recibido el trabajo, o lo hayas usado, en los 30 días anteriores. Lo pide la ley española desde diciembre de 2025, en el [artículo 20.4 de la ley de consumidores](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555). Si tu web sigue funcionando y la usas cada día, puedes opinar cuando quieras.
 
+## ¿Puedo dejarla en Google?
+
+Sí. Si has trabajado conmigo, puedes [escribir tu reseña en Google]({{resena}}), aquí o en los dos sitios. Las de Google las publica y las modera Google: yo solo puedo responder.
+
 ## ¿Ganas algo por opinar?
 
 No. No doy descuentos, regalos ni dinero a cambio de una opinión, y tampoco compro reseñas.

@@ -64,7 +64,7 @@ const legal = (k: 'nif' | 'domicilio'): string => {
   if (!existsSync('datos-legales.json')) throw new Error('Falta datos-legales.json: copia datos-legales.ejemplo.json con ese nombre y rellénalo.');
   return JSON.parse(readFileSync('datos-legales.json', 'utf8'))[k];
 };
-const fill = (s: string) => s.replaceAll('{{nif}}', () => legal('nif')).replaceAll('{{domicilio}}', () => legal('domicilio')).replaceAll('{{email}}', CONTACT.email).replaceAll('{{telefono}}', CONTACT.phone).replaceAll('{{web}}', new URL(SITE).host);
+const fill = (s: string) => s.replaceAll('{{nif}}', () => legal('nif')).replaceAll('{{domicilio}}', () => legal('domicilio')).replaceAll('{{email}}', CONTACT.email).replaceAll('{{telefono}}', CONTACT.phone).replaceAll('{{instagram}}', CONTACT.instagram).replaceAll('{{facebook}}', CONTACT.facebook).replaceAll('{{maps}}', CONTACT.maps).replaceAll('{{resena}}', CONTACT.resena).replaceAll('{{web}}', new URL(SITE).host);
 
 let cache: Page[] | null = null;
 export const reload = () => { cache = null; dates = null; };
@@ -151,7 +151,7 @@ export function footer(p?: Page): string {
   return `<footer class="foot">
   <div class="wrap">
     <div class="foot__top">
-      <div class="foot__id"><p>${t('Páginas web, aplicaciones, vídeo e inteligencia artificial para empresas y negocios. Desde Madrid, para España y para el resto del mundo.')}</p><p class="foot__c"><a href="tel:${CONTACT.tel}">${icon('phone')}${CONTACT.phone}</a><a href="mailto:${CONTACT.email}">${icon('mail')}${CONTACT.email}</a><a href="${esc(waLink(t(HELLO)))}"${ext}>${icon('whatsapp')}WhatsApp</a><a href="${CONTACT.instagram}"${ext}>${icon('instagram')}Instagram</a></p></div>
+      <div class="foot__id"><p>${t('Páginas web, aplicaciones, vídeo e inteligencia artificial para empresas y negocios. Desde Madrid, para España y para el resto del mundo.')}</p><p class="foot__c"><a href="tel:${CONTACT.tel}">${icon('phone')}${CONTACT.phone}</a><a href="mailto:${CONTACT.email}">${icon('mail')}${CONTACT.email}</a><a href="${esc(waLink(t(HELLO)))}"${ext}>${icon('whatsapp')}WhatsApp</a><a href="${CONTACT.instagram}"${ext}>${icon('instagram')}Instagram</a><a href="${CONTACT.facebook}"${ext}>${icon('facebook')}Facebook</a><a href="${CONTACT.maps}"${ext}>${icon('google-maps')}Google Maps</a></p></div>
       ${col('Servicios', servicePages().map(flat))}
       ${col('Proyectos', [...casePages().map(flat), ...own('/blog', '/glosario', '/herramientas/enlace-whatsapp')])}
       ${col('El estudio', own('/sobre-mi', '/proceso', '/precios', '/blog/precios-diseno-web-espana-2026', '/faq', '/opiniones', '/video', '/prensa', '/contacto'))}
