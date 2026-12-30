@@ -41,6 +41,18 @@ No, y conviene desconfiar de quien lo haga. El orden lo decide Google y cambia s
 
 Los asistentes responden con lo que encuentran publicado sobre ti. Ayuda tener páginas con respuestas directas, los mismos datos de contacto en todas partes, opiniones reales y menciones en otras webs. También hace falta que la web permita leer sus páginas a esos buscadores. No hay un truco que lo asegure y los resultados varían de una consulta a otra. Lo explico con las fuentes oficiales en [Cómo aparecer en ChatGPT y en la IA de Google](/blog/aparecer-en-chatgpt).
 
+## ¿Cómo posicionar mi negocio en Google Maps?
+
+Google dice que ordena los resultados del mapa por [relevancia, distancia y popularidad](https://support.google.com/business/answer/7091?hl=es): si tu ficha encaja con lo que se busca, lo cerca que estás y lo conocido que es el negocio. La distancia no se puede cambiar. Lo demás se trabaja así:
+
+- **Categoría principal exacta** y servicios escritos como los busca la gente.
+- **Zona, horario y teléfono correctos**, iguales que en tu web.
+- **Fotos reales y recientes** del negocio y de lo que haces.
+- **Reseñas de clientes de verdad**, contestadas una a una.
+- **El nombre real del negocio**, sin palabras añadidas. Google [puede suspender la ficha](https://support.google.com/business/answer/3038177?hl=es) si las metes.
+
+Una ficha recién verificada puede tardar hasta 30 días en salir siempre en las búsquedas, según la ayuda de Google que recoge [Search Engine Roundtable](https://www.seroundtable.com/google-maps-listings-30-days-42780.html). En ese tiempo se puede abrir desde su enlace directo.
+
 ## ¿Qué se hace primero para posicionar una web?
 
 1. **Que Google pueda leer la web.** Si hay páginas bloqueadas o rotas, lo demás no sirve.

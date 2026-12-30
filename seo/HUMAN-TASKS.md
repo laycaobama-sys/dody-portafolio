@@ -15,4 +15,4 @@ Todo lo demás está hecho. Está ordenado por lo que más clientes puede traer.
 
 ## Opcional
 
-- Bing Places (https://www.bingplaces.com) y Apple Business Connect: copian los datos de la ficha de Google. Ya se puede, porque está verificada.
+- Bing Places (https://www.bingplaces.com): decidir si se importa desde Google, que da a Microsoft permiso sobre la ficha, o se rellena a mano, que pide la calle. Apple Business Connect: mismos datos.

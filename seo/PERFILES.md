@@ -12,16 +12,18 @@ Ya están publicados el **perfil de Google** (verificado el 30/12/2026), **Insta
 - **Ficha:** https://www.google.com/maps?cid=3655515779283268770
 - **Para pedir reseñas:** https://g.page/r/CaK0A8c7ALsyEBM/review. Mándalo solo a clientes de verdad, sin regalo a cambio. Es distinto del enlace de la web (`/opiniones`): cada cliente puede usar los dos.
 - **Categoría principal:** Diseñador de sitios web. **Secundarias:** Empresa de software, Servicio de marketing por Internet, Servicio de producción de vídeo.
-- **Servicios:** 17, todos con descripción. **Zona:** Comunidad de Madrid, sin dirección a la vista.
-- **Imágenes:** logotipo, portada, fotos de proyectos y servicios, vídeo de presentación y tres vídeos de menos de 30 segundos (`tools/reel3d/corto.py`). Las imágenes se crean con `npm run perfil`.
+- **Servicios:** 24, todos con descripción y con las palabras que la gente escribe ([KEYWORDS.md](KEYWORDS.md)). **Zona:** Comunidad de Madrid, sin dirección a la vista.
+- **Imágenes:** logotipo, portada, fotos de proyectos y servicios, vídeo de presentación y dos vídeos de menos de 30 segundos (`tools/reel3d/corto.py`). Las imágenes se crean con `npm run perfil`.
 - **Novedades (30/12/2026):** proyectos y estudio de precios, enlace de WhatsApp gratis, y servicios. Google rechaza las que llevan un teléfono a la vista, también dentro de la imagen.
 - **Productos (30/12/2026):** DNI Directos, DNI Gym, DNI Growth y Página web a medida, sin precio.
+
+Una ficha recién verificada puede tardar hasta 30 días en salir siempre al buscarla por su nombre: hasta el 29/01/2027. Mientras tanto se abre con su enlace. Google también pide una foto de la fachada: no hay local, así que ese aviso se queda.
 
 No cambies el nombre, la categoría principal, la dirección ni la zona sin necesidad: Google puede volver a pedir la verificación.
 
 ## Bing Places y Apple
 
-- **Bing Places** (bingplaces.com): elige «Importar desde Google». Ya se puede: el perfil está verificado. Copia todo.
+- **Bing Places** (bingplaces.com): sin crear. Hecha la entrada con Google el 30/12/2026. A mano obliga a escribir la calle; «Importar desde Google» da a Microsoft permiso sobre la ficha de Google. Lo decide Dody.
 - **Apple** (businessconnect.apple.com): mismos datos. Como no atiendes en un local, marca zona de servicio.
 
 ## LinkedIn

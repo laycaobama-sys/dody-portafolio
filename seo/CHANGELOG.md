@@ -2,6 +2,10 @@
 
 ## 30 de diciembre de 2026
 
+- Repasado qué escribe la gente en Google España y puesto en la web donde faltaba: landing page, mantenimiento web, CRM, reservas online, automatización de procesos con IA y Google Maps. Títulos y descripciones nuevos en cinco páginas.
+- Página nueva `/sectores/autonomos-y-profesionales`. Las páginas por sector salen ahora en Servicios y en `llms.txt`.
+- `/sobre-mi` explica cómo se escribe Ibraguimov, porque al buscar «Ibrahimov» salen otros estudios.
+- Ficha de Google: portada y dos imágenes nuevas, descripción reescrita y siete servicios más, 24 en total.
 - Google ha verificado la ficha. Completada con 17 servicios descritos, categorías secundarias, redes, fotos, tres vídeos cortos, tres novedades y cuatro productos.
 - La web enlaza la ficha y Facebook al pie, en contacto y en prensa, y `/opiniones` explica cómo dejar una reseña en Google.
 - Datos para buscadores: la ficha y Facebook como perfiles oficiales, el mapa, y una frase que distingue el estudio de otros de arquitectura con nombre parecido. Sin estrellas: no hay reseñas propias que las permitan.

@@ -1,14 +1,15 @@
 # Qué busca la gente y qué página responde
 
-Las frases marcadas con ● salen en las sugerencias de Google para España (consultadas el 14 y el 15 de diciembre de 2026): alguien las escribe. **No hay volúmenes de búsqueda**, porque no se ha contratado ninguna herramienta que los dé, y no se han inventado. Las demás frases son del encargo. Se corregirá con los datos de Search Console.
+Las frases marcadas con ● salen en las sugerencias de Google para España (consultadas el 14, el 15 y el 30 de diciembre de 2026): alguien las escribe. **No hay volúmenes de búsqueda**, porque no se ha contratado ninguna herramienta que los dé, y no se han inventado. Las demás frases son del encargo. Se corregirá con los datos de Search Console.
 
 | Página | Frase principal | Otras frases | Intención |
 | --- | --- | --- | --- |
-| `/servicios/diseno-web` | ● diseño web madrid | ● diseño web madrid a medida, ● diseño web profesional madrid, ● diseño web económico madrid | Contratar |
-| `/servicios/aplicaciones-a-medida` | ● desarrollo de aplicaciones a medida | ● software a medida para empresas, app a medida para mi negocio | Contratar |
-| `/servicios/inteligencia-artificial` | ● inteligencia artificial para empresas | ● automatizar whatsapp con ia, ● chatbot para mi negocio | Contratar |
+| `/servicios/diseno-web` | ● diseño web madrid | ● diseño web madrid a medida, ● diseño web profesional madrid, ● diseño web económico madrid, ● landing page, ● mantenimiento web | Contratar |
+| `/servicios/aplicaciones-a-medida` | ● desarrollo de aplicaciones a medida | ● software a medida madrid, ● crm para pymes, ● sistema de reservas online | Contratar |
+| `/servicios/inteligencia-artificial` | ● inteligencia artificial para empresas | ● automatización de procesos con ia, ● automatización con ia para pymes, ● chatbot whatsapp | Contratar |
 | `/` (sección de posicionamiento) | ● posicionar mi web en google | ● cómo posicionar mi web en chatgpt | Contratar |
-| `/servicios/posicionamiento-seo` | ● agencia posicionamiento web madrid | ● agencia seo geo madrid, ● posicionamiento geo y aeo, ● posicionamiento geo ia, ● experto seo local madrid, ● auditoría seo madrid, ● aparecer en google maps negocio | Contratar |
+| `/servicios/posicionamiento-seo` | ● agencia posicionamiento web madrid | ● agencia seo geo madrid, ● posicionamiento geo y aeo, ● posicionamiento geo ia, ● experto seo local madrid, ● auditoría seo madrid, ● posicionar mi negocio en google maps | Contratar |
+| `/sectores/autonomos-y-profesionales` | ● página web para autónomos | ● página web para clínica dental, ● página web para peluquería, ● diseño web abogados | Contratar |
 | `/blog/seo-geo-aeo` | ● seo geo aeo | ● qué es seo geo y aeo, ● qué es aeo en marketing | Aprender |
 | `/blog/aparecer-en-chatgpt` | ● cómo hacer para aparecer en chatgpt | | Aprender |
 | `/servicios/video-y-redes` | ● reels para empresas | ● ideas de reels para empresas, editor de vídeo freelance madrid | Contratar |
@@ -24,10 +25,21 @@ Las frases marcadas con ● salen en las sugerencias de Google para España (con
 | `/herramientas/enlace-whatsapp` | ● generador enlace whatsapp gratis | ● generador de enlace whatsapp con mensaje personalizado | Usar |
 | `/sobre-mi` | Dody Ibraguimov | desarrollador web en Madrid | Marca |
 
+## Qué dice Search Console
+
+Dato observado, del 14 al 30/12/2026. Con tan pocos días las posiciones se mueven mucho.
+
+| Búsqueda | Apariciones | Posición media |
+| --- | --- | --- |
+| aplicaciones a medida | 130 | 94 |
+| precios diseño web | 53 | 89 |
+| tarifas diseño web | 43 | 79 |
+| apps a medida | 36 | 97 |
+
+La página de diseño web es la que mejor va: 63 apariciones y posición media 10,4.
+
 ## Próximas páginas, cuando haya algo real que contar
 
-- Web para gimnasios y entrenadores (● página web para gimnasio): con DNI Gym como ejemplo.
-- Tienda online para una tienda física: con Corredera Gourmet.
 - Ideas de reels para empresas (● ideas de reels para empresas).
 
 **Lo que no se hará:** una página por barrio o ciudad con el mismo texto cambiado. Google lo considera engaño y puede penalizar toda la web.

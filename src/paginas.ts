@@ -164,6 +164,7 @@ export function footer(p?: Page): string {
 }
 
 const ORDER = ['diseno-web', 'aplicaciones-a-medida', 'inteligencia-artificial', 'posicionamiento-seo', 'video-y-redes', 'directos-24-horas', 'hosteleria-y-comercio'];
+export const sectorPages = () => pages().filter((p) => p.path.startsWith('/sectores/'));
 export const servicePages = () => ORDER.map((s) => best(`/servicios/${s}`));
 export const casePages = () => ['dni-growth', 'dni-gym', 'dni-directos', 'corredera-gourmet'].map((s) => best(`/portfolio/${s}`));
 const FIRST = ['cuanto-cuesta-una-pagina-web', 'pedidos-y-reservas-por-whatsapp', 'web-o-aplicacion', 'chatbot-para-negocios', 'carta-digital-qr-restaurante', 'directo-24-horas-youtube'].map((s) => `/blog/${s}`);

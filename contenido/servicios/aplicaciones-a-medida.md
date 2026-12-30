@@ -1,9 +1,9 @@
 ---
 tipo: servicio
 nombre: Aplicaciones a medida
-titulo: Aplicaciones a medida para empresas y pymes
-descripcion: Tu propia app, panel de gestión o plataforma de suscripción, con usuarios, planes y pagos. Hecha por quien ya ha publicado tres.
-h1: Desarrollo de aplicaciones a medida
+titulo: Aplicaciones y software a medida en Madrid
+descripcion: Software a medida para pymes: CRM, reservas online, panel de gestión o app propia. Hecho por quien ya ha publicado tres aplicaciones.
+h1: Desarrollo de aplicaciones y software a medida
 entrada: Tu propia aplicación, tu panel de gestión o tu plataforma de suscripción, como las tres que ya tengo publicadas y que puedes abrir ahora.
 fecha: 2026-12-14
 mensaje: Hola Dody, quiero una aplicación a medida. Te cuento la idea:
@@ -34,6 +34,23 @@ Si lo que necesitas ya existe y funciona bien, te lo diré. Es más barato contr
 - **Avisos automáticos** por correo o en el móvil.
 - **Conexión con otros programas** que ya uses, si lo permiten.
 - **Inteligencia artificial** donde ahorre tiempo de verdad.
+
+## ¿Puedo tener un CRM hecho a mi medida?
+
+Sí. Un CRM es el programa donde guardas tus contactos y lo que has hablado con cada uno. A medida, lleva solo los pasos que da tu negocio: quién ha preguntado, qué presupuesto tiene, a quién toca llamar hoy y qué se ha cobrado.
+
+Compensa cuando los programas conocidos te sobran por todas partes o cuando quieres unirlo con tu web, tus pedidos o tus citas. Si uno ya hecho te sirve, sale más barato contratarlo.
+
+## ¿Cómo funciona un sistema de reservas online?
+
+El cliente entra en tu web, ve los huecos libres, elige servicio, día y hora, y recibe la confirmación. Tú lo ves en tu panel. Antes de construirlo hay que decidir cuatro cosas:
+
+1. **Qué se reserva:** una mesa, una cita, una clase o una sala.
+2. **Cuánto dura** y cuántas personas caben a la vez.
+3. **Hasta cuándo se puede cancelar** y si se pide una señal.
+4. **Quién recibe el aviso** y por dónde.
+
+Si tienes pocas reservas al día, puede bastar con [recibirlas por WhatsApp](/blog/pedidos-y-reservas-por-whatsapp), que se pone en marcha antes.
 
 ## ¿Cómo se construye sin gastar de más?
 

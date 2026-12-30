@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado el 29 de diciembre de 2026.
+Actualizado el 30 de diciembre de 2026.
 
 | Parte | Estado | Prueba |
 | --- | --- | --- |
@@ -29,6 +29,9 @@ Actualizado el 29 de diciembre de 2026.
 | Documentos en el panel: presupuestos, facturas, recibos, contratos, clientes, sello e IVA | Real | `tests/negocio.test.ts`: cuentas al céntimo, numeración sin saltos con pulsaciones a la vez, facturas cerradas y acceso con clave, sobre SQLite con las mismas tablas. Recorrido completo en Chrome a 1366 × 633 y 390 × 844, con los PDF revisados |
 | Anuncios de pago en el panel: qué trae cada uno | Parcial | `tests/web.test.ts`: quien entra por `?utm_source=anuncio-…` y escribe desde la página siguiente cuenta para el anuncio. Las consultas de DNI Directos y DNI Growth, probadas en las bases publicadas. Los cuatro anuncios están publicados en Meta desde el 29/12/2026 y programados del 7 al 9/01/2027: falta verlo con visitas reales |
 | Vídeos de los anuncios: DNI Directos, DNI Growth e Ibraguimov Studio | Real | `node tools/reel3d.mjs anuncio-directos`, `anuncio-growth` y `anuncio-studio`: 1080 × 1920 a 60 imágenes por segundo, 37 a 38 segundos, con pantallas de las cuentas de demostración y logotipos originales de cada servicio. Revisados escena a escena. En uso en cuatro anuncios de Meta, publicados y aprobados por Meta el 29/12/2026 y programados del 7 al 9/01/2027; sin resultados todavía |
+| Palabras clave nuevas en cinco páginas de servicios, página para autónomos y sectores en `llms.txt` | Real | `npm run check` y `npm run e2e`. Que suban las visitas no está demostrado: se medirá en Search Console |
+| Ficha de Google con portada nueva y 24 servicios | Parcial | Guardado el 30/12/2026; la portada ya se ve en Maps. Los servicios y la descripción pasan una revisión de Google. Al buscar el nombre en Maps todavía no sale |
+| Ficha en Bing Places | No hecho | Pide la calle o permiso sobre la ficha de Google: lo decide Dody |
 | Papelera, eliminación y segundo sello con fecha | Real | `tests/negocio.test.ts`: recuperar, eliminar sin dejar huecos con pulsaciones a la vez, facturas cobradas o antiguas que se quedan, sellos inventados rechazados. Pantallas revisadas en ordenador y móvil con datos de prueba |
 | Solicitud de pago, acuerdo en plazos, bloqueo de facturas sin alta en Hacienda y condiciones nuevas | Real | `tests/negocio.test.ts`: vencimientos a fin de mes, factura bloqueada sin alta, solicitud sin IVA ni retención, permanencia y recargo solo a empresas. Textos comprobados en el BOE (Ley 3/2004, arts. 7 a 9; RDL 1/2007, art. 62; Código Civil, arts. 1152 a 1154) el 22/12/2026. No los ha revisado un abogado |
 | Entrada al panel con código al correo en aparatos nuevos | Real | `tests/web.test.ts`: código de 6 cifras, un solo uso, caduca, aparato reconocido después; en la web publicada `/panel/codigo` falso da 410 y sin origen 403 |

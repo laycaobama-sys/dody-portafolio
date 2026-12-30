@@ -13,6 +13,10 @@ relacionados: /portfolio, /proceso, /prensa
 
 Dody Ibraguimov es desarrollador web y de aplicaciones en Madrid y fundador de Ibraguimov Studio. Ha diseñado y construido tres aplicaciones propias que están publicadas: DNI Growth, DNI Gym y DNI Directos. También ha hecho la web y la tienda de Corredera Gourmet, un negocio de ibéricos, quesos y cafetería en Madrid.
 
+## ¿Cómo se escribe Ibraguimov Studio?
+
+Con «gui»: **Ibraguimov**. Si buscas «Ibrahimov» o «Ibragimov», el buscador puede enseñarte otros estudios con un nombre parecido que no tienen relación conmigo. Este es el de Madrid, dedicado a páginas web, aplicaciones e inteligencia artificial, y su dirección es ibraguimovstudio.com. También puedes abrir la [ficha de Google](https://www.google.com/maps?cid=3655515779283268770).
+
 ## Qué hago yo mismo
 
 Todo lo que ves en este portafolio lo he hecho yo, de la idea a la publicación:

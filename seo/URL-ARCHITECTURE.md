@@ -9,7 +9,7 @@
   /portfolio/dni-growth · dni-gym · dni-directos · corredera-gourmet
 /precios   /proceso   /sobre-mi   /contacto   /faq   /glosario   /prensa   /video
 /opiniones                        Opiniones de clientes y formulario (es el enlace que se envía)
-/sectores/gimnasios-y-entrenadores · negocios-por-suscripcion · tiendas-de-alimentacion
+/sectores/autonomos-y-profesionales · gimnasios-y-entrenadores · negocios-por-suscripcion · tiendas-de-alimentacion
 /blog                             Guías y estudio de precios
 /en · /fr · /de · /it · /pt       La web en cada idioma, con hreflang en los dos sentidos
 /herramientas/enlace-whatsapp     Herramienta gratuita

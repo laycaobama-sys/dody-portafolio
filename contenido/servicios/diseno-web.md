@@ -1,9 +1,9 @@
 ---
 tipo: servicio
 nombre: Páginas web
-titulo: Diseño de páginas web en Madrid para negocios
-descripcion: Páginas web a medida para negocios: rápidas, claras y con WhatsApp, reservas o tienda. Precio y plazo por escrito y avance en un enlace.
-h1: Diseño de páginas web en Madrid
+titulo: Diseño web en Madrid para negocios y autónomos
+descripcion: Diseño web a medida en Madrid: páginas web, tiendas online y landing pages rápidas, con WhatsApp o reservas. Precio y plazo por escrito.
+h1: Diseño web en Madrid para tu negocio
 entrada: Una web rápida y clara, con tu propio diseño, pensada para que quien entra te escriba, te llame, reserve o compre.
 fecha: 2026-12-14
 mensaje: Hola Dody, quiero una página web para mi negocio. Te cuento:
@@ -33,7 +33,7 @@ Si vendes un solo servicio o vas a hacer anuncios, basta una página de captaci�
 
 | Tipo | Para quién es | Qué lleva | Elígela si |
 | --- | --- | --- | --- |
-| Página de captación | Un servicio, una campaña o un lanzamiento | Una página con una sola acción | Quieres probar rápido o hacer anuncios |
+| Página de captación (landing page) | Un servicio, una campaña o un lanzamiento | Una página con una sola acción | Quieres probar rápido o hacer anuncios |
 | Web de empresa | Negocios con varios servicios | Inicio, una página por servicio, sobre ti y contacto | Quieres que te encuentren en Google |
 | Tienda | Comercios con catálogo | Productos, categorías, buscador y pedido | Quieres vender o recibir pedidos |
 | Web con aplicación | Negocios que gestionan clientes o reservas | Todo lo anterior y un panel privado | Pierdes tiempo con hojas de cálculo |
@@ -44,9 +44,28 @@ En España, los precios publicados para una web corporativa básica de 4 a 8 pá
 
 En [Precios](/precios) tienes las tablas completas y qué hace que suban o bajen.
 
+## ¿Qué es una landing page y cuándo la necesitas?
+
+Una landing page, o página de captación, es una sola página con una sola oferta y un solo botón. Sirve para recibir a quien pulsa tu anuncio de Google, Instagram o Facebook. Si lo mandas a la portada de tu web, tiene que buscar lo que le prometiste, y mucha gente se va.
+
+- **Repite lo que dice el anuncio** en la primera pantalla.
+- **Pide una sola cosa:** escribir por WhatsApp, llamar o rellenar un formulario corto.
+- **Se puede medir:** sabes de qué anuncio llegó cada contacto.
+
+## ¿Qué incluye el mantenimiento web?
+
+El mantenimiento web consiste en que tu página siga funcionando y al día después de publicarla. Lo habitual es esto:
+
+- Cambiar textos, precios, horarios, fotos y productos.
+- Comprobar que los formularios, los botones y los pagos llegan.
+- Tener al día los programas que usa la web y sus copias de seguridad.
+- Avisarte antes de que caduque el dominio.
+
+Puede hacerlo tu equipo o acordarse aparte, con su precio por escrito. Una web sencilla que cambia poco necesita menos que una tienda.
+
 ## ¿Para qué negocios?
 
-Trabajo con comercios, bares y restaurantes, gimnasios y entrenadores, clínicas, profesionales y empresas de servicios. Si tu caso es hostelería o comercio, mira también [la página dedicada a ese sector](/servicios/hosteleria-y-comercio). También hay una para [gimnasios y entrenadores](/sectores/gimnasios-y-entrenadores) y otra para [tiendas de alimentación](/sectores/tiendas-de-alimentacion).
+Trabajo con comercios, bares y restaurantes, gimnasios y entrenadores, clínicas, profesionales y empresas de servicios. Si tu caso es hostelería o comercio, mira también [la página dedicada a ese sector](/servicios/hosteleria-y-comercio). También hay una para [autónomos y profesionales](/sectores/autonomos-y-profesionales), otra para [gimnasios y entrenadores](/sectores/gimnasios-y-entrenadores) y otra para [tiendas de alimentación](/sectores/tiendas-de-alimentacion).
 
 ## Preguntas frecuentes
 ### ¿Quién me hace una web en Madrid?

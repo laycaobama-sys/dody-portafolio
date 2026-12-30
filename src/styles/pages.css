@@ -103,6 +103,7 @@
 /* Listas de servicios, proyectos y guías */
 .cuerpo__w .prosa{font-size:1.05rem}
 .cuerpo__w h2{font-size:clamp(1.6rem,2.3vw,2.2rem);margin:0}
+.cuerpo__w .prosa>h2:not(:first-child){margin-top:1.75em}
 .lista3d{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .lista3d li{margin:0!important}
 .lista3d li:last-child{grid-column:1/-1}

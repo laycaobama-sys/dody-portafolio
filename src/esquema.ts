@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { PROJECTS, STEPS } from './content.ts';
 import { esc } from './html.ts';
 import { homePath, lang, LANG, LANGS, t, using, type Lang } from './idiomas.ts';
-import { best, BLOCKS, casePages, casePath, CLIPS, ENTITY, guidePages, hreflang, inLang, modified, must, pages, plain, project, servicePages, SITE, trail, versions, type Clip, type Faq, type Page } from './paginas.ts';
+import { best, BLOCKS, casePages, casePath, CLIPS, ENTITY, guidePages, hreflang, inLang, modified, must, pages, plain, project, sectorPages, servicePages, SITE, trail, versions, type Clip, type Faq, type Page } from './paginas.ts';
 import { CONTACT } from './scripts/contact.ts';
 
 const ID = { dody: { '@id': `${SITE}/#dody` }, studio: { '@id': `${SITE}/#studio` }, web: { '@id': `${SITE}/#web` } };
@@ -111,9 +111,9 @@ const STUDY = '/blog/precios-diseno-web-espana-2026';
 export function llms(): string {
   const rest = ['/sobre-mi', '/proceso', '/precios', '/faq', '/opiniones', '/contacto', '/video', '/prensa', '/glosario', '/herramientas/enlace-whatsapp'].map(must);
   const en = pages().filter((p) => p.lang === 'en' && p.kind !== 'legal' && !p.hidden), more = LANGS.filter((l) => l !== 'es' && l !== 'en');
-  return `# Ibraguimov Studio\n\n> ${ENTITY}\n\nContacto: WhatsApp ${CONTACT.phone}, ${CONTACT.email}. Web: ${SITE}\n\nIbraguimov Studio es una marca de Dody Ibraguimov (Madrid, España). Son suyas las aplicaciones ${PROJECTS.filter((p) => p.id !== 'corredera').map((p) => `${p.name} (${p.host})`).join(', ')}.\n\n## Servicios\n\n${servicePages().map(line).join('\n')}\n\n## Proyectos\n\n${casePages().map(line).join('\n')}\n\n## El estudio\n\n${rest.map(line).join('\n')}\n\n## Guías y datos propios\n\n${guidePages().sort((a, b) => Number(b.path === STUDY) - Number(a.path === STUDY)).map(line).join('\n')}\n\n## English\n\n- [Home](${SITE}/en.md): ${using('en', () => t(ENTITY))}\n${en.map(line).join('\n')}\n\n## Optional\n\n${more.map((l) => `- [${LANG[l].name}](${SITE}/${l}.md): ${using(l, () => t(ENTITY))}`).join('\n')}\n`;
+  return `# Ibraguimov Studio\n\n> ${ENTITY}\n\nContacto: WhatsApp ${CONTACT.phone}, ${CONTACT.email}. Web: ${SITE}\n\nIbraguimov Studio es una marca de Dody Ibraguimov (Madrid, España). Son suyas las aplicaciones ${PROJECTS.filter((p) => p.id !== 'corredera').map((p) => `${p.name} (${p.host})`).join(', ')}.\n\n## Servicios\n\n${servicePages().map(line).join('\n')}\n\n## Por tipo de negocio\n\n${sectorPages().map(line).join('\n')}\n\n## Proyectos\n\n${casePages().map(line).join('\n')}\n\n## El estudio\n\n${rest.map(line).join('\n')}\n\n## Guías y datos propios\n\n${guidePages().sort((a, b) => Number(b.path === STUDY) - Number(a.path === STUDY)).map(line).join('\n')}\n\n## English\n\n- [Home](${SITE}/en.md): ${using('en', () => t(ENTITY))}\n${en.map(line).join('\n')}\n\n## Optional\n\n${more.map((l) => `- [${LANG[l].name}](${SITE}/${l}.md): ${using(l, () => t(ENTITY))}`).join('\n')}\n`;
 }
-export const llmsFull = () => [homeMarkdown('es'), ...[...servicePages(), ...casePages(), ...['/sobre-mi', '/proceso', '/precios', '/faq'].map(must), ...guidePages()].map(toMarkdown), homeMarkdown('en'), ...pages().filter((p) => p.lang === 'en' && p.kind !== 'legal' && !p.hidden).map(toMarkdown)].join('\n\n');
+export const llmsFull = () => [homeMarkdown('es'), ...[...servicePages(), ...sectorPages(), ...casePages(), ...['/sobre-mi', '/proceso', '/precios', '/faq'].map(must), ...guidePages()].map(toMarkdown), homeMarkdown('en'), ...pages().filter((p) => p.lang === 'en' && p.kind !== 'legal' && !p.hidden).map(toMarkdown)].join('\n\n');
 
 // ——— Mapa del sitio y canal de novedades ———
 const xml = (s: string) => esc(s).replace(/>/g, '&gt;');

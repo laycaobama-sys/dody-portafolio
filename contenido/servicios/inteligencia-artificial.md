@@ -1,8 +1,8 @@
 ---
 tipo: servicio
 nombre: Inteligencia artificial
-titulo: Inteligencia artificial para pymes y negocios
-descripcion: Chatbot con la información de tu negocio y tareas automáticas con tu aprobación. Ejemplos claros de qué puede hacer la IA por tu pyme.
+titulo: IA para pymes: chatbots y automatización
+descripcion: Automatización de procesos con IA para pymes y chatbot con la información de tu negocio, siempre con tu aprobación. Ejemplos claros.
 h1: Inteligencia artificial para tu negocio
 entrada: Asistentes que responden con la información de tu negocio y tareas repetidas que se hacen solas. Tú apruebas lo importante.
 fecha: 2026-12-14
@@ -30,6 +30,17 @@ Puede atender las preguntas que te repiten cada día, preparar borradores, orden
 - **Aprobación humana** en todo lo que compromete a tu negocio: precios, pagos, publicaciones y mensajes delicados.
 - **Aviso claro** al cliente de que habla con un asistente y un botón para hablar con una persona.
 - **Registro** de lo que ha respondido, para corregirlo y mejorarlo.
+
+## ¿Qué es la automatización de procesos con IA?
+
+Es encadenar tareas que hoy haces a mano para que se hagan solas, y usar la inteligencia artificial solo en el paso donde hay que leer o redactar. Por ejemplo, con una petición de presupuesto que llega por la web:
+
+1. Llega el formulario y se guarda el contacto.
+2. La IA lee el mensaje y lo clasifica por servicio y urgencia.
+3. Prepara un borrador de respuesta con tus precios.
+4. Te avisa, lo revisas y lo envías tú.
+
+No todo necesita IA. Pasar un dato de un formulario a una hoja de cálculo se resuelve con una regla sencilla, que es más barata y no se equivoca.
 
 ## ¿Por qué la aprobación humana es importante?
 

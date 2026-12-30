@@ -1,9 +1,9 @@
 ---
 tipo: servicio
 nombre: Hostelería y comercio
-titulo: Web para restaurantes y tiendas con WhatsApp
+titulo: Página web para restaurantes, bares y tiendas
 descripcion: Carta digital con QR, pedidos y reservas por WhatsApp y tienda online para bares, restaurantes y comercios. Mira un caso real en Madrid.
-h1: Webs para restaurantes, bares y tiendas
+h1: Página web para restaurantes, bares y tiendas
 entrada: Carta digital, pedidos, reservas y tienda online, pensados para que tu cliente decida rápido y a ti te llegue todo ordenado.
 fecha: 2026-12-14
 mensaje: Hola Dody, tengo un negocio de hostelería o comercio y me interesa:

@@ -38,6 +38,12 @@ const EJEMPLO = 'Aplicación real con datos de ejemplo';
 const proyecto = (luz, web, dir, tel, nombre, frase, nota) => [1200, 1200, luz, alas + ventana(web, dir, 70, 84, 1060) + movil(tel, 846, 330, 262) + pie(930, nombre, frase, nota)];
 // Novedades: Google las enseña en 4:3, así que llevan su propia medida para que no se corte el texto
 const novedad = (luz, dibujo, titulo, frase, nota) => [1200, 900, luz, `<style>.pie h1{font-size:72px}.pie p{font-size:31px;margin-top:8px}.pie small{margin-top:8px}</style>${alas}${dibujo}<div style="position:absolute;inset:560px 0 0;background:linear-gradient(transparent,#070A18 26%)"></div>${pie(690, titulo, frase, nota)}`];
+// Google metió en «Carta», como si fuera un restaurante, las dos imágenes con listas de precios: en estas manda la persona o el móvil
+const clara = `<style>body{background:radial-gradient(60% 56% at 50% 40%,#5C86F2,#2A4BB4 48%,#142560 80%,#0C1740)}
+  .movil{box-shadow:0 0 0 2px rgba(255,255,255,.42),0 50px 90px rgba(4,8,30,.6)}
+  .base{position:absolute;inset:auto 0 0;height:520px;background:linear-gradient(transparent,#0A1334 58%)}
+  .quien{position:absolute;filter:drop-shadow(0 0 60px rgba(8,16,60,.55)) brightness(1.05)}</style>
+  <img class="alas" src="${uri('3d/alas')}" style="opacity:.3;mix-blend-mode:screen">`;
 const b = await chromium.launch({ executablePath: CHROME, headless: true });
 const solo = process.argv[2];
 let enlace = ''; // la herramienta de enlaces de WhatsApp tal como está publicada
@@ -60,16 +66,31 @@ const piezas = {
   'novedad-servicios': novedad('rgba(217,170,128,.26)', ventana('corredera/inicio', 'correderamadrid.com', 60, 54, 900) + movil('gym/movil-entrenar', 880, 110, 250), 'Webs, aplicaciones e IA', 'Precio y plazo por escrito, antes de empezar', 'Ibraguimov Studio, Madrid'),
   'servicio-paginas-web': proyecto('rgba(190,60,70,.34)', 'corredera/inicio', 'correderamadrid.com', 'corredera/movil-tienda', 'Páginas web', 'A medida, en dos idiomas y listas para Google', 'Corredera Gourmet, Madrid'),
   'servicio-aplicaciones': proyecto('rgba(255,110,30,.34)', 'gym/fuerza', 'dnigym.com', 'gym/movil-inicio', 'Aplicaciones a medida', 'Funcionan en el ordenador y en el móvil', EJEMPLO),
-  'servicio-captar-clientes': [1200, 1200, 'rgba(160,230,60,.2)', alas + ventana('growth/crm', 'dnigrowth.com', 70, 100, 1060) + pie(900, 'Clientes y ventas', 'Cada contacto, con su origen y su importe', EJEMPLO)],
+  'trato-directo': [1200, 1200, 'transparent', `${clara}${movil('growth/movil-inicio', 770, 250, 300)}<img class="quien" src="${uri('dody/recorte')}" style="left:60px;top:110px;height:960px"><div class="base"></div>${pie(925, 'Hablas conmigo', 'Diseño, programo y publico tu web, sin intermediarios', 'Dody Ibraguimov, Ibraguimov Studio')}`],
   'servicio-directos': [1200, 1200, 'rgba(255,90,40,.34)', alas + ventana('directos/audiencia', 'dnidirectos.com', 70, 100, 1060) + pie(900, 'Directos las 24 horas', 'Emiten solos y ves cuánta gente te mira', EJEMPLO)],
-  portada: [1920, 1080, 'rgba(217,170,128,.16)', `${alas}<img src="${uri('3d/monogram/00')}" style="position:absolute;left:50%;top:150px;height:440px;transform:translateX(-50%)">
-    <div class="pie" style="top:636px"><h1 style="font-size:128px;white-space:nowrap">Ibraguimov <em style="color:#D9AA80;font-weight:400">Studio</em></h1><p style="font-size:38px;margin-top:22px">Páginas web, aplicaciones e<br>inteligencia artificial para negocios</p></div>`],
+  // Portada: Google la recorta de muchas formas (ancha en Maps, casi vertical en el buscador), así que Dody va en el centro y sin texto pequeño
+  portada: [1920, 1080, 'transparent', `<style>
+    body{background:radial-gradient(46% 62% at 50% 40%,#5C86F2,#2A4BB4 46%,#142560 78%,#0C1740)}
+    .suelo{position:absolute;inset:auto 0 0;height:220px;background:linear-gradient(transparent,rgba(6,11,34,.6))}
+    .pantalla{position:absolute;border-radius:22px;padding:13px 13px 15px;background:linear-gradient(#3b4055,#12151f);box-shadow:0 0 0 1.5px rgba(255,255,255,.28),0 60px 110px rgba(4,8,30,.55)}
+    .pantalla img{display:block;width:100%;border-radius:11px}
+    .movil{box-shadow:0 0 0 2px rgba(255,255,255,.42),0 50px 90px rgba(4,8,30,.6)}
+    .dody{position:absolute;bottom:-60px;left:50%;height:950px;transform:translateX(-50%);filter:drop-shadow(0 0 60px rgba(8,16,60,.55)) brightness(1.05) contrast(1.02)}
+  </style>
+  <img class="alas" src="${uri('3d/alas')}" style="opacity:.3;mix-blend-mode:screen">
+  <div style="position:absolute;inset:0;perspective:2200px">
+    <div class="pantalla" style="left:44px;top:215px;width:850px;transform:rotateY(17deg)"><img src="${uri('corredera/inicio')}"></div>
+    <div class="pantalla" style="right:44px;top:215px;width:850px;transform:rotateY(-17deg)"><img src="${uri('gym/explorar')}"></div>
+    <div class="movil" style="left:180px;top:500px;width:246px;transform:rotateY(12deg)"><img src="${uri('corredera/movil-tienda')}"></div>
+    <div class="movil" style="right:180px;top:500px;width:246px;transform:rotateY(-12deg)"><img src="${uri('growth/movil-inicio')}"></div>
+  </div>
+  <img class="dody" src="${uri('dody/recorte')}"><div class="suelo"></div>`],
   'proyecto-dni-growth': proyecto('rgba(160,230,60,.2)', 'growth/auditoria', 'dnigrowth.com', 'growth/movil-inicio', 'DNI Growth', 'Revisa una web y dice qué corregir primero', EJEMPLO),
   'proyecto-dni-gym': proyecto('rgba(255,110,30,.34)', 'gym/explorar', 'dnigym.com', 'gym/movil-entrenar', 'DNI Gym', 'Rutina, comida y progreso en una aplicación', EJEMPLO),
   'proyecto-dni-directos': proyecto('rgba(255,90,40,.34)', 'directos/programacion', 'dnidirectos.com', 'directos/movil', 'DNI Directos', 'Canales que emiten solos las 24 horas', EJEMPLO),
   'proyecto-corredera-gourmet': proyecto('rgba(190,60,70,.34)', 'corredera/tienda', 'correderamadrid.com', 'corredera/movil-inicio', 'Corredera Gourmet', 'Web y tienda de un negocio de Madrid', 'Publicada en correderamadrid.com'),
   'version-movil': [1200, 1200, 'rgba(91,116,232,.4)', alas + movil('gym/movil-nutricion', 96, 168, 318) + movil('corredera/movil-tienda', 786, 168, 318) + movil('growth/movil-inicio', 424, 92, 352) + pie(946, 'Pensadas para el móvil', 'Así se ven mis webs y aplicaciones en un teléfono', 'Con datos de ejemplo')],
-  'pedidos-whatsapp': [1200, 1200, 'rgba(60,200,120,.24)', alas + ventana('corredera/pedido', 'correderamadrid.com', 70, 100, 1060) + pie(900, 'Pedidos por WhatsApp', 'El cliente elige y el pedido llega ya escrito', 'Corredera Gourmet, Madrid')],
+  'pedidos-whatsapp': [1200, 1200, 'transparent', `${clara}${movil('corredera/movil-inicio', 170, 90, 380)}<div style="position:absolute;left:670px;top:250px;width:360px;height:360px;border-radius:84px;background:#25D366;display:grid;place-items:center;box-shadow:0 50px 90px rgba(4,8,30,.5)"><div style="width:236px;color:#fff">${fs.readFileSync('src/icons/whatsapp.svg', 'utf8').replace('<svg', '<svg style="width:100%;height:auto;display:block;fill:#fff"')}</div></div><div class="base"></div>${pie(925, 'Pedidos por WhatsApp', 'Tu cliente elige y el pedido te llega ya escrito', 'Corredera Gourmet, Madrid')}`],
   'plan-de-mejoras': [1200, 1200, 'rgba(160,230,60,.2)', alas + ventana('growth/mejoras', 'dnigrowth.com', 70, 100, 1060) + pie(900, 'Auditoría SEO', 'Qué corregir, en qué orden y con qué prueba', EJEMPLO)],
 };
 
