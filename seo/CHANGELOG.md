@@ -2,6 +2,8 @@
 
 ## 30 de diciembre de 2026
 
+- Bing: ficha del negocio creada desde la de Google, sin calle, con 12 fotos y 16 servicios. En Bing Webmaster Tools, enviadas a mano las 82 páginas, porque solo había leído la portada, y lanzada su revisión de la web.
+- Descripción en las imágenes que la necesitaban: tarjeta de visita, foto de quien firma las guías y captura del proyecto en cada servicio. Las de adorno siguen sin ella a propósito.
 - Repasado qué escribe la gente en Google España y puesto en la web donde faltaba: landing page, mantenimiento web, CRM, reservas online, automatización de procesos con IA y Google Maps. Títulos y descripciones nuevos en cinco páginas.
 - Página nueva `/sectores/autonomos-y-profesionales`. Las páginas por sector salen ahora en Servicios y en `llms.txt`.
 - `/sobre-mi` explica cómo se escribe Ibraguimov, porque al buscar «Ibrahimov» salen otros estudios.

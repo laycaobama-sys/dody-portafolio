@@ -43,3 +43,18 @@ La página de diseño web es la que mejor va: 63 apariciones y posición media 1
 - Ideas de reels para empresas (● ideas de reels para empresas).
 
 **Lo que no se hará:** una página por barrio o ciudad con el mismo texto cambiado. Google lo considera engaño y puede penalizar toda la web.
+
+## Cifras de Bing
+
+Dato observado en Bing Webmaster Tools (Investigación de palabras clave), todos los países, del 30/09 al 27/12/2026. Son apariciones en Bing, no búsquedas en Google: sirven para comparar unas con otras.
+
+| Lo que escriben | Apariciones |
+| --- | --- |
+| pagina web | 5.800 |
+| página web | 4.300 |
+| crear pagina web | 1.400 |
+| diseño web | 958 |
+| como crear una pagina web | 874 |
+| diseño web madrid | sin datos suficientes |
+
+«Página web» gana a «diseño web» unas diez a una. La portada ya empieza por «Páginas web» y el servicio por «Diseño web», así que se cubren las dos. En «diseño web madrid» salen primero directorios como Sortlist, Clutch y GoodFirms: ver `OFFPAGE-PLAN.md`.

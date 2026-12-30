@@ -1,6 +1,6 @@
 # Dónde conviene que hablen de ti
 
-Nada de esto se ha enviado: crear cuentas y escribir a otras personas lo decides tú. Las direcciones marcadas con ✓ respondían el 14 de diciembre de 2026; las marcadas con ○ bloquean las comprobaciones automáticas y salieron en las búsquedas o son muy conocidas.
+Nada de esto se ha enviado, salvo lo que diga «Creada»: crear cuentas y escribir a otras personas lo decides tú. Las direcciones marcadas con ✓ respondían el 14 de diciembre de 2026; las marcadas con ○ bloquean las comprobaciones automáticas y salieron en las búsquedas o son muy conocidas.
 
 ## 1. Perfiles gratuitos (empieza por aquí)
 
@@ -22,7 +22,7 @@ Nada de esto se ha enviado: crear cuentas y escribir a otras personas lo decides
 | Clutch · clutch.co | ○ | Necesita una reseña de cliente |
 | The Manifest · themanifest.com | ○ | Se alimenta de Clutch |
 | DesignRush · designrush.com | ○ | Revisa si el puesto es de pago |
-| Bing Places · bingplaces.com | ○ | Copia la ficha de Google |
+| Bing Places · bingplaces.com | ✓ | Creada el 30/12/2026 desde la ficha de Google; se publica en 7-12 días |
 | Apple Business Connect · businessconnect.apple.com | ○ | Mapas del iPhone |
 
 ## 2. Listas y guías donde pedir un hueco

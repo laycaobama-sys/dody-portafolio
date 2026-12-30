@@ -23,7 +23,7 @@ No cambies el nombre, la categoría principal, la dirección ni la zona sin nece
 
 ## Bing Places y Apple
 
-- **Bing Places** (bingplaces.com): sin crear. Hecha la entrada con Google el 30/12/2026. A mano obliga a escribir la calle; «Importar desde Google» da a Microsoft permiso sobre la ficha de Google. Lo decide Dody.
+- **Bing Places** (bing.com/forbusiness): creada e importada de Google el 30/12/2026, verificada. No se sincroniza sola: si cambia la ficha de Google, hay que pulsar «Sincronizar» allí. Nombre, teléfono, web, categorías y zona solo se cambian desde Google. No escribir nunca la calle.
 - **Apple** (businessconnect.apple.com): mismos datos. Como no atiendes en un local, marca zona de servicio.
 
 ## LinkedIn

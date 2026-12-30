@@ -246,7 +246,7 @@ function head(p: Page): string {
     go = `<a class="btn btn--ac" href="${q.url}"${ext}>${t('Abrir')} ${q.host}${icon('arrow-up-right')}</a>${wa(t(q.ask), t('Quiero algo así'), 'btn btn--line')}`;
   }
   if (p.kind === 'persona') media = `<div class="me__pic cab__yo" data-tilt><div class="me__card"><i class="me__plate"></i><img src="/media/dody/retrato.webp" alt="${t('Retrato de Dody Ibraguimov')}" width="780" height="1012" fetchpriority="high"><p><b>Dody Ibraguimov</b>${t('Fundador de Ibraguimov Studio')}</p></div></div>`;
-  const by = p.kind === 'guia' ? `<p class="firma"><img src="/media/dody/cara-96.webp" alt="" width="96" height="96"><span>${t('Por')} <a href="${best('/sobre-mi').path}" rel="author">Dody Ibraguimov</a><br><time datetime="${p.modified}">${t('Actualizado el')} ${dateText(p.modified)}</time></span></p>` : '';
+  const by = p.kind === 'guia' ? `<p class="firma"><img src="/media/dody/cara-96.webp" alt="Dody Ibraguimov" width="96" height="96"><span>${t('Por')} <a href="${best('/sobre-mi').path}" rel="author">Dody Ibraguimov</a><br><time datetime="${p.modified}">${t('Actualizado el')} ${dateText(p.modified)}</time></span></p>` : '';
   return `<section class="cab cab--${p.kind}${media ? ' cab--2' : ''}" id="inicio"${tint}><div class="cab__in wrap"><div class="cab__t">${crumbs(p)}<h1>${p.h1}</h1><p class="cab__l">${p.lead}</p>${by}${go ? `<div class="cab__b">${go}</div>` : ''}</div>${media}</div></section>`;
 }
 
@@ -254,7 +254,7 @@ const closing = (p: Page) => `<section class="fin" id="contacto"><div class="wra
 
 function relatedCase(id: string): string {
   const q = project(id);
-  return `<section class="rel" style="--ac:${q.accent};--tint:${q.tint}"><div class="wrap rel__in"><div><h2>${id === 'corredera' ? t('Un trabajo real') : t('Lo uso en mi propio producto')}: ${q.name}</h2><p>${t(q.text)}</p><div class="cab__b"><a class="btn btn--ac" href="${casePath(id)}">${t('Ver el proyecto')}</a><a class="link" href="${q.url}"${ext}>${q.host}${icon('arrow-up-right')}</a></div></div><a class="rel__i" href="${casePath(id)}" tabindex="-1" aria-hidden="true">${shot(q.fns[0]!.img, '', '(max-width: 900px) 92vw, 48vw')}</a></div></section>`;
+  return `<section class="rel" style="--ac:${q.accent};--tint:${q.tint}"><div class="wrap rel__in"><div><h2>${id === 'corredera' ? t('Un trabajo real') : t('Lo uso en mi propio producto')}: ${q.name}</h2><p>${t(q.text)}</p><div class="cab__b"><a class="btn btn--ac" href="${casePath(id)}">${t('Ver el proyecto')}</a><a class="link" href="${q.url}"${ext}>${q.host}${icon('arrow-up-right')}</a></div></div><a class="rel__i" href="${casePath(id)}" tabindex="-1" aria-hidden="true">${shot(q.fns[0]!.img, `${t('Panel de')} ${q.name}`, '(max-width: 900px) 92vw, 48vw')}</a></div></section>`;
 }
 
 const gallery = (q: Project) => `<section class="fun" style="--ac:${q.accent};--tint:${q.tint}"><div class="wrap"><h2>${t('Pantalla a pantalla')}: ${q.name}</h2><p class="fun__n">${t(q.note)}</p><ul class="fun__l">${q.fns.map((f) => `<li>${shot(f.img, `${q.name}: ${t(f.name)}`, '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw')}<h3>${t(f.name)}</h3><p>${t(f.text)}</p></li>`).join('')}</ul></div></section>`;

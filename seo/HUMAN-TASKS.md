@@ -15,4 +15,4 @@ Todo lo demás está hecho. Está ordenado por lo que más clientes puede traer.
 
 ## Opcional
 
-- Bing Places (https://www.bingplaces.com): decidir si se importa desde Google, que da a Microsoft permiso sobre la ficha, o se rellena a mano, que pide la calle. Apple Business Connect: mismos datos.
+- Bing Places: hecho el 30/12/2026. Queda mirar hacia el 11/01/2027 si ya se ve publicada. Apple Business Connect: mismos datos, sin hacer.
