@@ -58,3 +58,11 @@ Dato observado en Bing Webmaster Tools (Investigación de palabras clave), todos
 | diseño web madrid | sin datos suficientes |
 
 «Página web» gana a «diseño web» unas diez a una. La portada ya empieza por «Páginas web» y el servicio por «Diseño web», así que se cubren las dos. En «diseño web madrid» salen primero directorios como Sortlist, Clutch y GoodFirms: ver `OFFPAGE-PLAN.md`.
+
+## Sugerencias de Google usadas en la ficha
+
+Dato observado el 30/12/2026: lo que Google España completa al escribir. Dice qué se busca, no cuántas veces.
+
+- **Usadas:** crear página web, diseño web Madrid, diseño web responsive, diseño web para psicólogos, crear tienda online, crear app, desarrollo de aplicaciones web, posicionamiento web, agencia SEO GEO Madrid, editor de vídeo Madrid, agencia inteligencia artificial Madrid.
+- **Descartadas:** las que llevan «gratis», «curso», «trabajo» o «Wix», porque quien las escribe no busca contratar; y «gestión de redes sociales» y «WordPress», porque el estudio no las ofrece.
+- **Clientes de otros países:** la ficha solo sale en búsquedas cercanas y Google pide que la zona no pase de unas dos horas en coche. Para fuera de España trabajan la web en seis idiomas y el servicio en inglés de la ficha.

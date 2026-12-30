@@ -2,6 +2,8 @@
 
 ## 30 de diciembre de 2026
 
+- Ficha de Google: ocho servicios y la descripción reescritos con lo que más se busca («página web», «crear tienda online», «crear app», «posicionamiento web», «editor de vídeo») y tres servicios más: psicólogos y clínicas, web en varios idiomas y uno en inglés para clientes de fuera. 27 en total. La zona sigue siendo la Comunidad de Madrid.
+- Revisión de la web hecha por Bing: 85 páginas y 0 errores.
 - Bing: ficha del negocio creada desde la de Google, sin calle, con 12 fotos y 16 servicios. En Bing Webmaster Tools, enviadas a mano las 82 páginas, porque solo había leído la portada, y lanzada su revisión de la web.
 - Descripción en las imágenes que la necesitaban: tarjeta de visita, foto de quien firma las guías y captura del proyecto en cada servicio. Las de adorno siguen sin ella a propósito.
 - Repasado qué escribe la gente en Google España y puesto en la web donde faltaba: landing page, mantenimiento web, CRM, reservas online, automatización de procesos con IA y Google Maps. Títulos y descripciones nuevos en cinco páginas.

@@ -12,7 +12,7 @@ Ya están publicados el **perfil de Google** (verificado el 30/12/2026), **Insta
 - **Ficha:** https://www.google.com/maps?cid=3655515779283268770
 - **Para pedir reseñas:** https://g.page/r/CaK0A8c7ALsyEBM/review. Mándalo solo a clientes de verdad, sin regalo a cambio. Es distinto del enlace de la web (`/opiniones`): cada cliente puede usar los dos.
 - **Categoría principal:** Diseñador de sitios web. **Secundarias:** Empresa de software, Servicio de marketing por Internet, Servicio de producción de vídeo.
-- **Servicios:** 24, todos con descripción y con las palabras que la gente escribe ([KEYWORDS.md](KEYWORDS.md)). **Zona:** Comunidad de Madrid, sin dirección a la vista.
+- **Servicios:** 27, uno en inglés para clientes de otros países; todos con descripción y con las palabras que la gente escribe ([KEYWORDS.md](KEYWORDS.md)). **Zona:** Comunidad de Madrid, sin dirección a la vista.
 - **Imágenes:** logotipo, portada, fotos de proyectos y servicios, vídeo de presentación y dos vídeos de menos de 30 segundos (`tools/reel3d/corto.py`). Las imágenes se crean con `npm run perfil`.
 - **Novedades (30/12/2026):** proyectos y estudio de precios, enlace de WhatsApp gratis, y servicios. Google rechaza las que llevan un teléfono a la vista, también dentro de la imagen.
 - **Productos (30/12/2026):** DNI Directos, DNI Gym, DNI Growth y Página web a medida, sin precio.
