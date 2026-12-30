@@ -14,7 +14,7 @@ Actualizado el 29 de diciembre de 2026.
 | Dominio ibraguimovstudio.com | Real | `npm run e2e` completo sobre la web publicada: 31 de 31. La dirección antigua y `www` responden 301 |
 | Correo hola@ibraguimovstudio.com | Real | Reenvío activo en Cloudflare. Para responder desde esa dirección falta un paso de Dody |
 | 33 páginas para buscadores y tarjeta digital `/hola` | Real | `npm run e2e` revisa título, descripción, datos, enlaces e imágenes de todas |
-| Alta en Google y Bing | Real | Dominio verificado en los dos. Google leyó el mapa: 33 páginas, «Correcto». Salir en los resultados tarda de días a semanas |
+| Alta en Google y Bing | Real | Dominio verificado en los dos. Google leyó el mapa: 33 páginas, «Correcto». Salir en los resultados tarda de días a semanas. Del 14 al 28/12/2026, según Search Console (dato observado): 482 apariciones, 9 clics, posición media 65,2 |
 | Textos legales | Parcial | Publicados con los datos de Dody. Falta la revisión de un gestor |
 | Velocidad | Real | 100 en las cuatro notas de PageSpeed Insights en móvil (15/12/2026, con las secciones nuevas); LCP 1,7 s en móvil y 0,4 s en ordenador |
 | Recuento anónimo de visitas | Real | `npm test` (13 casos) y `npm run informe` sobre la base de datos publicada |
@@ -38,8 +38,8 @@ Actualizado el 29 de diciembre de 2026.
 | Campañas dentro de DNI Growth | Real | `apps/api/test/campaign.test.ts` y sus 711 pruebas; publicado el 21/12/2026, `/api/v1/public/campaign` responde sin campaña |
 | Facturas con Verifactu | No hecho | Obligatorio para autónomos desde el 6/10/2028 |
 | Aviso de Google por la fecha de `/sobre-mi` | Parcial | Corregido; validación en Search Console iniciada el 15/12/2026, sin resultado todavía |
-| Lectura de páginas nuevas por Google | Parcial | Pedida el 15/12/2026 para /en, /fr, /de, el estudio de precios y posicionamiento; tope diario alcanzado. Mapa con 81 páginas reenviado a Google y Bing: el resto lo leerán solos |
-| Ficha de Google | Real | Verificada por Google el 30/12/2026 y visible en Maps. 17 servicios, 4 categorías, redes, fotos, novedades y productos; los tres vídeos cortos, el último en revisión de Google ese día |
+| Lectura de páginas nuevas por Google | Parcial | Search Console, dato observado, actualizado el 25/12/2026: 68 páginas en Google y 14 conocidas sin leer, sobre todo de la versión en inglés. Los dos avisos de error 404 son `/*` y `/*.md`, que no son páginas. Mapa reenviado y 81 páginas avisadas por IndexNow el 30/12/2026 |
+| Ficha de Google | Real | Verificada el 30/12/2026 y visible en el buscador y en Maps («Abierto 24 horas»). 17 servicios, 4 categorías, redes, fotos, cuatro vídeos, tres novedades y cuatro productos. Sin reseñas todavía |
 | Enlaces desde los otros cuatro proyectos | Real | Publicado el 15/12/2026 en el pie y en los datos para buscadores de dnigrowth.com, dnigym.com, dnidirectos.com y correderamadrid.com |
 | Instagram: publicación automática | Parcial | 17/12/2026: carrusel, vídeo y seis historias publicados y leídos de vuelta en @ibraguimovstudio. La tarea de la nube se probó ese día y no repitió nada; su primera publicación sola es la del 18/12 |
 | Primera reseña y otros perfiles | Bloqueado | Solo puede hacerlo Dody: `seo/HUMAN-TASKS.md` |
